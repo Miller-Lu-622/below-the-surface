@@ -1,5 +1,9 @@
 # Below the Surface · 水面之下
 
+**Live site:** https://miller-lu-622.github.io/below-the-surface/
+
+![Below the Surface home page](screenshot.png)
+
 What every industry knows and rarely says: the standards and marks behind everyday things, approval tiers, unseen contaminants, mechanisms and usage traps. English by default, with a Chinese switch.
 
 每个行业都知道、却很少明说的事：背后的标准与标识、审批级别、看不见的污染物、原理和使用陷阱。默认英文，可切换中文。
