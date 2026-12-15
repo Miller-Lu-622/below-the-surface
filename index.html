@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小字 The Fine Print</title>
+<meta name="claude:search" content="A bilingual Chinese and English science explainer site about the hidden information in everyday products: why nasal rinse water must be boiled, arsenic and cadmium in rice, what Chinese label registration codes really mean, aflatoxin, mercury in fish and which plastics can be heated. Each article gives the conclusion, a technical figure, the mechanism, what to do and official sources. Clean standards-document look with a fine grid, signal red and blue. Like a science magazine or consumer safety explainer.">
+<meta name="description" content="日常用品里被忽略的隐藏信息：原理、该怎么做、官方来源。What everyday products don’t tell you up front.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=JetBrains+Mono:wght@500&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b0d10);--ink:light-dark(#0d0f12,#eceff3);--mute:light-dark(#586070,#9aa3af);
+--line:light-dark(#dde2e8,#262b33);--grid:light-dark(#eef1f4,#14181d);--panel:light-dark(#f3f5f8,#11151a);
+--card:light-dark(#ffffff,#0f1216);--red:light-dark(#e4002b,#ff5363);--blue:light-dark(#0b4f8a,#7fb3ea);
+--redsoft:light-dark(#ffe1e6,#3a1219);--bluesoft:light-dark(#dce9f6,#16273a);
+--sans:"Archivo","Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+--mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 var(--sans);overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:800;font-stretch:112%;line-height:1.1;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5.2vw,54px)}
+h2{font-size:clamp(26px,3.4vw,38px)}
+h3{font-size:20px;line-height:1.3}
+p{margin:0}
+a{color:var(--blue);text-underline-offset:3px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.gridbg{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+.panel{background:var(--panel);border-block:1px solid var(--line)}
+.mute{color:var(--mute)}
+.lede{color:var(--mute);max-width:62ch;margin-top:18px;font-size:18px;line-height:1.65}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--ink);padding-inline:max(5vw,16px)}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-stretch:112%;font-size:18px;text-decoration:none;color:var(--ink);margin-right:auto}
+.brand em{font-style:normal;color:var(--mute);font-weight:500;font-size:15px}
+.navl{display:flex;gap:22px;font-size:15px}
+.navl a{color:var(--ink);text-decoration:none}
+.navl a:hover{color:var(--red)}
+.lang{display:flex;border:1.5px solid var(--ink);flex:none}
+.lang button{min-width:48px;min-height:40px;border:0;background:none;cursor:pointer;font-weight:700;font-size:14px}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:620px){.navl,.brand em{display:none}}
+
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+@media(max-width:940px){.hero{grid-template-columns:minmax(0,1fr)}}
+.kicker{font-size:15px;font-weight:700;color:var(--red);margin-bottom:14px}
+.feat{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700}
+.btn:hover{background:var(--red);color:#fff}
+.dc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:30px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.dc div{padding:10px 12px 10px 0}
+.dc dt{font-size:13px;color:var(--mute)}
+.dc dd{margin:0;font-weight:700}
+.fig{position:relative;margin:0;padding:24px clamp(14px,3vw,28px) 18px;border:1px solid var(--line);background:var(--card)}
+.fig::before,.fig::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--red)}
+.fig::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+.fig::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.figtop{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;color:var(--mute);margin-bottom:16px;font-weight:700}
+.figtop .code{font-family:var(--mono);font-weight:500}
+.figcap{margin-top:14px;font-size:13.5px;color:var(--mute);line-height:1.55}
+
+.listhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:22px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));border-top:2px solid var(--ink)}
+.item{display:flex;flex-direction:column;gap:10px;padding:22px 24px 24px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.item:hover h3{color:var(--red)}
+.item .meta{display:flex;gap:14px;font-size:13.5px;color:var(--mute)}
+.item .meta b{color:var(--blue)}
+.item h3{font-size:clamp(20px,2vw,24px);transition:color .15s}
+.item p{color:var(--mute);font-size:15.5px}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px 64px}
+@media(max-width:820px){.about{grid-template-columns:minmax(0,1fr)}}
+.method{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.method li{display:grid;grid-template-columns:8em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.method b{font-weight:800}
+.method span{color:var(--mute)}
+@media(max-width:480px){.method li{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+/* article */
+.art{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,15em);gap:24px 64px}
+@media(max-width:980px){.art{grid-template-columns:minmax(0,1fr)}}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none;color:var(--ink);margin-bottom:18px}
+.back:hover{color:var(--red)}
+.ameta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:20px;padding-top:12px;border-top:2px solid var(--ink)}
+.ameta b{color:var(--ink)}
+.concl{margin:28px 0;padding:18px 22px;border:2px solid var(--red);background:var(--card)}
+.concl b{display:block;color:var(--red);font-size:14px;margin-bottom:6px}
+.concl p{font-size:18px;font-weight:700;line-height:1.6}
+.body{max-width:68ch}
+.body h2{font-size:clamp(22px,2.6vw,28px);margin:40px 0 12px}
+.body p{margin:0 0 16px;font-size:17px}
+.body ul{margin:0 0 16px;padding:0;list-style:none}
+.body li{position:relative;padding:6px 0 6px 20px;font-size:17px}
+.body li::before{content:"";position:absolute;left:0;top:17px;width:8px;height:8px;background:var(--blue)}
+.body b{font-weight:800}
+.todo{margin:36px 0;padding:22px 24px;background:var(--panel);border-top:2px solid var(--ink)}
+.todo h2{margin:0 0 10px!important}
+.todo li::before{background:var(--red)}
+.src{font-size:14.5px;color:var(--mute)}
+.src ol{padding-left:20px;margin:8px 0 0}
+.src li{padding:3px 0}
+aside.side{align-self:start;position:sticky;top:84px}
+@media(max-width:980px){aside.side{position:static}}
+.side h3{font-size:15px;margin-bottom:8px}
+.side a{display:block;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:15px;line-height:1.4}
+.side a:hover,.side a[aria-current=page]{color:var(--red)}
+.side a[aria-current=page]{font-weight:700}
+.pn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:40px;border-top:2px solid var(--ink)}
+.pn a{padding:14px 0;text-decoration:none;color:var(--ink);font-weight:700;line-height:1.4}
+.pn a span{display:block;font-size:13px;color:var(--mute);font-weight:400}
+.pn a:last-child{text-align:end}
+.pn a:hover{color:var(--red)}
+
+/* figures */
+.thermo{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px;height:440px;position:relative}
+.tube{position:relative;border:2px solid var(--ink);border-radius:22px 22px 0 0;background:linear-gradient(to top,var(--redsoft),var(--bluesoft))}
+.tube .zone{position:absolute;left:0;right:0;background:var(--red);opacity:.85}
+.tlabels{position:relative}
+.tick{position:absolute;left:-14px;right:0;display:flex;align-items:center;gap:10px;transform:translateY(-50%);font-size:14px;line-height:1.3}
+.tick::before{content:"";flex:0 0 22px;border-top:1.5px solid var(--ink)}
+.tick b{font-family:var(--mono);font-weight:500;flex:none;min-width:3.6em}
+.tick.r{color:var(--red)}.tick.r::before{border-color:var(--red)}
+.tick.bl{color:var(--blue)}.tick.bl::before{border-color:var(--blue)}
+.bars{display:flex;flex-direction:column;gap:12px}
+.bar{display:grid;grid-template-columns:minmax(6em,9.5em) minmax(0,1fr);gap:4px 14px;align-items:center;font-size:14.5px}
+.bar .tr{height:22px;background:var(--grid);position:relative}
+.bar .tr i{position:absolute;inset:0 auto 0 0;background:var(--blue)}
+.bar .tr i.r{background:var(--red)}
+.bar .tr i.s{background:var(--bluesoft)}
+.bar .v{font-family:var(--mono);font-size:13px;position:absolute;top:50%;transform:translateY(-50%);white-space:nowrap}
+.bar .v.in{color:var(--bg)}
+@media(max-width:460px){.bar{grid-template-columns:minmax(0,1fr)}}
+.tiers{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.tier{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;border-top:2px solid var(--ink);padding-top:10px}
+.tier>b{font-size:15px}
+.tier>b small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1.5px solid var(--line);padding:4px 10px;font-size:14px;line-height:1.4}
+.chips span code{display:block;font-family:var(--mono);font-size:12.5px;color:var(--blue)}
+.tier.t1 .chips span{border-color:var(--ink)}
+@media(max-width:460px){.tier{grid-template-columns:minmax(0,1fr)}}
+.plast{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.pc{border:1.5px solid var(--line);padding:12px 12px 10px;display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:1.45}
+.pc svg{width:40px;height:38px}
+.pc b{font-size:15px}
+.pc .vd{font-weight:700;margin-top:auto;padding-top:6px}
+.pc.ok{border-color:var(--blue)}.pc.ok .vd{color:var(--blue)}
+.pc.no .vd{color:var(--red)}
+.pc.mid .vd{color:var(--mute)}
+.pc.ok svg{color:var(--blue)}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--ink);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.item h3{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="#" aria-label="Home">
+   <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="2" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M7 9h14M7 13h14M7 17h9" stroke="currentColor" stroke-width="1.6"/><circle cx="19.5" cy="19.5" r="3.6" fill="none" stroke="var(--red)" stroke-width="2.2"/><path d="M22 22l3 3" stroke="var(--red)" stroke-width="2.2"/></svg>
+   <span data-i="brand">小字</span><em data-i="brand2">The Fine Print</em>
+  </a>
+  <nav class="navl" aria-label="Site"><a href="#" data-i="navA">文章</a><a href="#about" data-i="navB">关于</a></nav>
+  <div class="lang" role="group" aria-label="Language"><button type="button" id="l-zh" data-l="zh" aria-pressed="true">中</button><button type="button" id="l-en" data-l="en" aria-pressed="false">EN</button></div>
+ </div>
+</header>
+
+<main>
+<div id="home">
+ <section class="band gridbg">
+  <div class="wrap hero">
+   <div>
+    <p class="kicker" data-i="kick">隐藏信息科普</p>
+    <h1 data-i="h1">日常用品里，那些没人提醒你的事</h1>
+    <p class="lede" data-i="lede">洗鼻盐的水该怎么兑，大米里除了农药还有什么，包装上那串字号到底代表什么。每篇文章讲清一件容易被忽略的事：结论、原理、该怎么做，以及出处。</p>
+    <div class="feat"><a class="btn" id="featBtn" href="#nasal-rinse"><span data-i="read">阅读本期：洗鼻用的水</span><span aria-hidden="true">→</span></a></div>
+    <dl class="dc" id="dc"></dl>
+   </div>
+   <div id="heroFig"></div>
+  </div>
+ </section>
+
+ <section class="band" id="articles">
+  <div class="wrap">
+   <div class="listhead"><h2 data-i="allH">全部文章</h2><p class="mute" data-i="allP">更多主题持续补充中。</p></div>
+   <div class="list" id="list"></div>
+  </div>
+ </section>
+
+ <section class="band panel" id="about">
+  <div class="wrap about">
+   <div><h2 data-i="abH">每篇文章怎么写</h2><p class="lede" data-i="abP">只讲大多数人不知道、但会影响决定的信息。不讲常识，不做产品推荐。</p></div>
+   <ul class="method" id="method"></ul>
+  </div>
+ </section>
+</div>
+
+<article class="band" id="article" hidden>
+ <div class="art">
+  <div>
+   <a class="back" href="#" data-i="back">← 全部文章</a>
+   <p class="kicker" id="aTopic"></p>
+   <h1 id="aTitle"></h1>
+   <p class="lede" id="aDeck"></p>
+   <div class="ameta" id="aMeta"></div>
+   <div class="concl"><b data-i="concl">结论</b><p id="aConcl"></p></div>
+   <div id="aFig"></div>
+   <div class="body" id="aBody"></div>
+   <div class="body todo"><h2 data-i="todo">该怎么做</h2><ul id="aTodo"></ul></div>
+   <div class="body src"><b data-i="srcH">来源</b><ol id="aSrc"></ol></div>
+   <nav class="pn" id="aPN" aria-label="More articles"></nav>
+  </div>
+  <aside class="side"><h3 data-i="allH">全部文章</h3><nav id="side"></nav></aside>
+ </div>
+</article>
+</main>
+
+<footer>
+ <div class="wrap"><span data-i="disc">科普整理，不替代医生、药师或检测机构的意见；标准会更新，以官方最新发布为准。</span><span><span data-i="foot">设计与制作</span> · <a href="https://github.com/Miller-Lu-622/the-fine-print">GitHub</a></span></div>
+</footer>
+
+<script>
+{
+const T={
+zh:{brand:'小字',brand2:'The Fine Print',navA:'文章',navB:'关于',kick:'隐藏信息科普',h1:'日常用品里，那些没人提醒你的事',
+lede:'洗鼻盐的水该怎么兑，大米里除了农药还有什么，包装上那串字号到底代表什么。每篇文章讲清一件容易被忽略的事：结论、原理、该怎么做，以及出处。',
+read:'阅读本期：洗鼻用的水',allH:'全部文章',allP:'更多主题持续补充中。',abH:'每篇文章怎么写',abP:'只讲大多数人不知道、但会影响决定的信息。不讲常识，不做产品推荐。',
+method:[['先给结论','开头一句话告诉你该怎么做，赶时间只看这一句也够用。'],['一张图','把关键的数字或机制画出来：温度、含量、等级。'],['讲清原理','为什么会这样，知道原理才能举一反三。'],['可执行的做法','具体到用什么水、怎么煮、看哪一行。'],['注明出处','引用监管机构、标准或同行评议研究，并标注“约”。']],
+dc:[['文章','{n} 篇'],['语言','中文 / English'],['更新','{d}']],
+back:'← 全部文章',concl:'结论',todo:'该怎么做',srcH:'来源',upd:'更新',min:'阅读约 {m} 分钟',prev:'上一篇',next:'下一篇',
+disc:'科普整理，不替代医生、药师或检测机构的意见；标准会更新，以官方最新发布为准。',foot:'设计与制作',title:'小字 The Fine Print'},
+en:{brand:'The Fine Print',brand2:'小字',navA:'Articles',navB:'About',kick:'Hidden-information explainers',h1:'What nobody tells you about everyday products',
+lede:'How to mix water for a nasal rinse, what’s in rice besides pesticide, what the codes on Chinese packaging actually mean. Each article explains one overlooked thing: the conclusion, the mechanism, what to do, and the sources.',
+read:'Read: water for nasal rinsing',allH:'All articles',allP:'More topics on the way.',abH:'How each article works',abP:'Only what most people don’t know and what changes a decision. No common knowledge, no product picks.',
+method:[['Conclusion first','One sentence up top on what to do. If you’re in a hurry, that’s enough.'],['One figure','The key number or mechanism, drawn: temperatures, levels, tiers.'],['The mechanism','Why it happens, so you can apply it elsewhere.'],['Concrete steps','Which water, how to cook it, which line to read.'],['Sourced','Regulators, standards or peer-reviewed studies, with approximations marked.']],
+dc:[['Articles','{n}'],['Languages','中文 / English'],['Updated','{d}']],
+back:'← All articles',concl:'Bottom line',todo:'What to do',srcH:'Sources',upd:'Updated',min:'{m} min read',prev:'Previous',next:'Next',
+disc:'For general education; not a substitute for a doctor, pharmacist or lab. Standards change; the latest official text prevails.',foot:'Designed and built',title:'The Fine Print 小字'}
+};
+
+/* ---------- figures ---------- */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const val=(p,t)=>p>55?`<span class="v in" style="right:calc(${100-p}% + 8px)">${esc(t)}</span>`:`<span class="v" style="left:calc(${p}% + 8px)">${esc(t)}</span>`;
+const frame=(code,title,inner,cap)=>`<figure class="fig"><div class="figtop"><span>${esc(title)}</span><span class="code">${code}</span></div>${inner}<figcaption class="figcap">${esc(cap)}</figcaption></figure>`;
+
+const FIG={
+thermo:L=>{
+ const top=105,pos=t=>(1-t/top)*100;
+ const ticks=L==='zh'?[[100,'沸腾 1 分钟：可以杀灭','bl'],[60,'热水器常见储水温度',''],[47,'低于此温度的热水器可能藏有阿米巴','r'],[37,'体温：洗鼻合适的温度',''],[25,'约从这里起阿米巴活跃','r'],[5,'冷水','']]
+  :[[100,'Rolling boil for 1 min: kills it','bl'],[60,'Common water-heater setting',''],[47,'Heaters below this can harbour the amoeba','r'],[37,'Body temperature: right for rinsing',''],[25,'Amoeba becomes active from about here','r'],[5,'Cold water','']];
+ const inner=`<div class="thermo" role="img" aria-label="${L==='zh'?'温度刻度：阿米巴在约 25 到 46 摄氏度之间活跃，正好包括体温':'Temperature scale: the amoeba thrives from about 25 to 46 °C, which includes body temperature'}"><div class="tube"><div class="zone" style="top:${pos(46)}%;bottom:${100-pos(25)}%"></div></div><div class="tlabels">${ticks.map(t=>`<div class="tick ${t[2]}" style="top:${pos(t[0])}%"><b>${t[0]}°C</b><span>${esc(t[1])}</span></div>`).join('')}</div></div>`;
+ return frame('FIG-01',L==='zh'?'温水正好落在它最喜欢的区间':'Warm water sits right in its favourite range',inner,L==='zh'?'红色区间为福氏耐格里阿米巴的适宜生长温度，约 25–46°C。所以要先烧开杀灭，再放凉到体温，而不是直接用温水。来源：美国疾控中心（CDC）。':'Red band: the growth range of Naegleria fowleri, about 25–46 °C. So boil first to kill it, then cool to body temperature; never start from warm water. Source: US CDC.');
+},
+rice:L=>{
+ const rows=L==='zh'?[['吸干法（常规煮饭）',0,0,'≈ 0%'],['只淘洗',10,0,'约 10%'],['多水煮后倒掉米汤',60,40,'约 40–60%'],['先焯再吸干：糙米',54,0,'约 54%'],['先焯再吸干：白米',74,0,'约 74%']]
+  :[['Absorption (usual way)',0,0,'≈ 0%'],['Rinsing only',10,0,'about 10%'],['Boil in excess water, drain',60,40,'about 40–60%'],['Parboil then absorb: brown',54,0,'about 54%'],['Parboil then absorb: white',74,0,'about 74%']];
+ const inner=`<div class="bars">${rows.map(r=>`<div class="bar"><span>${esc(r[0])}</span><span class="tr">${r[2]?`<i class="s" style="width:${r[1]}%"></i><i style="width:${r[2]}%"></i>`:`<i style="width:${r[1]}%"></i>`}${val(r[1],r[3])}</span></div>`).join('')}</div>`;
+ return frame('FIG-02',L==='zh'?'不同煮法能去掉的无机砷比例':'Share of inorganic arsenic removed, by cooking method',inner,L==='zh'?'多水煮的浅色部分表示研究结果的范围。来源：美国 FDA；Menon 等，2021，《Science of the Total Environment》。多水煮也会带走部分 B 族维生素。':'Light segment shows the reported range. Sources: US FDA; Menon et al., 2021, Science of the Total Environment. Draining also loses some B vitamins.');
+},
+tiers:L=>{
+ const z=L==='zh';
+ const T3=[
+  ['t1',z?'注册审批':'Approval',z?'上市前要审查安全性和效果':'Reviewed before sale',[[z?'药品':'Drugs','国药准字'],[z?'三类医疗器械':'Class III devices','国械注准'],[z?'二类医疗器械':'Class II devices','×械注准'],[z?'特殊化妆品':'Special cosmetics','国妆特字'],[z?'保健食品（注册）':'Health food (registered)','国食健注']]],
+  ['t2',z?'备案':'Filing',z?'企业提交资料，监管部门不做实质审批':'Paperwork lodged; no substantive review',[[z?'一类医疗器械':'Class I devices','×械备'],[z?'普通化妆品':'Ordinary cosmetics',z?'备案编号':'filing no.'],[z?'保健食品（备案）':'Health food (filed)','食健备'],[z?'消毒产品':'Disinfectants','卫消证字']]],
+  ['t3',z?'一般管理':'General',z?'生产许可或强制认证，不针对功效':'Licence or safety mark, not efficacy',[[z?'普通食品':'Ordinary food','SC'],[z?'电器、玩具等':'Appliances, toys','3C']]]
+ ];
+ const inner=`<div class="tiers">${T3.map(t=>`<div class="tier ${t[0]}"><b>${esc(t[1])}<small>${esc(t[2])}</small></b><div class="chips">${t[3].map(c=>`<span>${esc(c[0])}<code>${esc(c[1])}</code></span>`).join('')}</div></div>`).join('')}</div>`;
+ return frame('FIG-03',z?'包装上的字号，对应三种审查力度':'Label codes map to three levels of scrutiny',inner,z?'大致分层，具体以国家药监局和市场监管总局的规定为准。消字号“卫消证字”是生产企业的卫生许可，不代表产品功效经过审批。':'A simplified grouping; NMPA and SAMR rules govern the details. The disinfectant code 卫消证字 is a factory hygiene permit, not an approval of what the product does.');
+},
+afla:L=>{
+ const z=L==='zh';
+ const rows=z?[['水沸腾',100,'100°C',''],['炒菜油温',180,'约 180°C',''],['黄曲霉毒素 B1 分解',268,'约 268°C','r']]:[['Boiling water',100,'100 °C',''],['Stir-fry oil',180,'about 180 °C',''],['Aflatoxin B1 breaks down',268,'about 268 °C','r']];
+ const inner=`<div class="bars">${rows.map(r=>`<div class="bar"><span>${esc(r[0])}</span><span class="tr"><i class="${r[3]}" style="width:${r[1]/300*100}%"></i>${val(r[1]/300*100,r[2])}</span></div>`).join('')}</div>`;
+ return frame('FIG-04',z?'家里的烹饪温度够不着它':'Home cooking never gets hot enough',inner,z?'刻度 0–300°C。黄曲霉毒素 B1 约在 268°C 才分解，所以煮、炒、炸都去不掉。来源：世界卫生组织；国际癌症研究机构（IARC）。':'Scale 0–300 °C. Aflatoxin B1 decomposes only around 268 °C, so boiling, frying and baking leave it intact. Sources: WHO; IARC.');
+},
+fish:L=>{
+ const z=L==='zh';
+ const rows=[[z?'沙丁鱼':'Sardine',.013],[z?'三文鱼':'Salmon',.022],[z?'鳕鱼':'Cod',.111],[z?'罐装淡金枪鱼':'Canned light tuna',.126],[z?'长鳍金枪鱼':'Albacore tuna',.350],[z?'大鲭鱼（王鲭）':'King mackerel',.730],[z?'鲨鱼':'Shark',.979],[z?'剑鱼':'Swordfish',.995],[z?'方头鱼（墨西哥湾）':'Tilefish (Gulf)',1.123]];
+ const inner=`<div class="bars">${rows.map(r=>`<div class="bar"><span>${esc(r[0])}</span><span class="tr"><i class="${r[1]>.5?'r':''}" style="width:${r[1]/1.2*100}%"></i>${val(r[1]/1.2*100,r[1].toFixed(3))}</span></div>`).join('')}</div>`;
+ return frame('FIG-05',z?'大型掠食鱼的汞含量是小鱼的几十倍':'Big predators carry dozens of times more mercury',inner,z?'平均汞含量，单位 ppm（毫克/千克）。红色为大型掠食鱼。来源：美国 FDA，商业鱼类汞含量监测（1990–2012）。':'Mean mercury, ppm (mg/kg). Red: large predators. Source: US FDA, Mercury Levels in Commercial Fish and Shellfish (1990–2012).');
+},
+plastic:L=>{
+ const z=L==='zh';
+ const P=[[1,'PET',z?'矿泉水瓶、饮料瓶':'Water and soft-drink bottles',z?'不加热，别长期重复用':'No heat; don’t reuse long-term','no'],
+ [2,'HDPE',z?'牛奶瓶、洗护瓶':'Milk jugs, toiletries',z?'不加热':'No heat','no'],
+ [3,'PVC',z?'部分保鲜膜、管材':'Some cling film, pipes',z?'不碰热食和油脂':'Keep from hot or fatty food','no'],
+ [4,'LDPE',z?'保鲜膜、塑料袋':'Cling film, bags',z?'不加热':'No heat','no'],
+ [5,'PP',z?'饭盒、奶瓶、微波盒':'Food tubs, baby bottles',z?'可微波（看“可微波”标识）':'Microwave-safe if marked','ok'],
+ [6,'PS',z?'泡沫饭盒、一次性杯':'Foam boxes, disposable cups',z?'不装热食':'Not for hot food','no'],
+ [7,z?'其他':'Other',z?'PC、Tritan 等':'PC, Tritan, etc.',z?'看具体材质，PC 可能含 BPA':'Depends; PC may contain BPA','mid']];
+ const tri=n=>`<svg viewBox="0 0 40 38" aria-hidden="true"><path d="M20 3 L37 33 L3 33 Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><text x="20" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor" font-family="Archivo,sans-serif">${n}</text></svg>`;
+ const inner=`<div class="plast">${P.map(p=>`<div class="pc ${p[4]}">${tri(p[0])}<b>${esc(p[1])}</b><span class="mute">${esc(p[2])}</span><span class="vd">${esc(p[3])}</span></div>`).join('')}</div>`;
+ return frame('FIG-06',z?'底部三角里的数字，决定能不能加热':'The number in the triangle decides about heat',inner,z?'塑料回收编号 1–7。蓝色为适合加热的材质。来源：GB 4806 食品接触材料系列标准。':'Resin codes 1–7. Blue: suitable for heating. Source: GB 4806 food-contact material standards.');
+}
+};
+
+/* ---------- articles ---------- */
+const A=[
+{id:'nasal-rinse',fig:'thermo',d:'2026-12-15',
+zh:{topic:'医疗用品',title:'洗鼻用的水：为什么浴室热水比自来水更不该用',deck:'洗鼻盐选对了，水用错了，风险反而更大。问题出在一种喜欢温水的阿米巴。',
+concl:'洗鼻只用烧开过的水（放凉或兑凉开水）、蒸馏水或灭菌水。自来水、浴室热水和矿泉水都不要用。',
+body:[['h','被忽略的信息'],['p','洗鼻盐包装上通常写着“溶于温水”，却很少强调水本身必须无菌。刷牙、洗脸用自来水没有问题，因为水没有从鼻腔进入；洗鼻恰恰是让水从鼻腔进去。'],
+['h','原理：一种从鼻子进入的阿米巴'],['p','**福氏耐格里阿米巴**生活在温暖的淡水和土壤里，也会出现在热水器、水管这类温水环境中。它在约 25–46°C 之间最活跃。'],['p','它只有从鼻腔进入才会致病：沿嗅神经到达大脑，引起原发性阿米巴脑膜脑炎，死亡率超过 97%。喝下去不会感染。病例非常罕见，但几乎都是致命的。'],
+['h','为什么浴室热水更糟'],['p','热水器出来的水没有烧开过，储水和管道里的温水又正好落在它适宜的温度区间。美国疾控中心专门提到，低于约 47°C 的热水器可能藏有这种阿米巴。所以“温的”不等于“干净的”。'],
+['h','矿泉水为什么也不推荐'],['p','瓶装水只保证可以饮用，不保证无菌，不在疾控中心推荐的洗鼻用水里。']],
+todo:['把水烧到滚沸并持续 **1 分钟**（海拔 2000 米以上持续 3 分钟），再放凉到接近体温。','想快一点：热开水兑放凉的开水，或兑蒸馏水。','温度不用精确到 38°C，滴在手腕内侧不烫即可。','烧好的水装进干净的容器加盖，**24 小时内**用完。','洗鼻壶每次用完洗净晾干，定期更换。'],
+src:[['美国疾控中心（CDC）：Naegleria fowleri','https://www.cdc.gov/naegleria/']]},
+en:{topic:'Medical supplies',title:'Water for nasal rinsing: why bathroom hot water is worse than cold tap',deck:'Pick the right rinse salt, use the wrong water, and the risk goes up. The culprit is an amoeba that loves warm water.',
+concl:'Rinse only with boiled water (cooled, or mixed with cooled boiled water), distilled or sterile water. Never tap, bathroom hot water or bottled mineral water.',
+body:[['h','What gets overlooked'],['p','Rinse packets usually say “dissolve in warm water” and rarely stress that the water itself must be sterile. Tap water is fine for brushing teeth because it doesn’t go up your nose. A nasal rinse sends it exactly there.'],
+['h','The mechanism: an amoeba that enters through the nose'],['p','**Naegleria fowleri** lives in warm fresh water and soil, and turns up in water heaters and pipes. It is most active at about 25–46 °C.'],['p','It causes disease only through the nose: it travels along the olfactory nerve to the brain and causes primary amoebic meningoencephalitis, fatal in over 97% of cases. Swallowing it does not infect you. Cases are very rare but almost always deadly.'],
+['h','Why bathroom hot water is worse'],['p','Water from a heater was never boiled, and the warm water in tanks and pipes sits right in its preferred range. The CDC specifically notes that water heaters below about 47 °C can harbour it. Warm is not the same as clean.'],
+['h','Why not bottled mineral water'],['p','Bottled water is safe to drink, not guaranteed sterile, and isn’t on the CDC’s list of rinse-safe water.']],
+todo:['Bring water to a rolling boil for **1 minute** (3 minutes above 2,000 m), then cool to near body temperature.','For speed, mix freshly boiled water with cooled boiled water or distilled water.','No need to hit 38 °C exactly; comfortable on the inside of the wrist is right.','Store boiled water covered in a clean container and use it **within 24 hours**.','Wash and air-dry the rinse bottle after each use, and replace it regularly.'],
+src:[['US CDC: Naegleria fowleri','https://www.cdc.gov/naegleria/']]}},
+
+{id:'rice-metals',fig:'rice',d:'2026-12-15',
+zh:{topic:'食品',title:'大米里看不见的东西：镉和无机砷',deck:'农残人人都知道，但稻米最需要注意的是两种重金属类污染物，而且怎么煮会明显改变你吃进去的量。',
+concl:'换着产地和品牌买米；多加水煮、倒掉米汤，能去掉约四到六成无机砷；婴幼儿不要以米制辅食为主。',
+body:[['h','为什么偏偏是稻米'],['p','水稻长在淹水的田里，淹水的土壤会让砷更容易被根系吸收，所以稻米是饮食中**无机砷**的主要来源之一。**镉**则在酸性土壤里更活跃，南方部分酸性土壤产区风险偏高。'],
+['h','为什么要在意'],['p','无机砷是一类致癌物；镉在体内累积，主要伤肾和骨骼。两者都没有味道，看不出来，洗不干净，靠的是长期少吃。我国标准 GB 2762 对大米的镉和无机砷限量都是 0.2 mg/kg。'],
+['h','糙米不一定更健康'],['p','砷集中在麸皮层，所以糙米的无机砷通常高于白米。糙米营养更多，可以吃，但最好和白米、其他谷物换着吃。'],
+['h','煮法的影响比想象中大'],['p','常规“吸干法”把水全部吸进米里，砷也全留着。多加水（6–10 倍）煮、倒掉米汤，美国 FDA 估计可去掉约 40–60%。英国谢菲尔德大学的研究提出“先焯再吸干”：先把米在开水里煮约 5 分钟、倒掉水，再加新水按常规煮，糙米约去掉 54%，白米约 74%，营养损失更少。'],
+['h','婴幼儿要特别注意'],['p','婴幼儿按体重算吃得多，米粉、米饼又是常见辅食。欧盟对婴幼儿食品用大米的无机砷限量为 0.10 mg/kg，比成人更严。辅食最好燕麦、小米等谷物轮换。']],
+todo:['换着产地和品牌买米，不要多年只吃同一个产地。','用“先焯再吸干”或多水煮倒米汤的方法。','糙米和白米、杂粮轮换着吃。','婴幼儿辅食不要只靠米粉和米饼。','买小包装，看生产日期，开封后密封防潮。'],
+src:[['美国 FDA：食品中的砷','https://www.fda.gov/food/environmental-contaminants-food/arsenic-food-and-dietary-supplements'],['Menon 等，2021，Science of the Total Environment（先焯再吸干法）',''],['GB 2762《食品中污染物限量》','']]},
+en:{topic:'Food',title:'What you can’t see in rice: cadmium and inorganic arsenic',deck:'Everyone worries about pesticide. With rice, the bigger issue is two metal contaminants, and how you cook it changes how much you eat.',
+concl:'Rotate where your rice comes from; boiling in excess water and draining removes roughly 40–60% of inorganic arsenic; don’t build a baby’s diet around rice products.',
+body:[['h','Why rice in particular'],['p','Rice grows in flooded paddies, and flooding makes arsenic in soil easier for roots to take up. That makes rice one of the main dietary sources of **inorganic arsenic**. **Cadmium** is more mobile in acidic soils, so some acidic-soil regions run higher.'],
+['h','Why it matters'],['p','Inorganic arsenic is a Group 1 carcinogen; cadmium accumulates and harms kidneys and bones. Neither has a taste or washes off. The defence is lower long-term intake. China’s GB 2762 caps both at 0.2 mg/kg in rice.'],
+['h','Brown rice isn’t automatically healthier'],['p','Arsenic concentrates in the bran, so brown rice usually carries more than white. It is still more nutritious; just rotate it with white rice and other grains.'],
+['h','Cooking matters more than you’d think'],['p','The usual absorption method keeps all the arsenic in the pot. Boiling in 6–10 parts water and draining removes about 40–60%, says the US FDA. A University of Sheffield method, parboil then absorb, boils rice for about 5 minutes, drains, then cooks it normally in fresh water: about 54% removed from brown rice and 74% from white, with less nutrient loss.'],
+['h','Babies need extra care'],['p','Infants eat more per kilo of body weight, and rice cereal and rice cakes are common first foods. The EU caps inorganic arsenic at 0.10 mg/kg in rice for infant food, stricter than for adults. Rotate in oats, millet and other grains.']],
+todo:['Rotate rice origins and brands rather than eating one source for years.','Cook with parboil-then-absorb, or boil in excess water and drain.','Rotate brown rice with white rice and other grains.','Don’t rely on rice cereal and rice cakes for babies.','Buy small bags, check the date, and keep opened rice sealed and dry.'],
+src:[['US FDA: Arsenic in food','https://www.fda.gov/food/environmental-contaminants-food/arsenic-food-and-dietary-supplements'],['Menon et al., 2021, Science of the Total Environment (parboil-then-absorb)',''],['GB 2762, Maximum levels of contaminants in foods','']]}},
+
+{id:'label-codes',fig:'tiers',d:'2026-12-15',
+zh:{topic:'资质与标签',title:'同样叫“修复”“抑菌”，监管级别可能差好几档',deck:'包装上那串字号决定了这个产品经过多严的审查。看懂它，比看广告词有用得多。',
+concl:'先判断产品应该属于哪一类，再看编号对不对，最后在官网查得到才算。',
+body:[['h','被忽略的信息'],['p','同样是“洗鼻”“修复”“抑菌”的产品，可能按药品、医疗器械、化妆品、消毒产品或普通商品管理。前几类上市前要审查安全性和效果，后几类只需备案或生产许可。广告词一样，背后的门槛却差得很远。'],
+['h','最常见的几个混淆'],['p','**消字号药膏**：消毒产品不能宣称治疗，但“消字号”婴儿湿疹膏、抑菌膏多次被查出非法添加激素。宣称“纯天然、一抹就好”的最可疑。'],['p','**械字号面膜**：这个说法本身就不规范。医用敷料是医疗器械，用于特定的皮肤护理场景，不是天天敷的护肤品。'],['p','**保健食品**：认准蓝帽子标志，它不能宣称治疗疾病。“健字号”早已取消，还印着它的要警惕。'],['p','**特殊化妆品**：美白祛斑、防晒、染发、烫发、防脱必须有“国妆特字”，没有却宣称这些功效就有问题。'],
+['h','印着有，不等于是真的'],['p','编号可以被冒用或编造。药品、医疗器械、化妆品都能在国家药监局网站按编号查到；3C 证书在认监委查；保健食品在市场监管总局特殊食品信息查询平台查。查不到，或者查到的产品名和包装不一致，就不要买。'],
+['h','执行标准号也会说话'],['p','GB 开头是国家标准；Q/ 开头是企业自己制定的标准，通常更宽松。同类产品里，执行国标的更有底。']],
+todo:['先问：这个东西按理应该是药、器械、化妆品还是普通商品？','核对包装上的字号是否和这个类别对得上。','去官网按编号查，核对产品名称和厂家。','警惕宣称治疗效果的消字号、食字号产品。','对比执行标准：GB 优于 Q/。'],
+src:[['国家药品监督管理局（数据查询）','https://www.nmpa.gov.cn'],['国家认证认可监督管理委员会（3C）','https://www.cnca.gov.cn']]},
+en:{topic:'Labels & approvals',title:'Same “repair” claim, very different scrutiny',deck:'The code on a Chinese package tells you how hard the product was checked. It is more useful than the slogan.',
+concl:'Work out which category the product should be in, check the code matches, and count it only if the official site finds it.',
+body:[['h','What gets overlooked'],['p','Products that all claim to “rinse”, “repair” or “kill germs” may be regulated as drugs, medical devices, cosmetics, disinfectants or ordinary goods. The first groups are reviewed for safety and effect before sale; the last only file paperwork or hold a factory licence. Same advertising, very different bar.'],
+['h','The common mix-ups'],['p','**Disinfectant-class creams**: disinfectants may not claim to treat anything, yet baby eczema and “antibacterial” creams in this class have repeatedly been found with hidden steroids. “All natural, clears in one go” is the red flag.'],['p','**“Medical-device masks”**: a misnomer. Medical dressings are devices for specific skin conditions, not daily skincare.'],['p','**Health foods**: look for the blue hat logo; they may not claim to cure disease. The old 健字号 mark was abolished long ago.'],['p','**Special-use cosmetics**: whitening, sunscreen, hair dye, perm and anti-hair-loss products need a 国妆特字 approval.'],
+['h','Printed is not proof'],['p','Codes can be borrowed or invented. Drugs, devices and cosmetics can be looked up by number on the NMPA website; 3C certificates at CNCA; health foods on SAMR’s special-food platform. No record, or a mismatched name, means don’t buy.'],
+['h','The standard number speaks too'],['p','GB means a national standard; Q/ is the company’s own, usually looser.']],
+todo:['Ask what the product should legally be: drug, device, cosmetic or ordinary good.','Check that the code on the box fits that category.','Look the number up on the official site and match name and maker.','Distrust disinfectant- or food-class products that claim to treat.','Prefer GB standards over Q/.'],
+src:[['NMPA, China (database search)','https://www.nmpa.gov.cn'],['CNCA, China (3C certification)','https://www.cnca.gov.cn']]}},
+
+{id:'aflatoxin',fig:'afla',d:'2026-12-15',
+zh:{topic:'食品',title:'黄曲霉毒素：煮不掉的霉',deck:'它来自受潮发霉的坚果、粮食和油，耐高温，普通烹饪去不掉，被列为一类致癌物。',
+concl:'发苦的坚果立刻吐掉，霉变的粮食整包扔，不买小作坊土榨花生油，竹木砧板发霉就换。',
+body:[['h','被忽略的信息'],['p','很多人以为发霉的东西“煮一煮、炸一炸就没事了”。黄曲霉毒素 B1 要到约 268°C 才分解，家里的煮、炒、炸都达不到。它也不一定看得见：霉斑去掉了，毒素可能已经渗进去。'],
+['h','它藏在哪里'],['p','**花生、玉米、坚果、大米**在温暖潮湿的环境下最容易产生。**小作坊土榨花生油**不经精炼，原料一旦霉变，毒素就留在油里，是抽检超标的重灾区。发霉的**竹木砧板和筷子**也可能带有。'],
+['h','为什么危险'],['p','黄曲霉毒素被国际癌症研究机构列为一类致癌物，主要伤肝。和乙肝病毒感染叠加时，肝癌风险会明显升高。'],
+['h','能尝出来的信号'],['p','发苦、有哈喇味的坚果和花生是霉变的信号，立刻吐掉并漱口。但尝不出来不等于没有，所以储存比辨别更重要。']],
+todo:['坚果、花生买小包装，密封放阴凉干燥处，尽快吃完。','吃到发苦的立刻吐掉并漱口。','粮食发霉整包扔，不要挑掉霉粒继续吃。','食用油选正规精炼产品，不买散装土榨花生油。','竹木砧板、筷子发霉就换新的，不是洗洗就行。'],
+src:[['世界卫生组织：霉菌毒素','https://www.who.int/news-room/fact-sheets/detail/mycotoxins'],['国际癌症研究机构（IARC）专著：黄曲霉毒素','']]},
+en:{topic:'Food',title:'Aflatoxin: the mould you can’t cook out',deck:'It comes from damp, mouldy nuts, grains and oil, survives high heat, and is a Group 1 carcinogen.',
+concl:'Spit out bitter nuts, bin mouldy grain whole, avoid small-mill peanut oil, and replace mouldy wooden boards.',
+body:[['h','What gets overlooked'],['p','Many people assume boiling or frying makes mouldy food safe. Aflatoxin B1 breaks down only around 268 °C, well beyond home cooking. It isn’t always visible either: cut off the mould and the toxin may already have spread.'],
+['h','Where it hides'],['p','**Peanuts, corn, nuts and rice** stored warm and damp. **Unrefined peanut oil from small mills**: if the nuts were mouldy, the toxin stays in the oil, and these oils top the failed-test lists. Mouldy **wooden boards and chopsticks** can carry it too.'],
+['h','Why it’s dangerous'],['p','IARC classifies aflatoxins as Group 1 carcinogens. They mainly damage the liver, and together with hepatitis B infection they sharply raise liver cancer risk.'],
+['h','The warning you can taste'],['p','A bitter or rancid nut is a sign of mould: spit it out and rinse. But no taste doesn’t mean no toxin, so storage matters more than detection.']],
+todo:['Buy nuts in small packs, keep them sealed, cool and dry, and finish them soon.','Spit out anything bitter and rinse your mouth.','Throw away mouldy grain whole; don’t pick out the bad bits.','Choose refined oil from established brands; skip loose small-mill peanut oil.','Replace mouldy wooden boards and chopsticks rather than washing them.'],
+src:[['WHO: Mycotoxins','https://www.who.int/news-room/fact-sheets/detail/mycotoxins'],['IARC Monographs: Aflatoxins','']]}},
+
+{id:'fish-mercury',fig:'fish',d:'2026-12-15',
+zh:{topic:'食品',title:'鱼越大，汞越多',deck:'汞会沿着食物链一级级放大。同样是吃鱼，选对种类比吃多少更重要。',
+concl:'多吃三文鱼、沙丁鱼、鳕鱼这类小型或低汞鱼，少吃剑鱼、鲨鱼、方头鱼、大鲭鱼；孕妇和儿童尤其如此。',
+body:[['h','被忽略的信息'],['p','大家都知道吃鱼好，却很少有人区分鱼的种类。同样一份鱼，剑鱼的平均汞含量是三文鱼的四十多倍。'],
+['h','原理：生物放大'],['p','水里的汞被微生物转化成**甲基汞**，先进入浮游生物，再被小鱼吃掉，小鱼又被大鱼吃掉。甲基汞很难排出，每往上一级就浓缩一次，所以寿命长、处在食物链顶端的大型掠食鱼最高。'],
+['h','为什么孕妇和儿童要特别注意'],['p','甲基汞主要影响神经系统发育。胎儿和幼儿的大脑正在发育，对它最敏感。'],
+['h','不是不吃鱼'],['p','鱼提供优质蛋白和 omega-3 脂肪酸，对心脏和大脑发育都有好处。美国 FDA 和环保署的建议是：成人每周吃两到三份低汞鱼，避开汞含量最高的几种。']],
+todo:['日常首选三文鱼、沙丁鱼、鳕鱼、虾、罐装淡金枪鱼等低汞品种。','少吃剑鱼、鲨鱼、方头鱼、大鲭鱼、大目金枪鱼。','孕妇、备孕和哺乳期，以及幼儿，避开高汞鱼。','长鳍金枪鱼（白金枪鱼）汞含量中等，适量即可。','在新西兰可参考 MPI 给孕妇的吃鱼建议。'],
+src:[['美国 FDA：商业鱼类和贝类汞含量（1990–2012）','https://www.fda.gov/food/environmental-contaminants-food/mercury-levels-commercial-fish-and-shellfish-1990-2012'],['美国 FDA / EPA：吃鱼建议','https://www.fda.gov/food/consumers/advice-about-eating-fish'],['新西兰初级产业部（MPI）食品安全','https://www.mpi.govt.nz/food-safety-home/']]},
+en:{topic:'Food',title:'The bigger the fish, the more mercury',deck:'Mercury concentrates up the food chain. Which fish you choose matters more than how much you eat.',
+concl:'Favour salmon, sardines, cod and other small or low-mercury fish; limit swordfish, shark, tilefish and king mackerel, especially in pregnancy and for children.',
+body:[['h','What gets overlooked'],['p','Everyone knows fish is good for you; few distinguish between species. Serving for serving, swordfish averages over forty times the mercury of salmon.'],
+['h','The mechanism: biomagnification'],['p','Microbes turn mercury in water into **methylmercury**, which enters plankton, then small fish, then the fish that eat them. It is hard to excrete, so it concentrates at each step. Long-lived predators at the top carry the most.'],
+['h','Why pregnancy and childhood matter'],['p','Methylmercury mainly affects the developing nervous system. Foetuses and young children are the most sensitive.'],
+['h','This isn’t “don’t eat fish”'],['p','Fish provides quality protein and omega-3 fats that benefit the heart and brain development. The US FDA and EPA advise adults to eat two to three servings of low-mercury fish a week while avoiding the highest-mercury species.']],
+todo:['Make salmon, sardines, cod, shrimp and canned light tuna your everyday choices.','Limit swordfish, shark, tilefish, king mackerel and bigeye tuna.','Avoid high-mercury fish when pregnant, planning pregnancy, breastfeeding, and for young children.','Albacore (white) tuna is moderate; eat it in moderation.','In New Zealand, see MPI’s fish advice for pregnancy.'],
+src:[['US FDA: Mercury levels in commercial fish and shellfish (1990–2012)','https://www.fda.gov/food/environmental-contaminants-food/mercury-levels-commercial-fish-and-shellfish-1990-2012'],['US FDA / EPA: Advice about eating fish','https://www.fda.gov/food/consumers/advice-about-eating-fish'],['New Zealand MPI food safety','https://www.mpi.govt.nz/food-safety-home/']]}},
+
+{id:'plastics-heat',fig:'plastic',d:'2026-12-15',
+zh:{topic:'家居',title:'能不能加热，看底部那个小三角',deck:'塑料编号、釉色和密胺材质，决定了一件餐具能不能碰热的和酸的。',
+concl:'加热只用 5 号 PP（标“可微波”）、玻璃或白色内壁的陶瓷；彩色内壁的瓷器搪瓷和密胺餐具不碰热和酸。',
+body:[['h','被忽略的信息'],['p','大多数人看餐具只看好不好看、结不结实。真正决定安全的是材质，而材质信息往往就印在底部一个不起眼的小三角里。'],
+['h','塑料：1 到 7 号各不相同'],['p','只有 **5 号 PP** 适合加热，而且最好有“可微波”标识。7 号是“其他”，其中的 PC（聚碳酸酯）可能释放双酚 A（BPA），老式奶瓶和水杯常用。泡沫饭盒是 6 号 PS，不适合装热食。'],
+['h','彩色釉：漂亮的内壁可能有铅镉'],['p','陶瓷和搪瓷的彩色釉料可能含铅、镉，遇到酸性和热的食物时更容易溶出。盛装食物的一面最好选白色或素色，彩绘在外壁的问题不大。'],
+['h','密胺：看起来像瓷，其实是塑料'],['p','密胺（仿瓷）餐具由三聚氰胺和甲醛制成，耐摔，但遇高温和酸会迁移出三聚氰胺和甲醛。它不能进微波炉，也不该装滚烫或酸性的食物。'],
+['h','金属也有讲究'],['p','不锈钢选 304 或 316；201 含锰较高，不适合长期接触酸性食物。铝锅不要长时间存放酸性食物。认准“食品接触用”字样和 GB 4806 系列标准。']],
+todo:['微波加热只用 5 号 PP（标“可微波”）、玻璃或陶瓷。','PC 材质的旧奶瓶、水杯换掉。','选白色或素色内壁的碗盘，彩色内壁不装热汤和酸性食物。','密胺餐具不进微波炉，不装滚烫或酸的食物。','不锈钢选 304 / 316，认准“食品接触用”和 GB 4806。'],
+src:[['GB 4806 食品接触材料及制品系列标准',''],['GB/T 16288 塑料制品的标志','']]},
+en:{topic:'Home',title:'Can it be heated? Check the little triangle',deck:'Resin codes, glaze colour and melamine decide whether tableware can touch hot or acidic food.',
+concl:'Heat only in #5 PP marked microwave-safe, glass, or white-glazed ceramic. Keep coloured-glaze bowls and melamine away from heat and acid.',
+body:[['h','What gets overlooked'],['p','Most of us judge tableware on looks and sturdiness. What decides safety is the material, and that’s usually stamped in a small triangle underneath.'],
+['h','Plastics: codes 1 to 7 differ'],['p','Only **#5 PP** suits heating, ideally marked microwave-safe. #7 means “other”, and the polycarbonate within it can release BPA; it was common in older baby bottles and cups. Foam takeaway boxes are #6 PS and shouldn’t hold hot food.'],
+['h','Coloured glaze: pretty interiors can leach lead and cadmium'],['p','Coloured glazes on ceramic and enamelware may contain lead and cadmium, which leach more with hot and acidic food. Choose white or plain on the food side; decoration on the outside is fine.'],
+['h','Melamine: looks like china, is plastic'],['p','Melamine tableware is made from melamine and formaldehyde. It is hard to break, but heat and acid make both migrate into food. It must not go in the microwave or hold scalding or acidic food.'],
+['h','Metals have rules too'],['p','Choose 304 or 316 stainless; 201 is higher in manganese and less suited to acidic food. Don’t store acidic food in aluminium. In China, look for “食品接触用” and the GB 4806 standards.']],
+todo:['Microwave only in #5 PP marked microwave-safe, glass or ceramic.','Retire old polycarbonate bottles and cups.','Pick white or plain interiors; keep coloured ones away from hot soup and acid.','Keep melamine out of the microwave and away from scalding or acidic food.','Choose 304 or 316 stainless steel with food-contact marking.'],
+src:[['GB 4806 series, food-contact materials and articles',''],['GB/T 16288, marking of plastic products','']]}}
+];
+
+/* ---------- render ---------- */
+const $=id=>document.getElementById(id);
+let L;
+try{const s=localStorage.getItem('fp-lang');L=s==='en'||s==='zh'?s:null}catch(e){}
+if(!L)L=/^zh/i.test(navigator.language||'')?'zh':'en';
+
+const latest=A.map(a=>a.d).sort().pop();
+const mins=a=>{const x=a[L];const txt=[x.title,x.deck,x.concl,...x.body.map(b=>b[1]),...x.todo].join(' ');return Math.max(2,Math.round(L==='zh'?txt.length/400:txt.split(/\s+/).length/220))};
+
+function statics(){
+ const d=T[L];
+ document.documentElement.lang=L==='zh'?'zh-CN':'en';
+ document.querySelectorAll('[data-i]').forEach(el=>{const v=d[el.dataset.i];if(typeof v==='string')el.textContent=v});
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+ $('dc').innerHTML=d.dc.map(x=>`<div><dt>${esc(x[0])}</dt><dd>${esc(x[1].replace('{n}',A.length).replace('{d}',latest))}</dd></div>`).join('');
+ $('method').innerHTML=d.method.map(m=>`<li><b>${esc(m[0])}</b><span>${esc(m[1])}</span></li>`).join('');
+ $('heroFig').innerHTML=FIG.thermo(L);
+ $('list').innerHTML=A.map(a=>`<a class="item" href="#${a.id}"><span class="meta"><b>${esc(a[L].topic)}</b><span>${esc(d.min.replace('{m}',mins(a)))}</span></span><h3>${esc(a[L].title)}</h3><p>${esc(a[L].deck)}</p></a>`).join('');
+}
+
+function article(a){
+ const d=T[L],x=a[L],i=A.indexOf(a);
+ document.title=x.title+' · '+(L==='zh'?'小字':'The Fine Print');
+ $('aTopic').textContent=x.topic;$('aTitle').textContent=x.title;$('aDeck').textContent=x.deck;
+ $('aMeta').innerHTML=`<span>${esc(d.upd)} <b>${a.d}</b></span><span>${esc(d.min.replace('{m}',mins(a)))}</span><span>${L==='zh'?'中文':'English'}</span>`;
+ $('aConcl').textContent=x.concl;
+ $('aFig').innerHTML=FIG[a.fig](L);
+ $('aBody').innerHTML=x.body.map(b=>b[0]==='h'?`<h2>${esc(b[1])}</h2>`:`<p>${md(b[1])}</p>`).join('');
+ $('aTodo').innerHTML=x.todo.map(t=>`<li>${md(t)}</li>`).join('');
+ $('aSrc').innerHTML=x.src.map(s=>`<li>${s[1]?`<a href="${s[1]}">${esc(s[0])}</a>`:esc(s[0])}</li>`).join('');
+ const p=A[i-1],n=A[i+1];
+ $('aPN').innerHTML=(p?`<a href="#${p.id}"><span>${esc(d.prev)}</span>${esc(p[L].title)}</a>`:'<span></span>')+(n?`<a href="#${n.id}"><span>${esc(d.next)}</span>${esc(n[L].title)}</a>`:'');
+ $('side').innerHTML=A.map(o=>`<a href="#${o.id}"${o===a?' aria-current="page"':''}>${esc(o[L].title)}</a>`).join('');
+}
+
+function route(scroll){
+ const id=location.hash.slice(1),a=A.find(o=>o.id===id);
+ $('home').hidden=!!a;$('article').hidden=!a;
+ if(a){article(a);if(scroll)window.scrollTo(0,0)}
+ else{document.title=T[L].title;if(scroll&&id&&$(id))$(id).scrollIntoView()}
+}
+
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.l===L)return;L=b.dataset.l;try{localStorage.setItem('fp-lang',L)}catch(err){}statics();route(false)});
+addEventListener('hashchange',()=>route(true));
+
+statics();route(true);
+}
+</script>
+</body>
+</html>
