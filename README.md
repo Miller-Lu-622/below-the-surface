@@ -1,6 +1,6 @@
 # Below the Surface · 水面之下
 
-**What every industry knows and rarely says.** A bilingual (English / 中文) field guide to the hidden information behind everyday things: the standards and marks, approval tiers, unseen contaminants and usage traps. It is built as a **MERN application split into microservices**.
+**What every industry knows and rarely says.** A bilingual (English / 中文) field guide to the hidden information behind everyday things and everyday systems: the standards and marks, approval tiers, unseen contaminants and usage traps, and the channels, deadlines and framing that decide whether a report, complaint or dispute goes anywhere. It is built as a **MERN application split into microservices**.
 
 **Live (static build):** https://miller-lu-622.github.io/below-the-surface/ · **Architecture page:** [`#/architecture`](https://miller-lu-622.github.io/below-the-surface/#/architecture)
 

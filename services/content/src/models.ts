@@ -1,5 +1,5 @@
 import mongoose, { Schema, type Connection } from 'mongoose';
-import type { ChangelogEntry, Field, Situation, Topic } from '@bts/shared';
+import type { Field, Situation, Topic } from '@bts/shared';
 
 /**
  * Mongoose models. Shape validation lives in the shared zod schemas (one source of truth for the
@@ -44,14 +44,11 @@ const situationSchema = new Schema<Situation>(
   { timestamps: true, versionKey: false },
 );
 
-const changelogSchema = new Schema<ChangelogEntry>({ date: String, en: String, zh: String }, { versionKey: false });
-
 export function models(conn: Connection = mongoose.connection) {
   return {
     Field: conn.models.Field ?? conn.model<Field>('Field', fieldSchema),
     Topic: conn.models.Topic ?? conn.model<Topic>('Topic', topicSchema),
     Situation: conn.models.Situation ?? conn.model<Situation>('Situation', situationSchema),
-    Changelog: conn.models.Changelog ?? conn.model<ChangelogEntry>('Changelog', changelogSchema),
   };
 }
 export type Models = ReturnType<typeof models>;

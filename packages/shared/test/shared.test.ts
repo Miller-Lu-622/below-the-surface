@@ -8,9 +8,9 @@ const snap = { version: 't', ...data };
 
 describe('seed data', () => {
   it('validates against the shared schemas and keeps references intact', () => {
-    expect(data.fields).toHaveLength(8);
+    expect(data.fields).toHaveLength(9);
     expect(data.topics.length).toBeGreaterThanOrEqual(28);
-    expect(data.situations).toHaveLength(11);
+    expect(data.situations).toHaveLength(14);
   });
   it('builds a catalog with matching totals in both languages', () => {
     const c = catalog(snap);

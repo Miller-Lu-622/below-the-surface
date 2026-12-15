@@ -41,11 +41,10 @@ const topics = TP.map((t, order) => ({
   sources: t.src.map(([en, zh, url]) => ({ en, zh, url: url || null })),
 }));
 const situations = SC.map((s, order) => ({ _id: s.id, order, icon: s.ic, topics: s.t, en: pair(s.en), zh: pair(s.zh) }));
-const changelog = LOG.map(([date, en, zh]) => ({ date, en, zh }));
 
 mkdirSync(out, { recursive: true });
 const w = (n, v) => writeFileSync(`${out}/${n}.json`, JSON.stringify(v, null, 1) + '\n');
-w('fields', fields); w('topics', topics); w('situations', situations); w('changelog', changelog);
+w('fields', fields); w('topics', topics); w('situations', situations); // the old LOG now lives in CHANGELOG.md
 mkdirSync('apps/web/src/i18n', { recursive: true });
 writeFileSync('apps/web/src/i18n/strings.json', JSON.stringify(T, null, 1) + '\n');
 writeFileSync('apps/web/src/icons.json', JSON.stringify(IC, null, 1) + '\n');

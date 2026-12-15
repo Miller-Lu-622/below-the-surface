@@ -36,3 +36,61 @@ pre.code{background:var(--uv);color:#ece8ff;padding:18px 20px;border-radius:16px
 .toplist{counter-reset:none}
 .toplist a:hover{text-decoration:underline}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+
+/* ===== v8: warm paper. Still bright, but no glare: ivory and sand instead of pure white ===== */
+:root{--bg:#f6f3ec;--paper:#eee9de;--card:#fbf9f4;--ink:#1d1b17;--mute:#5e5951;--line:#e2dbcd;--grid:#e9e3d6;
+--acc:#4a34c7;--accs:#ece8fa;--hot:#d4492d;--hots:#fbede6;--uv:#18122f;--glow:#efe9ff;
+--sh:0 1px 2px rgba(70,52,24,.05),0 10px 26px -14px rgba(70,52,24,.16);--sh2:0 2px 4px rgba(70,52,24,.06),0 22px 44px -20px rgba(70,52,24,.24)}
+body{background:var(--bg);color:var(--ink)}
+/* paper grain: an SVG noise tile at very low alpha, above backgrounds, below the header and dialogs */
+body::before{content:"";position:fixed;inset:0;z-index:9;pointer-events:none;opacity:.55;mix-blend-mode:multiply;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .36 0 0 0 0 .26 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.top{background:rgba(246,243,236,.84);border-bottom-color:var(--line)}
+.uvh{background:radial-gradient(900px 520px at 88% -4%,rgba(205,192,255,.42) 0,rgba(205,192,255,0) 70%),radial-gradient(720px 480px at -6% 104%,rgba(255,209,186,.42) 0,rgba(255,209,186,0) 70%),var(--bg)}
+.zs{background:linear-gradient(180deg,var(--bg) 0%,var(--paper) 100%)}
+.zf,.z1b{background:var(--bg)}
+.z1,.z2,.zr{background:var(--paper)}
+.z1{background:linear-gradient(180deg,var(--paper),#ebe5d8)}
+.tail{background:linear-gradient(180deg,var(--paper),var(--uv))}
+.glass{background:var(--card);border-color:var(--line);box-shadow:var(--sh)}
+.cat:hover,.trow:hover,.scard:hover,.ftile:hover,.nw:hover,.thing:hover{background:#fdfcf8}
+.tile{background:var(--accs);border-color:#e0daf7}
+.hid li{background:var(--card);border-color:var(--line)}
+.hid li.hot{background:var(--hots);border-color:#f3d6ca}
+.palfoot{background:var(--paper)}
+.pr[aria-selected=true],.pr:hover{background:var(--accs)}
+kbd{background:var(--card);border-color:var(--line)}
+.modebar{background:var(--card)}
+.archsvg .nd rect{fill:var(--card)}
+.archsvg .db rect{fill:var(--paper)}
+::selection{background:#ddd4ff}
+
+/* ===== v8 lamp: the claim stays, struck through; the truth glows beneath it ===== */
+.lamp{background:var(--card);border-color:var(--line)}
+.layers{--rx:72%;--ry:clamp(74px,8vw,100px);background:var(--card)}
+.lrw{height:auto;padding:14px 14px 13px;justify-content:flex-start}
+.lrw .claim{display:block;font-size:clamp(19px,2vw,23px);font-weight:700;letter-spacing:-.01em;line-height:1.15}
+.lrw .sub{display:grid;margin-top:5px}
+.lrw .sub>*{grid-area:1/1;align-self:start}
+.lrw small.tag{font-size:13px;color:var(--mute)}
+.lrw .truth{font-size:13.5px;line-height:1.45;font-weight:600}
+.lrw .truth em{display:block;font-style:normal;font-weight:500;font-size:11.5px;letter-spacing:.02em;margin-top:2px}
+.surf .lrw .truth{visibility:hidden}
+.uvl{background:radial-gradient(ellipse 80% 140% at var(--x) var(--y),#f1ecff 0,#e7e0fd 55%,#ddd3fb 100%)}
+.uvl .lrw{border-top-color:rgba(74,52,199,.16)}
+.uvl .lrw .tag{visibility:hidden}
+.uvl .lrw b.claim{font-size:clamp(19px,2vw,23px);font-weight:700;line-height:1.15;color:rgba(29,27,23,.42);text-shadow:none;
+  text-decoration:line-through;text-decoration-color:var(--hot);text-decoration-thickness:2px}
+.uvl .lrw .truth{color:var(--acc);text-shadow:0 0 16px rgba(120,90,255,.35)}
+.uvl .lrw .truth em{color:#8b80c9}
+.beam{box-shadow:0 0 0 1px rgba(120,90,255,.22),0 0 60px 12px rgba(140,110,255,.2)}
+:lang(zh) .lrw .truth{font-size:13.5px}
+/* identical metrics in both layers (beats the legacy .surf/.uvl rules) */
+.layers .lrw b.claim{font-size:clamp(19px,2vw,23px);font-weight:700;letter-spacing:-.01em;line-height:1.15}
+.layers .lrw small.tag{margin-top:0;font-size:13px}
+.yourbox{margin-top:16px;padding:24px;border-radius:var(--r)}
+.yourbox .big{font-family:var(--serif);font-size:44px;line-height:1;color:#fff}
+.yourbox .big b{font-weight:400;color:#c9bcff}
+.yourbox .mute{margin:10px 0 18px}
+.z3 .yourbox .btn{background:#fff;color:var(--uv)}
+.uvh .stats{margin-top:30px}

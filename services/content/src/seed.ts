@@ -14,7 +14,6 @@ export function loadSeed(dir = process.env.SEED_DIR ?? resolve(dirname(fileURLTo
     fields: read('fields'),
     topics: read('topics'),
     situations: read('situations'),
-    changelog: read('changelog'),
   });
   // referential checks the schema can't express
   const fields = new Set(data.fields.map((f) => f._id));

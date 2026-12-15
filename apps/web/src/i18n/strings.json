@@ -14,7 +14,7 @@
    [
     "grid",
     "By field",
-    "Eight fields, from food to pets",
+    "Nine fields, from food to your rights",
     "#fields"
    ],
    [
@@ -198,7 +198,10 @@
   "topP": "The hidden points readers have uncovered most, from the progress service.",
   "readers": "{n} readers",
   "modeLive": "live microservices",
-  "modeStatic": "static snapshot"
+  "modeStatic": "static snapshot",
+  "yourH": "Your progress",
+  "yourP": "What you uncover is remembered in this browser{sync}.",
+  "yourSync": " and synced anonymously"
  },
  "zh": {
   "brand": "水面之下",
@@ -215,7 +218,7 @@
    [
     "grid",
     "按领域",
-    "从食品到宠物的八个领域",
+    "从食品到维权的九个领域",
     "#fields"
    ],
    [
@@ -399,6 +402,9 @@
   "topP": "读者揭开最多的隐藏信息，数据来自进度服务。",
   "readers": "{n} 位读者",
   "modeLive": "在线微服务",
-  "modeStatic": "静态快照"
+  "modeStatic": "静态快照",
+  "yourH": "你的进度",
+  "yourP": "你揭开的内容记在这个浏览器里{sync}。",
+  "yourSync": "，并匿名同步"
  }
 }

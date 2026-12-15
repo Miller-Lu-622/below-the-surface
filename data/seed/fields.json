@@ -94,5 +94,17 @@
    "title": "宠物",
    "description": "决定一种食物能否当主粮的标签，和会让宠物中毒的食物。"
   }
+ },
+ {
+  "_id": "civic",
+  "order": 8,
+  "en": {
+   "title": "Rules & recourse",
+   "description": "Reports, complaints, leases and jobs: the channels, deadlines and framing that decide whether anything happens."
+  },
+  "zh": {
+   "title": "规则与维权",
+   "description": "举报、投诉、租房和工作：决定一件事能不能办成的渠道、时限和说法。"
+  }
  }
 ]

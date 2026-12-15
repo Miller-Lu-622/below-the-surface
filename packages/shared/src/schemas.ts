@@ -61,14 +61,11 @@ export const Situation = z.object({
   zh: Pair,
 });
 
-export const ChangelogEntry = z.object({ date: Day, en: z.string(), zh: z.string() });
-
 export const Snapshot = z.object({
   version: z.string(),
   fields: z.array(Field),
   topics: z.array(Topic),
   situations: z.array(Situation),
-  changelog: z.array(ChangelogEntry),
 });
 
 /** "topic-id:index" points at one hidden point of one topic. */
@@ -81,5 +78,4 @@ export type Field = z.infer<typeof Field>;
 export type Topic = z.infer<typeof Topic>;
 export type TopicInput = z.infer<typeof TopicInput>;
 export type Situation = z.infer<typeof Situation>;
-export type ChangelogEntry = z.infer<typeof ChangelogEntry>;
 export type Snapshot = z.infer<typeof Snapshot>;

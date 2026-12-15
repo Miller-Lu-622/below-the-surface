@@ -3082,7 +3082,7 @@
   "order": 21,
   "updated": "2026-12-15",
   "figure": null,
-  "recent": true,
+  "recent": false,
   "en": {
    "title": "Meat & eggs: drug residues and withdrawal periods",
    "summary": "Animals treated with veterinary drugs must wait out a withdrawal period before slaughter or laying. “Antibiotic-free” labels sit on top of that system.",
@@ -3260,7 +3260,7 @@
   "order": 22,
   "updated": "2026-12-15",
   "figure": null,
-  "recent": true,
+  "recent": false,
   "en": {
    "title": "Pet food: what “complete and balanced” means",
    "summary": "One line on the label decides whether a food can be a pet’s whole diet, and some human foods are quietly toxic.",
@@ -3433,7 +3433,7 @@
   "order": 23,
   "updated": "2026-12-15",
   "figure": null,
-  "recent": true,
+  "recent": false,
   "en": {
    "title": "Toothpaste: the fluoride number",
    "summary": "Cavity protection comes down to one figure on the tube, written either as a percentage or in ppm.",
@@ -3580,7 +3580,7 @@
   "order": 24,
   "updated": "2026-12-15",
   "figure": null,
-  "recent": true,
+  "recent": false,
   "en": {
    "title": "Insect repellents: active ingredient and concentration",
    "summary": "Only a few actives are proven, and the percentage sets how long protection lasts, not how strong it is.",
@@ -3719,7 +3719,7 @@
   "order": 25,
   "updated": "2026-12-15",
   "figure": null,
-  "recent": true,
+  "recent": false,
   "en": {
    "title": "Children’s fever medicine: concentration and dose",
    "summary": "Infant drops and syrups of the same medicine can differ several-fold in strength. Mixing them up is the classic dosing error.",
@@ -3868,7 +3868,7 @@
   "order": 26,
   "updated": "2026-12-15",
   "figure": null,
-  "recent": true,
+  "recent": false,
   "en": {
    "title": "Air purifiers: CADR, CCM and room size",
    "summary": "The numbers on the box describe speed, filter life and formaldehyde separately, and they are measured at full power.",
@@ -4035,7 +4035,7 @@
   "order": 27,
   "updated": "2026-12-15",
   "figure": null,
-  "recent": true,
+  "recent": false,
   "en": {
    "title": "Electric blankets & heaters",
    "summary": "Winter fires start with folded blankets, heaters too close to bedding and unflued gas heaters indoors.",
@@ -4188,6 +4188,837 @@
     "en": "GB 4706.8, Safety of electric blankets",
     "zh": "GB 4706.8《电热毯、电热垫及类似柔性发热器具的特殊要求》",
     "url": null
+   }
+  ]
+ },
+ {
+  "_id": "pollution-reporting",
+  "field": "civic",
+  "order": 28,
+  "updated": "2026-12-15",
+  "figure": null,
+  "recent": true,
+  "en": {
+   "title": "Reporting pollution: aim at the problem, not the people",
+   "summary": "Environmental watchdogs who get results don’t lead with blame. They document the discharge, use the official channels, and leave local officials room to fix it.",
+   "bottomLine": "Report the pollution itself, with evidence, through 12369; check the facility’s discharge permit first; and frame it as a problem to be fixed, not a scandal to be exposed.",
+   "standards": [
+    {
+     "mark": "12369 hotline / 12369环保举报 on WeChat",
+     "meaning": "The national environmental reporting channel of the Ministry of Ecology and Environment",
+     "verify": "You get a case number; follow up with it"
+    },
+    {
+     "mark": "Environmental Protection Law, Art. 57",
+     "meaning": "Anyone may report pollution; the department that receives it must keep the reporter’s details confidential",
+     "verify": "National law database: flk.npc.gov.cn"
+    },
+    {
+     "mark": "Pollutant discharge permit (排污许可证)",
+     "meaning": "Lists each outlet, the pollutants and the limits a facility may legally emit",
+     "verify": "Search the company on permit.mee.gov.cn"
+    },
+    {
+     "mark": "GB 8978-1996 Integrated Wastewater Discharge Standard",
+     "meaning": "Baseline wastewater limits, unless a stricter industry or local standard applies",
+     "verify": "Check which standard the permit cites"
+    }
+   ],
+   "hidden": [
+    {
+     "lead": "Blame makes local offices defensive",
+     "text": "If a report accuses named officials or past management of neglect, the local bureau’s first instinct is to protect itself. Reporting **the discharge itself** lets them “find it and fix it”, which is the outcome you actually want.",
+     "critical": true
+    },
+    {
+     "lead": "Check the permit before you film",
+     "text": "A pipe into a river may be a permitted outlet. The permit platform shows outlet locations and limits, so you can report what is **outside the permit**, which is far harder to brush off.",
+     "critical": true
+    },
+    {
+     "lead": "Your own sample isn’t legal evidence",
+     "text": "A bottle you filled can’t prove a violation in law. Timestamped video, location, colour, smell and time of day give inspectors a reason to take an **official sample**. Illegal discharges often happen at night or in heavy rain, so note when you saw it.",
+     "critical": false
+    },
+    {
+     "lead": "Stay on public ground",
+     "text": "Filming from a public road or riverbank is fine. Entering a factory compound can get you into legal trouble and hands the company an easy counter-story.",
+     "critical": false
+    },
+    {
+     "lead": "Escalate in order",
+     "text": "Local bureau first, then the provincial department, then the Central Environmental Inspection team while it is stationed in your province and publicly taking reports. Going to the media first often turns the story into one about the reporter.",
+     "critical": true
+    },
+    {
+     "lead": "Confidentiality is your right",
+     "text": "Article 57 requires the department to keep your details confidential. You can ask how your information will be handled when you report.",
+     "critical": false
+    }
+   ],
+   "why": [
+    {
+     "heading": "Why the framing matters",
+     "body": "Local environmental bureaus are judged on problems found and fixed. A report that lets them act without admitting an earlier failure removes the main reason to stall. The same facts written as an accusation make delay the safer choice."
+    },
+    {
+     "heading": "How a report moves",
+     "body": "A 12369 report is passed to the bureau where the facility is, which investigates and replies. If the reply doesn’t match what you can see, report again with new evidence or take it one level up."
+    }
+   ]
+  },
+  "zh": {
+   "title": "举报污染：对准问题，不对准人",
+   "summary": "真正能把事办成的环保监督者，不会一上来就追责。他们记录排污事实、走官方渠道，给地方部门留出解决问题的空间。",
+   "bottomLine": "通过 12369 带着证据举报污染本身；先查企业的排污许可证；把它当成需要解决的问题来报，而不是要曝光的丑闻。",
+   "standards": [
+    {
+     "mark": "12369 热线 / 12369环保举报 微信",
+     "meaning": "生态环境部的全国环保举报渠道",
+     "verify": "会给你案件编号，凭编号跟进"
+    },
+    {
+     "mark": "《环境保护法》第五十七条",
+     "meaning": "任何人都可以举报污染；受理部门应当为举报人保密",
+     "verify": "国家法律法规数据库 flk.npc.gov.cn"
+    },
+    {
+     "mark": "排污许可证",
+     "meaning": "写明每个排放口、污染物种类和允许排放的限值",
+     "verify": "在 permit.mee.gov.cn 搜索企业"
+    },
+    {
+     "mark": "GB 8978-1996《污水综合排放标准》",
+     "meaning": "污水排放的基础限值，有更严的行业或地方标准时从严",
+     "verify": "看许可证里引用的是哪项标准"
+    }
+   ],
+   "hidden": [
+    {
+     "lead": "追责会让地方部门先自保",
+     "text": "如果举报点名指责官员或以前的管理失职，当地部门的第一反应是保护自己。只报**排污事实本身**，他们就可以“发现并整改”，而这恰恰是你想要的结果。",
+     "critical": true
+    },
+    {
+     "lead": "拍之前先查许可证",
+     "text": "一根通向河里的管子可能是合法排放口。许可证平台能查到排放口位置和限值，你举报**超出许可**的部分，就很难被敷衍过去。",
+     "critical": true
+    },
+    {
+     "lead": "自己取的水样不算法律证据",
+     "text": "你装的一瓶水不能在法律上证明违法，但带时间的视频、定位、颜色、气味，能让执法人员有理由去做**正式采样**。偷排常发生在夜里或大雨天，记下你看到的时间。",
+     "critical": false
+    },
+    {
+     "lead": "待在公共区域",
+     "text": "在公共道路或河岸上拍摄没问题；进入厂区可能给自己惹上法律麻烦，也给了企业现成的反击理由。",
+     "critical": false
+    },
+    {
+     "lead": "按顺序逐级反映",
+     "text": "先找当地生态环境部门，再找省级部门；中央生态环境保护督察组进驻本省、公开受理举报时，再向督察组反映。先找媒体，事情往往会变成关于举报人的事。",
+     "critical": true
+    },
+    {
+     "lead": "保密是你的权利",
+     "text": "第五十七条要求受理部门为举报人保密。举报时可以问清楚你的信息会怎样处理。",
+     "critical": false
+    }
+   ],
+   "why": [
+    {
+     "heading": "为什么说法很重要",
+     "body": "地方生态环境部门的考核看的是发现并解决了多少问题。一份让他们不必承认过去失职就能行动的举报，去掉了拖延的主要理由。同样的事实写成指控，拖着不办反而成了更安全的选择。"
+    },
+    {
+     "heading": "一份举报怎么流转",
+     "body": "12369 的举报会转给企业所在地的部门，由他们调查并答复。如果答复和你看到的不一致，可以带着新证据再次举报，或者向上一级反映。"
+    }
+   ]
+  },
+  "things": {
+   "en": [
+    "Factory wastewater",
+    "Chimney smoke or odour",
+    "Dumped waste",
+    "River pollution",
+    "Discharge permit"
+   ],
+   "zh": [
+    "工厂排污",
+    "烟囱冒烟或异味",
+    "偷倒垃圾",
+    "河流污染",
+    "排污许可证"
+   ]
+  },
+  "sources": [
+   {
+    "en": "Environmental Protection Law of the PRC (2014)",
+    "zh": "中华人民共和国环境保护法（2014）",
+    "url": "https://flk.npc.gov.cn/"
+   },
+   {
+    "en": "National Pollutant Discharge Permit Platform",
+    "zh": "全国排污许可证管理信息平台",
+    "url": "https://permit.mee.gov.cn/"
+   },
+   {
+    "en": "Ministry of Ecology and Environment",
+    "zh": "生态环境部",
+    "url": "https://www.mee.gov.cn/"
+   }
+  ]
+ },
+ {
+  "_id": "info-requests",
+  "field": "civic",
+  "order": 29,
+  "updated": "2026-12-15",
+  "figure": null,
+  "recent": true,
+  "en": {
+   "title": "Asking the government for documents",
+   "summary": "Since 2019 anyone can request government information without giving a reason. Ask for an existing document, not an opinion, and the clock starts.",
+   "bottomLine": "Request a specific record that should exist (an approval, a monitoring report) in writing and note the date: the agency has 20 working days, extendable once by up to 20.",
+   "standards": [
+    {
+     "mark": "Regulations on Open Government Information (2019), Art. 27",
+     "meaning": "Anyone may apply for government information that hasn’t been published proactively",
+     "verify": "Full text on gov.cn"
+    },
+    {
+     "mark": "Art. 33: 20 working days",
+     "meaning": "Reply on the spot if possible, otherwise within 20 working days; one extension of up to 20 more",
+     "verify": "Keep proof of the date it was received"
+    },
+    {
+     "mark": "Art. 42: free of charge",
+     "meaning": "No fee, unless the number or frequency of requests is clearly unreasonable",
+     "verify": "Ask for the reply in writing"
+    },
+    {
+     "mark": "Art. 51: review or lawsuit",
+     "meaning": "If you think your request was handled unlawfully, apply for administrative review or sue",
+     "verify": "Deadlines for both are short; act promptly"
+    }
+   ],
+   "hidden": [
+    {
+     "lead": "Ask for a document, not an answer",
+     "text": "An agency can reply that a question “is not government information”. Ask for a record that should exist, such as **the environmental impact assessment approval** for a named project, and it must provide it, refuse with a legal reason, or say it doesn’t exist.",
+     "critical": true
+    },
+    {
+     "lead": "No reason required any more",
+     "text": "The 2019 revision dropped the old requirement to show a special need for the information. You don’t have to explain why you want it.",
+     "critical": false
+    },
+    {
+     "lead": "Silence is a decision you can challenge",
+     "text": "If 20 working days pass (40 with an extension) without a reply, you can apply for administrative review or go to court. Keep the postal receipt or the online submission record.",
+     "critical": true
+    },
+    {
+     "lead": "One request, one subject",
+     "text": "Bundling many unrelated questions invites a slow, partial answer. Several focused requests usually work better.",
+     "critical": false
+    },
+    {
+     "lead": "It pairs with reports",
+     "text": "In a pollution case, the factory’s EIA approval, its discharge permit and the bureau’s monitoring data tell you what is allowed and what was actually measured.",
+     "critical": false
+    }
+   ],
+   "why": [
+    {
+     "heading": "What counts as government information",
+     "body": "Information an agency made or obtained while doing its job and recorded in some form. If answering would mean creating, analysing or explaining something new, the agency can decline under the regulations."
+    },
+    {
+     "heading": "Where to send it",
+     "body": "To the agency that made or holds the record: through the disclosure section of its website, by post, or in person. Each agency’s disclosure guide gives the address."
+    }
+   ]
+  },
+  "zh": {
+   "title": "向政府申请公开文件",
+   "summary": "2019 年起，申请政府信息公开不用再说明理由。申请一份已有的文件，而不是一个看法，时限就开始计算。",
+   "bottomLine": "书面申请一份应该存在的具体记录（批复、监测报告），记下提交日期：机关有 20 个工作日答复，可以延长一次，最多再 20 个工作日。",
+   "standards": [
+    {
+     "mark": "《政府信息公开条例》（2019）第二十七条",
+     "meaning": "任何人都可以申请获取未主动公开的政府信息",
+     "verify": "全文见中国政府网 gov.cn"
+    },
+    {
+     "mark": "第三十三条：20 个工作日",
+     "meaning": "能当场答复的当场答复，否则 20 个工作日内答复；可延长一次，最长 20 个工作日",
+     "verify": "保留机关收到申请日期的凭证"
+    },
+    {
+     "mark": "第四十二条：不收费",
+     "meaning": "依申请提供信息不收费，申请数量、频次明显超过合理范围的除外",
+     "verify": "要求书面答复"
+    },
+    {
+     "mark": "第五十一条：复议或诉讼",
+     "meaning": "认为处理违法的，可以申请行政复议或提起行政诉讼",
+     "verify": "两者都有期限，尽快行动"
+    }
+   ],
+   "hidden": [
+    {
+     "lead": "要文件，不要答案",
+     "text": "机关可以说一个问题“不属于政府信息”。去申请一份应该存在的记录，比如某个项目的**环评批复**，他们就必须提供、依法说明不公开的理由，或者告知信息不存在。",
+     "critical": true
+    },
+    {
+     "lead": "不再需要说明理由",
+     "text": "2019 年修订删除了原来“根据自身特殊需要”的要求，你不必解释为什么要这份信息。",
+     "critical": false
+    },
+    {
+     "lead": "不答复也是可以挑战的决定",
+     "text": "20 个工作日（延长后 40 个）没有答复，就可以申请行政复议或起诉。保留邮寄回执或网上提交记录。",
+     "critical": true
+    },
+    {
+     "lead": "一份申请只问一件事",
+     "text": "把很多无关的问题打包在一起，容易换来又慢又不完整的答复。拆成几份有针对性的申请通常更有效。",
+     "critical": false
+    },
+    {
+     "lead": "和举报搭配使用",
+     "text": "在污染问题上，企业的环评批复、排污许可证和环保部门的监测数据，能告诉你什么是允许的、实际测到了什么。",
+     "critical": false
+    }
+   ],
+   "why": [
+    {
+     "heading": "什么算政府信息",
+     "body": "行政机关在履行职能过程中制作或获取、并以一定形式记录保存的信息。需要新制作、加工分析或解释的，机关可以依条例不予提供。"
+    },
+    {
+     "heading": "交给谁",
+     "body": "交给制作或保存这份记录的机关：通过其网站的政府信息公开栏目、邮寄或当面提交。每个机关的政府信息公开指南里都写着地址。"
+    }
+   ]
+  },
+  "things": {
+   "en": [
+    "Information disclosure request",
+    "EIA approval",
+    "Government records"
+   ],
+   "zh": [
+    "政府信息公开申请",
+    "环评批复",
+    "政府文件"
+   ]
+  },
+  "sources": [
+   {
+    "en": "Regulations of the PRC on Open Government Information (2019)",
+    "zh": "中华人民共和国政府信息公开条例（2019）",
+    "url": "https://www.gov.cn/"
+   }
+  ]
+ },
+ {
+  "_id": "consumer-complaints",
+  "field": "civic",
+  "order": 30,
+  "updated": "2026-12-15",
+  "figure": null,
+  "recent": true,
+  "en": {
+   "title": "Complaints that get refunds: 12315 and the multiplier rules",
+   "summary": "A complaint and a report are different tools. Knowing which one you’re filing, and which law sets the compensation, changes what you get back.",
+   "bottomLine": "Go to the seller and the platform first, then file a complaint on 12315 naming the remedy you want. For fraud the law sets 3× the price (at least ¥500); for unsafe food, 10× (at least ¥1,000).",
+   "standards": [
+    {
+     "mark": "12315 platform",
+     "meaning": "The national market-regulation channel for complaints and reports",
+     "verify": "12315.cn, or the 12315 app / mini program"
+    },
+    {
+     "mark": "Consumer Protection Law, Art. 25",
+     "meaning": "Online, TV, phone and mail-order purchases: return within 7 days of receipt without a reason (custom-made, perishable, downloaded digital goods and newspapers excepted)",
+     "verify": "Goods must be intact; you pay return shipping unless agreed otherwise"
+    },
+    {
+     "mark": "Consumer Protection Law, Art. 55",
+     "meaning": "Fraud: compensation rises to 3× the price, at least ¥500",
+     "verify": "Fraud means misleading you, e.g. a fake origin or refurbished sold as new"
+    },
+    {
+     "mark": "Food Safety Law, Art. 148",
+     "meaning": "Food that fails safety standards: 10× the price or 3× the loss, at least ¥1,000",
+     "verify": "Label flaws that neither affect safety nor mislead are excluded"
+    }
+   ],
+   "hidden": [
+    {
+     "lead": "A complaint is not a report",
+     "text": "A **complaint (投诉)** seeks a remedy for you and usually goes to mediation. A **report (举报)** tells the regulator about a violation; it may lead to a fine, but not to money for you. Pick the one that matches what you want.",
+     "critical": true
+    },
+    {
+     "lead": "Name the remedy",
+     "text": "“Refund the ¥329 and cover return shipping” can be mediated; “this shop is terrible” can’t. State the amount and the legal basis.",
+     "critical": false
+    },
+    {
+     "lead": "Keep evidence before you return it",
+     "text": "Photograph the item, its labels and the order page before you send anything back. Once it’s gone, so is your proof.",
+     "critical": true
+    },
+    {
+     "lead": "Platforms move first",
+     "text": "E-commerce platforms must handle complaints and often resolve them in days. 12315 is for when the seller or platform won’t.",
+     "critical": false
+    },
+    {
+     "lead": "Problems with an agency go to 12345",
+     "text": "If the problem is a public service or a government office rather than a business, use the 12345 citizen hotline, not 12315.",
+     "critical": false
+    }
+   ],
+   "why": [
+    {
+     "heading": "How 12315 mediation works",
+     "body": "Your complaint goes to the market-regulation office where the business is registered, which contacts the business and tries to mediate. If that fails you can still sue. Many large companies take part in online dispute resolution and settle complaints directly."
+    },
+    {
+     "heading": "Why the multipliers exist",
+     "body": "Small losses rarely justify a lawsuit, so the law adds punitive damages with a floor (¥500, ¥1,000) to make claims worth pursuing and fraud not worth trying."
+    }
+   ]
+  },
+  "zh": {
+   "title": "能拿回钱的投诉：12315 和赔偿倍数",
+   "summary": "投诉和举报是两种不同的工具。搞清楚自己在用哪一种、哪条法律规定了赔偿，拿回来的结果就不一样。",
+   "bottomLine": "先找商家和平台，再在 12315 提交投诉并写明你要的处理方式。欺诈依法赔价款三倍（最低 500 元），不安全的食品赔十倍（最低 1000 元）。",
+   "standards": [
+    {
+     "mark": "全国12315平台",
+     "meaning": "全国市场监管投诉举报渠道",
+     "verify": "12315.cn 或 12315 小程序／App"
+    },
+    {
+     "mark": "《消费者权益保护法》第二十五条",
+     "meaning": "网购、电视、电话、邮购：收货 7 日内无理由退货（定做、鲜活易腐、在线下载的数字商品、报纸期刊等除外）",
+     "verify": "商品要完好；运费由消费者承担，另有约定的除外"
+    },
+    {
+     "mark": "《消费者权益保护法》第五十五条",
+     "meaning": "欺诈：赔偿增加为价款的三倍，不足 500 元按 500 元",
+     "verify": "欺诈指误导你，比如虚假产地、翻新机当新机卖"
+    },
+    {
+     "mark": "《食品安全法》第一百四十八条",
+     "meaning": "不符合食品安全标准的食品：价款十倍或损失三倍，不足 1000 元按 1000 元",
+     "verify": "不影响食品安全且不误导消费者的标签瑕疵除外"
+    }
+   ],
+   "hidden": [
+    {
+     "lead": "投诉不等于举报",
+     "text": "**投诉**是为自己争取赔偿，通常走调解；**举报**是告诉监管部门有违法行为，可能罚商家，但钱不会给你。按你想要的结果选。",
+     "critical": true
+    },
+    {
+     "lead": "写明你要什么",
+     "text": "“退还 329 元并承担退货运费”可以调解；“这家店太差了”没法调解。写清金额和法律依据。",
+     "critical": false
+    },
+    {
+     "lead": "退货前先留证据",
+     "text": "寄回之前，拍下商品、标签和订单页面。东西一寄走，证据也就没了。",
+     "critical": true
+    },
+    {
+     "lead": "先找平台",
+     "text": "电商平台有义务处理投诉，常常几天就能解决。商家和平台都不处理时再上 12315。",
+     "critical": false
+    },
+    {
+     "lead": "政府部门的问题找 12345",
+     "text": "如果问题出在公共服务或政府部门，而不是商家，应该打 12345 政务服务便民热线，而不是 12315。",
+     "critical": false
+    }
+   ],
+   "why": [
+    {
+     "heading": "12315 的调解怎么走",
+     "body": "投诉会转到商家登记地的市场监管部门，由他们联系商家、组织调解；调解不成，仍然可以起诉。很多大企业加入了在线纠纷解决（ODR），会直接处理投诉。"
+    },
+    {
+     "heading": "为什么要设赔偿倍数",
+     "body": "小额损失很少值得打官司，所以法律加上有最低额的惩罚性赔偿（500 元、1000 元），让维权划得来，也让欺诈不划算。"
+    }
+   ]
+  },
+  "things": {
+   "en": [
+    "Refund",
+    "Online returns",
+    "Counterfeit goods",
+    "Unsafe food",
+    "Consumer complaint"
+   ],
+   "zh": [
+    "退款",
+    "网购退货",
+    "假货",
+    "问题食品",
+    "消费投诉"
+   ]
+  },
+  "sources": [
+   {
+    "en": "Law of the PRC on the Protection of Consumer Rights and Interests",
+    "zh": "中华人民共和国消费者权益保护法",
+    "url": "https://flk.npc.gov.cn/"
+   },
+   {
+    "en": "Food Safety Law of the PRC",
+    "zh": "中华人民共和国食品安全法",
+    "url": "https://flk.npc.gov.cn/"
+   },
+   {
+    "en": "National 12315 platform",
+    "zh": "全国12315平台",
+    "url": "https://www.12315.cn/"
+   }
+  ]
+ },
+ {
+  "_id": "rental-contracts",
+  "field": "civic",
+  "order": 31,
+  "updated": "2026-12-15",
+  "figure": null,
+  "recent": true,
+  "en": {
+   "title": "Renting a flat: who owns it, and what the lease can’t take away",
+   "summary": "Most rental disputes come from three things nobody checks: whether the “landlord” has the right to rent, whether the agency slipped in a loan, and what condition the flat was in on day one.",
+   "bottomLine": "See the property certificate or the owner’s written authorisation, refuse any “rent loan”, photograph everything at move-in, and register the lease.",
+   "standards": [
+    {
+     "mark": "Property certificate (不动产权证书)",
+     "meaning": "Names the owner; whoever rents to you should be the owner or hold their written authorisation",
+     "verify": "Match the name to their ID"
+    },
+    {
+     "mark": "Civil Code, Art. 716",
+     "meaning": "Subletting needs the owner’s consent; without it the owner can end the lease",
+     "verify": "Ask a “second landlord” for the owner’s written consent"
+    },
+    {
+     "mark": "Civil Code, Art. 725",
+     "meaning": "A sale doesn’t break a lease: a new owner takes over your existing lease",
+     "verify": "Applies while you occupy the home under the lease"
+    },
+    {
+     "mark": "Measures on Commodity Housing Leases, Art. 14",
+     "meaning": "Register the lease with the local housing authority within 30 days of signing",
+     "verify": "Often needed for residence permits and school places"
+    }
+   ],
+   "hidden": [
+    {
+     "lead": "The “second landlord” problem",
+     "text": "If the person renting to you is a tenant who sublets without the owner’s consent, the owner can end the lease and you may have to leave even though you paid. Ask to see the owner’s written consent.",
+     "critical": true
+    },
+    {
+     "lead": "Check you’re not signing a loan",
+     "text": "Some agencies have tenants sign a “rent loan” (租金贷) so the agency collects a year’s rent upfront. When the agency collapses, as several long-term rental chains did around 2020, you still owe the lender. Look for 贷款 or 分期 in every document.",
+     "critical": true
+    },
+    {
+     "lead": "Photos are your deposit",
+     "text": "Timestamped photos and video of walls, floors, appliances and meter readings at move-in settle deposit disputes at move-out.",
+     "critical": false
+    },
+    {
+     "lead": "A sale doesn’t evict you",
+     "text": "If the owner sells during your lease, the buyer inherits it, and you have a right to buy on equal terms first (Art. 726).",
+     "critical": false
+    },
+    {
+     "lead": "Register the lease",
+     "text": "Registration is often skipped, but it puts your tenancy on the official record, and many cities need it for a residence permit.",
+     "critical": false
+    }
+   ],
+   "why": [
+    {
+     "heading": "Why sublet chains break",
+     "body": "Every layer adds a markup and a point of failure. When the first tenant stops paying the owner, everyone below loses the right to stay, whatever they paid."
+    },
+    {
+     "heading": "What the lease should say",
+     "body": "Rent, deposit and when it is returned; who repairs what; how, and with how much notice, either side can end it; and an inventory of furniture and appliances."
+    }
+   ]
+  },
+  "zh": {
+   "title": "租房：房子到底是谁的，合同拿不走你什么",
+   "summary": "大多数租房纠纷来自三件没人核实的事：“房东”有没有权利出租，中介有没有偷偷塞进一笔贷款，入住时房子是什么状况。",
+   "bottomLine": "看房产证或房主的书面授权，拒绝任何“租金贷”，入住时把一切拍下来，并办理租赁登记备案。",
+   "standards": [
+    {
+     "mark": "不动产权证书（房产证）",
+     "meaning": "写明产权人；租给你的人应当是产权人或持有其书面授权",
+     "verify": "核对证上姓名和对方身份证"
+    },
+    {
+     "mark": "《民法典》第七百一十六条",
+     "meaning": "转租须经出租人同意；未经同意，出租人可以解除合同",
+     "verify": "向二房东要房主同意转租的书面证明"
+    },
+    {
+     "mark": "《民法典》第七百二十五条",
+     "meaning": "买卖不破租赁：房子卖了，新房主要继续履行你的租约",
+     "verify": "适用于你按租约占有房屋期间"
+    },
+    {
+     "mark": "《商品房屋租赁管理办法》第十四条",
+     "meaning": "签约后 30 日内到当地房产管理部门办理租赁登记备案",
+     "verify": "很多城市办居住证、孩子入学会用到"
+    }
+   ],
+   "hidden": [
+    {
+     "lead": "二房东的问题",
+     "text": "如果租给你的人自己也是租客、又没有房主同意就转租，房主可以解除合同，你即使交了钱也可能要搬走。让对方出示房主同意转租的书面证明。",
+     "critical": true
+    },
+    {
+     "lead": "看清你签的是不是贷款",
+     "text": "有些中介让租客签“租金贷”，中介一次拿到一年房租。中介一旦爆雷（2020 年前后好几家长租公寓就是这样），你仍然欠贷款机构的钱。每份文件都找一找“贷款”“分期”字样。",
+     "critical": true
+    },
+    {
+     "lead": "照片就是你的押金",
+     "text": "入住时带时间的墙面、地板、家电和水电表读数的照片和视频，决定了退租时押金纠纷谁说了算。",
+     "critical": false
+    },
+    {
+     "lead": "房子卖了也赶不走你",
+     "text": "租期内房主卖房，买方要接着履行租约；你还有同等条件下的优先购买权（第七百二十六条）。",
+     "critical": false
+    },
+    {
+     "lead": "去做租赁备案",
+     "text": "备案常被省略，但它让你的租住有了官方记录，很多城市办居住证都要用。",
+     "critical": false
+    }
+   ],
+   "why": [
+    {
+     "heading": "为什么转租链会断",
+     "body": "每多一层就多一份加价和一个风险点。最上面那个租客一旦不给房主交租，下面所有人都失去了住下去的权利，不管他们交了多少钱。"
+    },
+    {
+     "heading": "合同里应该写什么",
+     "body": "租金、押金以及退还条件；谁负责什么维修；双方怎样、提前多久可以解约；还有一份家具家电清单。"
+    }
+   ]
+  },
+  "things": {
+   "en": [
+    "Lease",
+    "Rental deposit",
+    "Second landlord",
+    "Rent loan",
+    "Property certificate"
+   ],
+   "zh": [
+    "租房合同",
+    "押金",
+    "二房东",
+    "租金贷",
+    "房产证"
+   ]
+  },
+  "sources": [
+   {
+    "en": "Civil Code of the PRC",
+    "zh": "中华人民共和国民法典",
+    "url": "https://flk.npc.gov.cn/"
+   },
+   {
+    "en": "Measures for the Administration of Commodity Housing Leases (MOHURD Order No. 6)",
+    "zh": "商品房屋租赁管理办法（住房城乡建设部令第6号）",
+    "url": "https://www.mohurd.gov.cn/"
+   }
+  ]
+ },
+ {
+  "_id": "labor-disputes",
+  "field": "civic",
+  "order": 32,
+  "updated": "2026-12-15",
+  "figure": null,
+  "recent": true,
+  "en": {
+   "title": "Leaving a job: the paper that decides your compensation",
+   "summary": "Whether you get severance often comes down to one sentence: who ended the contract, and why. Arbitration is free, but the clock runs for a year.",
+   "bottomLine": "Don’t sign “resigned for personal reasons” if you’re being let go; keep pay, social-insurance and chat records; and file for free labour arbitration within a year.",
+   "standards": [
+    {
+     "mark": "Labour Contract Law, Art. 82",
+     "meaning": "No written contract after the first month: double wages for each month, up to 11 months",
+     "verify": "Check whether you ever signed one"
+    },
+    {
+     "mark": "Labour Contract Law, Arts. 46–47 (N)",
+     "meaning": "Severance: one month’s pay per full year worked; half a month for under six months",
+     "verify": "Owed when the employer ends the contract, or proposes ending it and you agree"
+    },
+    {
+     "mark": "Art. 40 (+1) and Art. 87 (2N)",
+     "meaning": "Without 30 days’ written notice the employer pays an extra month; unlawful dismissal costs twice the severance",
+     "verify": "Ask for the termination in writing"
+    },
+    {
+     "mark": "Labour Dispute Mediation and Arbitration Law, Arts. 27 & 53",
+     "meaning": "Claims must be filed within one year; arbitration is free",
+     "verify": "File where the work is done or where the employer is based"
+    }
+   ],
+   "hidden": [
+    {
+     "lead": "“Personal reasons” costs you severance",
+     "text": "If you’re pushed out but sign a resignation “for personal reasons”, in law you quit, and severance usually isn’t owed. If the employer wants you gone, let them propose it in writing.",
+     "critical": true
+    },
+    {
+     "lead": "The evidence is on your phone",
+     "text": "Pay slips, bank transfers, social-insurance records (in your local government app), attendance and work chats prove the job and the pay. Save them before your accounts are closed.",
+     "critical": true
+    },
+    {
+     "lead": "Arbitration comes first",
+     "text": "Most labour disputes can’t go straight to court. You go to arbitration first, which costs nothing and doesn’t need a lawyer.",
+     "critical": false
+    },
+    {
+     "lead": "One year, from when you knew",
+     "text": "The limit runs from when you knew or should have known your rights were infringed. Wages withheld while you were employed are the exception: that year starts when the job ends.",
+     "critical": false
+    },
+    {
+     "lead": "Double wages for no contract",
+     "text": "Many small employers never sign a written contract. From the second month to the twelfth, that’s double pay you can claim.",
+     "critical": false
+    }
+   ],
+   "why": [
+    {
+     "heading": "Why the wording matters",
+     "body": "Severance under Art. 46 depends on how the contract ended. “The employer proposed and both agreed” pays N; “the employee resigned” pays nothing in most cases. The resignation letter is often the whole case."
+    },
+    {
+     "heading": "How arbitration runs",
+     "body": "You file an application with your claims and evidence. The committee usually decides within 45 days of accepting it, extendable by 15. In most cases either side can then go to court."
+    }
+   ]
+  },
+  "zh": {
+   "title": "离职：决定你能不能拿到补偿的那张纸",
+   "summary": "能不能拿到经济补偿，常常取决于一句话：合同是谁提出解除的、为什么。劳动仲裁不收费，但时效只有一年。",
+   "bottomLine": "被辞退时不要签“个人原因主动离职”；保存工资、社保和聊天记录；一年内申请免费的劳动仲裁。",
+   "standards": [
+    {
+     "mark": "《劳动合同法》第八十二条",
+     "meaning": "超过一个月未签书面劳动合同：每月支付二倍工资，最多 11 个月",
+     "verify": "确认自己到底签没签过"
+    },
+    {
+     "mark": "《劳动合同法》第四十六、四十七条（N）",
+     "meaning": "经济补偿：每满一年支付一个月工资；不满六个月支付半个月",
+     "verify": "单位解除，或单位提出、双方协商一致解除时支付"
+    },
+    {
+     "mark": "第四十条（+1）与第八十七条（2N）",
+     "meaning": "未提前 30 日书面通知要额外支付一个月工资；违法解除按经济补偿的两倍赔偿",
+     "verify": "要求书面的解除通知"
+    },
+    {
+     "mark": "《劳动争议调解仲裁法》第二十七、五十三条",
+     "meaning": "仲裁时效一年；劳动仲裁不收费",
+     "verify": "向劳动合同履行地或用人单位所在地的仲裁委申请"
+    }
+   ],
+   "hidden": [
+    {
+     "lead": "“个人原因”会让你失去补偿",
+     "text": "被逼走却签了“因个人原因辞职”，在法律上就是你主动离职，通常拿不到经济补偿。单位要你走，就让单位书面提出。",
+     "critical": true
+    },
+    {
+     "lead": "证据在你手机里",
+     "text": "工资条、银行流水、社保缴纳记录（在当地政务 App 查询）、考勤和工作聊天记录，能证明劳动关系和工资水平。账号被停用之前先存下来。",
+     "critical": true
+    },
+    {
+     "lead": "先仲裁，后诉讼",
+     "text": "大多数劳动争议不能直接起诉，必须先经过劳动仲裁；仲裁不收费，也不必请律师。",
+     "critical": false
+    },
+    {
+     "lead": "一年，从知道之日起算",
+     "text": "一年时效从你知道或应当知道权利被侵害之日起算。在职期间被拖欠的工资是例外：从劳动关系终止之日起算一年。",
+     "critical": false
+    },
+    {
+     "lead": "没签合同的双倍工资",
+     "text": "不少小单位从不签书面合同。从第二个月到第十二个月，这部分双倍工资是可以主张的。",
+     "critical": false
+    }
+   ],
+   "why": [
+    {
+     "heading": "为什么措辞这么关键",
+     "body": "第四十六条的经济补偿取决于合同是怎么解除的。“单位提出、双方协商一致”要付 N；“劳动者主动辞职”多数情况下一分没有。一封离职申请往往就是整个案子。"
+    },
+    {
+     "heading": "劳动仲裁怎么走",
+     "body": "提交写明请求和证据的仲裁申请，仲裁委一般在受理后 45 日内结案，可延长 15 日。大多数案件任何一方不服都还可以起诉。"
+    }
+   ]
+  },
+  "things": {
+   "en": [
+    "Severance pay",
+    "Resignation letter",
+    "Labour contract",
+    "Unpaid wages",
+    "Labour arbitration"
+   ],
+   "zh": [
+    "经济补偿金",
+    "离职申请",
+    "劳动合同",
+    "拖欠工资",
+    "劳动仲裁"
+   ]
+  },
+  "sources": [
+   {
+    "en": "Labour Contract Law of the PRC",
+    "zh": "中华人民共和国劳动合同法",
+    "url": "https://flk.npc.gov.cn/"
+   },
+   {
+    "en": "Law of the PRC on Labour Dispute Mediation and Arbitration",
+    "zh": "中华人民共和国劳动争议调解仲裁法",
+    "url": "https://flk.npc.gov.cn/"
    }
   ]
  }

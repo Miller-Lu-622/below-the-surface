@@ -60,7 +60,6 @@ export interface Catalog {
   fields: Field[];
   situations: Situation[];
   topics: TopicSummary[];
-  changelog: Snapshot['changelog'];
   totals: { topics: number; standards: Record<Lang, number>; hidden: Record<Lang, number> };
 }
 
@@ -74,7 +73,6 @@ export function catalog(s: Snapshot): Catalog {
     fields: [...s.fields].sort(byOrder),
     situations: [...s.situations].sort(byOrder),
     topics: topics.map(summarize),
-    changelog: s.changelog,
     totals: {
       topics: topics.length,
       standards: { en: sum('en', 'standards'), zh: sum('zh', 'standards') },

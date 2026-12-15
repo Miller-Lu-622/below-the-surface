@@ -24,13 +24,12 @@ export function repo(m: Models) {
     async snapshot(): Promise<Snapshot> {
       const v = await version();
       if (cache?.version === v) return cache.snapshot;
-      const [fields, topics, situations, changelog] = await Promise.all([
+      const [fields, topics, situations] = await Promise.all([
         m.Field.find({}, STRIP).sort({ order: 1 }).lean(),
         m.Topic.find({}, STRIP).sort({ order: 1 }).lean(),
         m.Situation.find({}, STRIP).sort({ order: 1 }).lean(),
-        m.Changelog.find({}, { _id: 0 }).sort({ date: -1, _id: -1 }).lean(),
       ]);
-      const snapshot = Snapshot.parse({ version: v, fields, topics, situations, changelog });
+      const snapshot = Snapshot.parse({ version: v, fields, topics, situations });
       cache = { version: v, snapshot };
       return snapshot;
     },
@@ -94,8 +93,6 @@ export function repo(m: Models) {
       await sync(m.Field, s.fields);
       await sync(m.Topic, s.topics);
       await sync(m.Situation, s.situations);
-      await m.Changelog.deleteMany({});
-      await m.Changelog.insertMany(s.changelog);
       await Promise.all(Object.values(m).map((model: any) => model.syncIndexes()));
     },
   };

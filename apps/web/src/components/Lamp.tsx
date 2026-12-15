@@ -5,7 +5,8 @@ import { reduced } from '../lib/hooks';
 const BARCODE = <svg viewBox="0 0 64 26" aria-hidden="true"><path d="M2 2v22M5 2v22M9 2v22M11 2v22M15 2v22M19 2v22M21 2v22M26 2v22M28 2v22M31 2v22M35 2v22M39 2v22M41 2v22M45 2v22M48 2v22M52 2v22M55 2v22M57 2v22M62 2v22" stroke="currentColor" strokeWidth="1.6" /></svg>;
 
 /**
- * UV torch over a back-of-pack label: a masked layer of "invisible ink" follows the pointer.
+ * UV torch over a back-of-pack label. Under the beam the claim stays readable but is struck through,
+ * and the fact printed in "invisible ink" beneath it lights up in violet.
  * Position is written to CSS variables in a rAF loop, so React never re-renders while it moves.
  */
 export function Lamp() {
@@ -41,12 +42,23 @@ export function Lamp() {
     return () => { cancelAnimationFrame(raf); ly.removeEventListener('pointermove', aim); ly.removeEventListener('pointerdown', aim); };
   }, []);
 
+  const rows = t.claims.map((c, i) => (
+    <div className="lrw" key={c[0]}>
+      <b className="claim">{c[0]}</b>
+      <div className="sub">
+        <small className="tag">{c[1]}</small>
+        <span className="truth">{t.truths[i][0]}<em>{t.truths[i][1]}</em></span>
+      </div>
+    </div>
+  ));
+
   return (
     <figure className={`lamp${all ? ' all' : ''}`} style={{ margin: 0 }}>
       <div className="lhd"><span>{t.packHead}</span>{BARCODE}</div>
       <div className="layers" ref={box} role="img" aria-label={t.lampAria}>
-        <div className="surf">{t.claims.map((c) => <div className="lrw" key={c[0]}><b>{c[0]}</b><small>{c[1]}</small></div>)}</div>
-        <div className="uvl" aria-hidden="true">{t.truths.map((c) => <div className="lrw" key={c[0]}><b>{c[0]}</b><small>{c[1]}</small></div>)}</div>
+        {/* Both layers share one layout, so the lit layer lines up exactly with the label under it. */}
+        <div className="surf">{rows}</div>
+        <div className="uvl" aria-hidden="true">{rows}</div>
         <div className="beam" aria-hidden="true" />
       </div>
       <figcaption className="lft">

@@ -112,6 +112,14 @@ export function Home() {
           <div>
             <h2>{t.methH}</h2>
             <ul className="method">{t.meth.map((m) => <li className="dglass" key={m[0]}><b>{m[0]}</b><span>{m[1]}</span></li>)}</ul>
+          </div>
+          <div>
+            <h2>{t.yourH}</h2>
+            <div className="dglass yourbox">
+              <p className="big"><b>{seen.size}</b> / {cat.totals.hidden[lang]}</p>
+              <p className="mute">{fill(t.yourP, { sync: api.mode === 'live' ? t.yourSync : '' })}</p>
+              <button type="button" className="btn" onClick={openDiscover}>{t.discBtn} <span aria-hidden="true">→</span></button>
+            </div>
             {top && top.length > 0 && (
               <>
                 <h2 style={{ marginTop: 40 }}>{t.topH}</h2>
@@ -126,11 +134,6 @@ export function Home() {
                 </ol>
               </>
             )}
-          </div>
-          <div>
-            <h2>{t.logH}</h2>
-            <ul className="log">{cat.changelog.map((r) => <li key={r.date + r.en}><time>{r.date}</time><span>{lang === 'zh' ? r.zh : r.en}</span></li>)}</ul>
-            <p style={{ marginTop: 28 }}><L className="btn ghost" to="/architecture">{t.archLink} · {api.mode === 'live' ? t.modeLive : t.modeStatic} →</L></p>
           </div>
         </div>
       </section>

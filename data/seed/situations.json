@@ -231,5 +231,67 @@
    "title": "家有宠物",
    "description": "全价粮、有毒的食物和生食卫生。"
   }
+ },
+ {
+  "_id": "local-pollution",
+  "order": 11,
+  "icon": "factory",
+  "topics": [
+   "pollution-reporting",
+   "info-requests",
+   "rice-metals",
+   "water-purifiers",
+   "air-purifiers",
+   "produce"
+  ],
+  "en": {
+   "title": "Pollution near home",
+   "description": "A smell, a pipe, a smoking chimney: how to report it so that something actually happens."
+  },
+  "zh": {
+   "title": "家门口的污染",
+   "description": "一股异味、一根管子、一个冒烟的烟囱：怎么举报，才会真的有人处理。"
+  }
+ },
+ {
+  "_id": "renting",
+  "order": 12,
+  "icon": "key",
+  "topics": [
+   "rental-contracts",
+   "furniture",
+   "air-purifiers",
+   "power",
+   "heaters",
+   "water-purifiers"
+  ],
+  "en": {
+   "title": "Renting a flat",
+   "description": "The landlord, the agency, the deposit, and the appliances that come with the place."
+  },
+  "zh": {
+   "title": "租房",
+   "description": "房东、中介、押金，以及房子里带的那些家电。"
+  }
+ },
+ {
+  "_id": "disputes",
+  "order": 13,
+  "icon": "megaphone",
+  "topics": [
+   "consumer-complaints",
+   "labor-disputes",
+   "rental-contracts",
+   "info-requests",
+   "label-codes"
+  ],
+  "en": {
+   "title": "When something goes wrong",
+   "description": "A bad purchase, unpaid wages, a landlord or an office that won’t answer."
+  },
+  "zh": {
+   "title": "出了问题要维权",
+   "description": "买到问题商品、被拖欠工资，或者房东、部门不回应。"
+  }
  }
 ]
