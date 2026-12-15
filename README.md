@@ -20,6 +20,14 @@ What every industry knows and rarely says: the standards and marks behind everyd
 
 Fields: Food & farming · Children & parenting · Beauty & personal care · Home & materials · Electrical & energy · Medical devices · Pharmacy & supplements · Pets (28 topics).
 
+
+## Design: invisible ink (v6)
+
+- **UV-torch hero**: a back-of-pack label of marketing claims. Move the cursor (or tap) and a UV beam shows the fact printed underneath each claim.
+- **Redacted hidden points**: on every topic, the "Below the surface" points start under ink bars that pull back one by one as you reach them (or tap / Reveal all).
+- **Discover**: one hidden point at a time, at random, with a count of how many you've uncovered (stored only in your browser).
+- Earlier designs are kept: [/ocean/](https://miller-lu-622.github.io/below-the-surface/ocean/) (v5, tag `v5-ocean`) and [/classic/](https://miller-lu-622.github.io/below-the-surface/classic/) (v3, tag `v3-bright`).
+
 ## Build
 
 One dependency-free `index.html`: vanilla HTML, CSS and JavaScript.

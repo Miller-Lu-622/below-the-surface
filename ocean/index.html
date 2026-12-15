@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Below the Surface</title>
+<meta name="claude:search" content="A bright, bilingual English and Chinese field guide to the hidden information in every industry: the standards and marks behind everyday things, approval tiers, unseen contaminants, mechanisms and usage traps across food, parenting, beauty, home materials, electrical, medical devices, pharmacy and pets. The home page shows an illustrated iceberg and field cards with examples; each field opens topic cards, and each topic has a one-line takeaway, a standards table, figures, hidden points and sources. Premium light design with serif headings and smooth page transitions. Like a field guide or reference handbook.">
+<meta name="description" content="What every industry knows and rarely says: standards, marks and hidden information. 每个行业都知道、却很少明说的事。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='9' fill='%230b1a26'/%3E%3Cpath d='M9 13l4-5 3 3 2-2 3 4z' fill='%23fff'/%3E%3Cpath d='M5 14.5h20' stroke='%239fcfdf' stroke-width='1.4'/%3E%3Cpath d='M8.5 15.5l3.5 8 6 1.5 4-6.5-1-3z' fill='%234f8fab'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Below the Surface · 水面之下">
+<meta property="og:description" content="What every industry knows and rarely says: the standards, marks and hidden information behind everyday things.">
+<meta property="og:url" content="https://miller-lu-622.github.io/below-the-surface/">
+<meta property="og:image" content="https://miller-lu-622.github.io/below-the-surface/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--bg:#ffffff;--paper:#f2f8fa;--ink:#0b1a26;--mute:#4f6372;--line:#dbe7ec;--grid:#ecf4f7;--card:#ffffff;
+--acc:#0b5d85;--accs:#e3f1f7;--hot:#f2522e;--hots:#fff0eb;
+--blue:var(--acc);--red:var(--hot);--bluesoft:var(--accs);--redsoft:var(--hots);--panel:var(--paper);
+--ice:#eaf6fa;--foam:#cfe8f0;--shoal:#9fcfdf;--reef:#4f8fab;--deep:#163f58;--abyss:#07131c;
+--serif:"Instrument Serif","Noto Serif SC","Songti SC",Georgia,serif;
+--sans:"Inter","Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+--mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+--ease:cubic-bezier(.2,.75,.15,1);--r:20px;
+--sh:0 1px 2px rgba(7,19,28,.05),0 14px 34px -18px rgba(7,19,28,.25);
+--sh2:0 2px 6px rgba(7,19,28,.06),0 30px 60px -26px rgba(7,19,28,.38)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;background:var(--abyss)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-family:var(--serif);font-weight:400;line-height:1.04;letter-spacing:-.005em}
+:lang(zh) h1,:lang(zh) h2,:lang(zh) h3{font-weight:600;letter-spacing:0;line-height:1.2}
+h1{font-size:clamp(42px,5.6vw,60px)}
+h2{font-size:clamp(32px,3.8vw,46px)}
+h3{font-size:24px;line-height:1.2}
+p{margin:0}
+a{color:var(--acc);text-underline-offset:3px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+.band{position:relative;padding-block:clamp(48px,6vw,100px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{position:relative;max-width:1240px;margin:0 auto}
+.mute{color:var(--mute)}
+.lede{color:var(--mute);max-width:56ch;margin-top:18px;font-size:18.5px;line-height:1.65}
+.kicker{font-size:14.5px;font-weight:600;color:var(--acc);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:22px;height:1.5px;background:var(--hot)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 40px;margin-bottom:32px}
+.head p{color:var(--mute);max-width:50ch}
+
+/* depth zones: each band continues the previous colour */
+.z0{background:linear-gradient(180deg,#ffffff 0%,var(--ice) 100%)}
+.zf{background:linear-gradient(180deg,var(--foam) 0%,#c6e3ec 100%)}
+.z1{background:linear-gradient(180deg,#c6e3ec 0%,#b8dce8 100%)}
+.z1b{background:linear-gradient(180deg,#b8dce8 0%,#a3d0df 100%)}
+.z2{background:linear-gradient(180deg,#a3d0df 0%,var(--reef) 100%)}
+.z3{background:linear-gradient(180deg,var(--reef) 0%,var(--deep) 55%,#0b2333 100%);color:#e8f3f7}
+.z3 h2{color:#fff}.z3 .head p,.z3 .mute{color:#a9c6d3}
+.zs{background:linear-gradient(180deg,#ffffff 0%,var(--ice) 70%,var(--foam) 100%)}
+.zr{background:linear-gradient(180deg,var(--foam) 0%,#b8dce8 60%,#8fc2d4 100%)}
+.rays{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.rays::before{content:"";position:absolute;left:-20%;right:-20%;top:0;height:120%;background:repeating-linear-gradient(100deg,rgba(255,255,255,0) 0 70px,rgba(255,255,255,.22) 90px 120px,rgba(255,255,255,0) 150px 240px);-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 75%);mask-image:linear-gradient(180deg,#000 0%,transparent 75%);animation:sway 14s ease-in-out infinite alternate}
+@keyframes sway{to{transform:translateX(60px) skewX(-4deg)}}
+.snow{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.snow i{position:absolute;bottom:-10px;width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.55);animation:rise-up linear infinite}
+@keyframes rise-up{to{transform:translate3d(var(--dx,10px),-110vh,0)}}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.72);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px);border-bottom:1px solid rgba(11,26,38,.08);padding-inline:max(5vw,16px);view-transition-name:topbar}
+.top .wrap{display:flex;align-items:center;gap:24px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:23px;text-decoration:none;color:var(--ink);margin-right:auto;white-space:nowrap}
+:lang(zh) .brand{font-weight:600;font-size:20px}
+.navl{display:flex;gap:26px;font-size:15px;font-weight:500}
+.navl a{color:var(--mute);text-decoration:none;padding:6px 0;border-bottom:1.5px solid transparent}
+.navl a:hover,.navl a[aria-current]{color:var(--ink);border-color:var(--hot)}
+.lang{display:flex;padding:3px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.8);flex:none}
+.lang button{min-width:46px;min-height:38px;border:0;border-radius:999px;background:none;cursor:pointer;font-weight:600;font-size:14px;color:var(--mute)}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+@media(max-width:1020px){.navl{display:none}}
+.prog{position:fixed;top:64px;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--shoal),var(--acc),var(--hot));transform-origin:0 50%;transform:scaleX(0);z-index:11;pointer-events:none}
+@supports (animation-timeline:scroll()){.prog.on{animation:prog linear both;animation-timeline:scroll(root)}}
+@keyframes prog{to{transform:scaleX(1)}}
+
+/* depth gauge */
+.gauge{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:9;display:none;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+@media(min-width:1180px){.gauge{display:flex}}
+.gauge .col{position:relative;width:2px;height:240px;background:linear-gradient(180deg,#ffffff,var(--shoal),var(--reef),var(--deep),var(--abyss));border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.5)}
+.gauge .mk{position:absolute;right:-6px;top:0;display:flex;align-items:center;gap:8px;transform:translateY(-50%);will-change:top}
+.gauge .mk::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--hot);border:2.5px solid #fff;box-shadow:0 2px 8px rgba(7,19,28,.3)}
+.gauge .val{position:absolute;right:22px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:var(--sh);font-family:var(--mono);font-size:13px;color:var(--ink);white-space:nowrap;line-height:1.35;text-align:right}
+.gauge .val small{display:block;font-family:var(--sans);font-size:13px;color:var(--mute)}
+.gauge .end{font-family:var(--mono);font-size:13px;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.8);color:var(--mute)}
+
+/* hero scene */
+.scene{position:relative;overflow:hidden;--bw:min(46vw,580px)}
+.above{position:relative;padding:clamp(56px,7vw,96px) max(5vw,16px) 44px;background:radial-gradient(600px 300px at 82% 0%,#fff4ec 0,rgba(255,244,236,0) 70%),linear-gradient(180deg,#ffffff 0%,#f4fafc 100%)}
+.above .wrap{max-width:1240px;margin:0 auto}
+.above .txt{max-width:min(600px,48vw)}
+.below{position:relative;padding:48px max(5vw,16px) clamp(56px,6vw,88px);background:linear-gradient(180deg,#dff0f5 0%,#c9e5ee 45%,var(--foam) 100%);min-height:calc(var(--bw)*350/600 + 40px)}
+.below .wrap{max-width:1240px;margin:0 auto}
+.below .txt{max-width:min(560px,44vw)}
+.wl{position:absolute;left:0;right:0;top:var(--wl,420px);height:16px;transform:translateY(-8px);z-index:2;pointer-events:none}
+.wl svg{width:200%;height:100%;animation:wave 12s linear infinite}
+@keyframes wave{to{transform:translateX(-50%)}}
+.caus{position:absolute;left:0;right:0;top:var(--wl,420px);height:260px;pointer-events:none;opacity:.55;-webkit-mask-image:linear-gradient(180deg,#000,transparent);mask-image:linear-gradient(180deg,#000,transparent)}
+.caus svg{width:200%;height:100%;animation:wave 26s linear infinite reverse}
+.scene .rays{top:var(--wl,420px)}
+.berg{position:absolute;z-index:3;width:var(--bw);aspect-ratio:600/520;right:max(5vw,16px);top:calc(var(--wl,420px) - var(--bw)*170/600)}
+.berg svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.berg .ice{animation:bob 7s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(5px)}}
+.bl{position:absolute;font-size:14.5px;line-height:1.35;color:var(--ink)}
+.bl.tp{right:2%;top:2%;max-width:34%;text-align:right;font-size:14px}
+.bl.tp b{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.bl.under{left:50%;transform:translateX(-50%);top:42%;display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.2vw,12px);text-align:center;width:56%}
+.bl.under span{font-weight:600;white-space:nowrap}
+.bl.under span:nth-of-type(odd){color:var(--acc)}
+.bl.under span:nth-of-type(3){color:var(--hot)}
+.bl.under small{font-size:13px;color:var(--mute);font-weight:600;margin-bottom:2px}
+@media(max-width:900px){
+ .scene{--bw:min(92vw,460px)}
+ .above .txt,.below .txt{max-width:none}
+ .above{padding-bottom:calc(var(--bw)*170/600 + 20px)}
+ .berg{right:auto;left:50%;transform:translateX(-50%)}
+ .below{padding-top:calc(var(--bw)*350/600 + 36px);min-height:0}
+ .bl.tp{display:none}
+}
+.stats{display:flex;flex-wrap:wrap;gap:18px 44px}
+.stats div{display:flex;flex-direction:column}
+.stats b{font-family:var(--serif);font-weight:400;font-size:clamp(48px,5vw,62px);line-height:1;font-variant-numeric:tabular-nums}
+.stats b.r{color:var(--hot)}
+.stats span{font-size:14px;color:var(--mute);margin-top:6px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--sh2)}
+.btn.ghost{background:rgba(255,255,255,.7);color:var(--ink);border:1px solid rgba(11,26,38,.12)}
+
+/* figure */
+.fig{position:relative;margin:0;padding:22px clamp(16px,3vw,28px) 18px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);box-shadow:var(--sh)}
+.figtop{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--ink);margin-bottom:16px;font-weight:600}
+.figtop .code{font-family:var(--mono);font-weight:500;flex:none;color:var(--mute);font-size:12.5px}
+.figcap{margin-top:14px;font-size:13.5px;color:var(--mute);line-height:1.55}
+
+/* glass cards */
+.glass{background:rgba(255,255,255,.78);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border:1px solid rgba(255,255,255,.9);box-shadow:var(--sh)}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:20px}
+.cat{display:flex;flex-direction:column;gap:12px;padding:26px 26px 22px;border-radius:var(--r);color:var(--ink);text-decoration:none;transition:transform .45s var(--ease),box-shadow .45s var(--ease),background .3s}
+.cat:hover{transform:translateY(-6px);box-shadow:var(--sh2);background:rgba(255,255,255,.95)}
+.cat:hover .go{gap:12px}
+.row1{display:flex;justify-content:space-between;align-items:start}
+.tile{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:linear-gradient(160deg,#ffffff,var(--accs));border:1px solid #d6e9f1;color:var(--acc);flex:none}
+.tile .ic{width:28px;height:28px}
+.tile.lg{width:88px;height:88px;border-radius:26px}
+.tile.lg .ic{width:46px;height:46px}
+.tile.sm{width:36px;height:36px;border-radius:11px}
+.tile.sm .ic{width:20px;height:20px}
+.cat .n{font-family:var(--mono);font-size:13px;color:var(--mute)}
+.cat h3{font-size:30px}
+:lang(zh) .cat h3{font-size:24px}
+.cat p{color:var(--mute);font-size:15px}
+.eg{list-style:none;margin:4px 0 0;padding:0}
+.eg li{padding:9px 0;border-top:1px solid rgba(11,26,38,.08);font-size:14.5px;line-height:1.45;font-weight:500}
+.eg li small{display:block;color:var(--hot);font-size:13px;font-weight:500;margin-top:2px}
+.go{margin-top:auto;padding-top:8px;font-weight:600;font-size:15px;color:var(--acc);display:flex;gap:8px;transition:gap .3s var(--ease)}
+.ic{display:block}
+.chip{display:inline-flex;align-items:center;padding:4px 11px;border-radius:999px;background:var(--accs);font-family:var(--mono);font-size:12.5px;line-height:1.5;color:var(--acc);text-decoration:none;white-space:nowrap}
+.ticker{display:flex;flex-wrap:wrap;gap:8px}
+.newg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.nw{display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:var(--r);text-decoration:none;color:var(--ink);transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.nw:hover{transform:translateY(-5px);box-shadow:var(--sh2)}
+.nw .f{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);font-weight:500}
+.nw h3{font-size:23px}
+:lang(zh) .nw h3{font-size:19px}
+.nw p{font-size:14.5px;color:var(--mute)}
+
+/* deep panels */
+.dglass{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px}
+.method{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.method li{padding:16px 20px}
+.method b{display:block;font-weight:600;margin-bottom:2px;color:#fff}
+.method span{color:#b5cfda;font-size:15px}
+.log{list-style:none;margin:0;padding:0}
+.log li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:14px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:15px;color:#e8f3f7}
+.log time{font-family:var(--mono);font-size:13px;padding-top:2px;color:#a9c6d3}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px 64px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.two h2{margin-bottom:22px}
+
+/* crumbs, field view */
+.crumbs{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:14px;margin-bottom:22px;color:var(--mute)}
+.crumbs a{color:var(--ink);text-decoration:none;font-weight:600;min-height:32px;display:inline-flex;align-items:center}
+.crumbs a:hover{color:var(--acc)}
+.chead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 30px;align-items:center}
+@media(max-width:560px){.chead{grid-template-columns:minmax(0,1fr)}}
+.tlist{display:flex;flex-direction:column;gap:14px}
+.trow{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 44px;gap:12px 32px;align-items:center;padding:26px 28px;border-radius:var(--r);color:var(--ink);text-decoration:none;transition:transform .45s var(--ease),box-shadow .45s var(--ease),background .3s}
+.trow:hover{transform:translateY(-4px);box-shadow:var(--sh2);background:rgba(255,255,255,.95)}
+.trow:hover .arrow{background:var(--ink);color:#fff;border-color:var(--ink)}
+.trow h3{font-size:clamp(23px,2.4vw,29px)}
+:lang(zh) .trow h3{font-size:clamp(19px,2vw,22px)}
+.trow p{color:var(--mute);font-size:15px;margin-top:8px}
+.trow .meta{font-size:13.5px;color:var(--mute);margin-top:10px}
+.trow .meta b{color:var(--hot)}
+.arrow{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(11,26,38,.14);transition:background .3s,color .3s}
+@media(max-width:800px){.trow{grid-template-columns:minmax(0,1fr)}.arrow{display:none}}
+
+/* topic view */
+.art{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,17em);gap:28px 36px;align-items:start}
+@media(max-width:1000px){.art{grid-template-columns:minmax(0,1fr)}}
+.sheet{background:#fff;border-radius:28px;box-shadow:var(--sh2);padding:clamp(22px,4.5vw,60px)}
+.ameta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.ameta span{padding:5px 12px;border-radius:999px;background:var(--paper);font-size:13.5px;color:var(--mute)}
+.ameta b{color:var(--ink);font-weight:600}
+.concl{margin:30px 0;padding:26px 30px;border-radius:var(--r);background:linear-gradient(135deg,#0f2f44,#163f58);color:#fff}
+.concl b{display:block;color:#ffb7a5;font-size:14px;font-weight:600;margin-bottom:8px}
+.concl p{font-family:var(--serif);font-size:clamp(23px,2.4vw,29px);line-height:1.35}
+:lang(zh) .concl p{font-size:clamp(19px,2vw,22px);font-weight:600;line-height:1.6}
+.sec{margin-top:52px}
+.sec>h2{font-size:clamp(28px,3vw,36px);margin-bottom:16px}
+.card{border:1px solid var(--line);border-radius:var(--r);background:var(--card);overflow:hidden}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:start;padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:13px;color:var(--mute);font-weight:600;background:var(--paper)}
+td:first-child{font-weight:600;color:var(--acc)}
+td:last-child{color:var(--mute)}
+td a{font-weight:600}
+@media(max-width:600px){table{font-size:14.5px}.stack thead{display:none}.stack tr{display:grid;padding:12px 16px;border-bottom:1px solid var(--line)}.stack tr:last-child{border-bottom:0}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-weight:400}.stack td:empty{display:none}}
+.hid{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.hid li{display:grid;grid-template-columns:12px minmax(0,1fr);gap:16px;padding:18px 22px;border-radius:16px;background:var(--paper)}
+.hid li::before{content:"";width:10px;height:10px;border-radius:50%;margin-top:9px;background:var(--acc)}
+.hid li.hot{background:var(--hots)}
+.hid li.hot::before{background:var(--hot)}
+.hid b{display:block;font-size:17px;font-weight:600;margin-bottom:3px}
+.hid li.hot b{color:#c23a17}
+.hid span{color:var(--mute);font-size:15.5px}
+.why{max-width:68ch}
+.why h3{margin:24px 0 8px;font-size:26px}
+:lang(zh) .why h3{font-size:20px}
+.why p{font-size:17px;margin-bottom:12px}
+.src{font-size:14.5px;color:var(--mute)}
+.src b{color:var(--ink);font-weight:600}
+.src ol{padding-left:20px;margin:8px 0 0}
+.src li{padding:3px 0}
+aside.side{position:sticky;top:92px;padding:22px;border-radius:var(--r)}
+@media(max-width:1000px){aside.side{position:static}}
+.side h3{font-family:var(--sans);font-size:14px;font-weight:600;margin-bottom:10px;display:flex;gap:10px;align-items:center}
+.side a{display:block;padding:10px 0;border-top:1px solid rgba(11,26,38,.08);text-decoration:none;color:var(--ink);font-size:15px;line-height:1.4}
+.side a:hover,.side a[aria-current=page]{color:var(--acc)}
+.side a[aria-current=page]{font-weight:600}
+.pn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:56px}
+.pn a{padding:18px 20px;border-radius:16px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600;line-height:1.4;transition:box-shadow .3s}
+.pn a:hover{box-shadow:var(--sh2)}
+.pn a span{display:block;font-size:13px;color:var(--mute);font-weight:500;margin-bottom:4px}
+.pn a:last-child{text-align:end}
+
+/* figures */
+.thermo{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px;height:420px}
+.tube{position:relative;border:1.5px solid var(--ink);border-radius:22px 22px 0 0;background:linear-gradient(to top,var(--hots),var(--accs))}
+.tube .zone{position:absolute;left:0;right:0;background:var(--hot);opacity:.85}
+.tlabels{position:relative}
+.tick{position:absolute;left:-14px;right:0;display:flex;align-items:center;gap:10px;transform:translateY(-50%);font-size:14px;line-height:1.3}
+.tick::before{content:"";flex:0 0 22px;border-top:1.5px solid var(--ink)}
+.tick b{font-family:var(--mono);font-weight:500;flex:none;min-width:3.6em}
+.tick.r{color:var(--hot)}.tick.r::before{border-color:var(--hot)}
+.tick.bl{color:var(--acc)}.tick.bl::before{border-color:var(--acc)}
+.bars{display:flex;flex-direction:column;gap:12px}
+.bar{display:grid;grid-template-columns:minmax(6em,10em) minmax(0,1fr);gap:4px 14px;align-items:center;font-size:14.5px}
+.bar .tr{height:24px;background:var(--paper);border-radius:999px;position:relative;overflow:hidden}
+.bar .tr i{position:absolute;inset:0 auto 0 0;border-radius:999px;background:var(--acc);transform-origin:0 50%;animation:grow 1s var(--ease) both;animation-delay:calc(var(--i,0)*70ms + 150ms)}
+.bar .tr i.r{background:var(--hot)}
+.bar .tr i.s{background:var(--shoal)}
+@keyframes grow{from{transform:scaleX(0)}}
+.bar .v{font-family:var(--mono);font-size:12.5px;position:absolute;top:50%;transform:translateY(-50%);white-space:nowrap}
+.bar .v.in{color:#fff}
+@media(max-width:460px){.bar{grid-template-columns:minmax(0,1fr)}}
+.tiers{display:grid;gap:14px}
+.tier{display:grid;grid-template-columns:8em minmax(0,1fr);gap:12px;padding-top:12px;border-top:1px solid var(--line)}
+.tier:first-child{border-top:0;padding-top:0}
+.tier>b{font-size:15px;font-weight:600}
+.tier>b small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--line);border-radius:12px;padding:6px 12px;font-size:14px;line-height:1.4}
+.chips span code{display:block;font-family:var(--mono);font-size:12px;color:var(--acc)}
+.tier.t1 .chips span{border-color:var(--acc);background:var(--accs)}
+@media(max-width:460px){.tier{grid-template-columns:minmax(0,1fr)}}
+.plast{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.pc{border:1px solid var(--line);border-radius:14px;padding:14px 12px 12px;display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:1.45}
+.pc svg{width:40px;height:38px}
+.pc b{font-size:15px}
+.pc .vd{font-weight:600;margin-top:auto;padding-top:6px}
+.pc.ok{border-color:var(--acc);background:var(--accs)}.pc.ok .vd,.pc.ok svg{color:var(--acc)}
+.pc.no .vd{color:var(--hot)}
+.pc.mid .vd{color:var(--mute)}
+
+/* standards index */
+.sbar input{width:100%;min-height:58px;padding:8px 26px;font-size:16px;border:1px solid rgba(255,255,255,.9);border-radius:999px;background:rgba(255,255,255,.85);box-shadow:var(--sh)}
+.sgroup{margin-top:40px}
+.sgroup h3{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:28px}
+.sgroup .card{box-shadow:var(--sh)}
+
+footer{position:relative;padding:44px max(5vw,16px) 40px;background:linear-gradient(180deg,#0b2333,var(--abyss));font-size:14px;color:#8fb0bf}
+footer a{color:#cfe8f0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+/* motion */
+.st>*{animation:rise .75s var(--ease) both;animation-delay:calc(var(--i,0)*60ms)}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}}
+::view-transition-old(root){animation:vt-out .3s var(--ease) both}
+::view-transition-new(root){animation:vt-in .55s var(--ease) both}
+::view-transition-group(*){animation-duration:.55s;animation-timing-function:var(--ease)}
+@keyframes vt-out{to{opacity:0;transform:scale(.985)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(16px)}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}.snow{display:none}}
+@media(min-width:1180px){.band,.top,.above,.below,footer{padding-right:max(5vw,132px)}.berg{right:max(5vw,132px)}}
+.gauge{opacity:0;transition:opacity .5s}.gauge.on{opacity:1}
+
+.find{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px;margin-top:18px}
+.ftile{display:flex;flex-direction:column;gap:6px;padding:22px;border-radius:var(--r);text-decoration:none;color:var(--ink);transition:transform .45s var(--ease),box-shadow .45s var(--ease),background .3s}
+.ftile:hover{transform:translateY(-5px);box-shadow:var(--sh2);background:rgba(255,255,255,.95)}
+.ftile b{font-family:var(--serif);font-weight:400;font-size:27px;line-height:1.1;margin-top:8px}
+:lang(zh) .ftile b{font-weight:600;font-size:20px}
+.ftile span{color:var(--mute);font-size:14.5px}
+.spill{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:0 16px 0 24px;border-radius:999px;cursor:pointer;text-align:start;font-size:16.5px;color:var(--mute);transition:box-shadow .3s}
+.spill:hover{box-shadow:var(--sh2)}
+.spill .ic{width:22px;height:22px;color:var(--acc);flex:none}
+.spill>span:not(.ic){flex:1}
+kbd{font-family:var(--mono);font-size:12.5px;padding:3px 9px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--mute);flex:none}
+.sbtn{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 8px 0 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.8);cursor:pointer;color:var(--mute);font-size:14px;flex:none}
+.sbtn .ic{width:18px;height:18px}
+.sbtn:hover{color:var(--ink);border-color:#b9d6e1}
+@media(max-width:560px){.sbtn span:not(.ic),.sbtn kbd{display:none}.sbtn{padding:0 13px}}
+@media(max-width:480px){.top .wrap{gap:10px}.brand{font-size:19px;gap:8px}:lang(zh) .brand{font-size:18px}.brand svg{width:26px;height:26px}.lang button{min-width:42px}}
+.scards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px}
+.scard{display:flex;flex-direction:column;gap:10px;padding:24px 24px 20px;border-radius:var(--r);text-decoration:none;color:var(--ink);transition:transform .45s var(--ease),box-shadow .45s var(--ease),background .3s}
+.scard:hover{transform:translateY(-5px);box-shadow:var(--sh2);background:rgba(255,255,255,.95)}
+.scard:hover .go{gap:12px}
+.scard h3{font-size:27px}
+:lang(zh) .scard h3{font-size:21px}
+.scard p{color:var(--mute);font-size:15px}
+.scard .n{font-family:var(--mono);font-size:13px;color:var(--mute)}
+.fld{display:inline-block;font-size:13px;font-weight:600;color:var(--acc);margin-bottom:6px}
+.azn{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.azn a{display:grid;place-items:center;min-width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.8);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600;font-family:var(--mono);font-size:14px;transition:background .2s,color .2s}
+.azn a:hover{background:var(--ink);color:#fff}
+.azg{margin-top:36px;scroll-margin-top:90px}
+.azg h3{font-size:38px;margin-bottom:12px;color:var(--deep)}
+.things{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.thing{display:flex;flex-direction:column;padding:14px 18px;border-radius:14px;text-decoration:none;color:var(--ink);transition:transform .3s var(--ease),box-shadow .3s}
+.thing:hover{transform:translateY(-2px);box-shadow:var(--sh2)}
+.thing b{font-weight:600;font-size:16px}
+.thing span{font-size:13.5px;color:var(--mute);line-height:1.4;margin-top:2px}
+.pal{position:fixed;inset:0;z-index:50;background:rgba(7,19,28,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;justify-content:center;align-items:flex-start;padding:min(12vh,120px) 16px 16px;animation:fade .2s ease both}
+.palbox{width:min(680px,100%);max-height:min(74vh,640px);display:flex;flex-direction:column;background:#fff;border-radius:24px;box-shadow:0 40px 80px -30px rgba(7,19,28,.6);overflow:hidden;animation:pop .35s var(--ease) both}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{opacity:0;transform:translateY(-10px) scale(.98)}}
+.palin{display:flex;align-items:center;gap:12px;padding:0 16px 0 20px;border-bottom:1px solid var(--line)}
+.palin .ic{width:22px;height:22px;color:var(--acc);flex:none}
+.palin input{flex:1;min-height:64px;border:0;outline:0;font-size:18px;background:none}
+.palin input:focus-visible{outline:none}
+.palres{overflow-y:auto;padding:6px 10px 12px}
+.pg>b{display:block;font-size:13px;color:var(--mute);font-weight:600;padding:12px 12px 6px}
+.pr{display:flex;flex-direction:column;padding:10px 12px;border-radius:12px;text-decoration:none;color:var(--ink)}
+.pr[aria-selected=true],.pr:hover{background:var(--accs)}
+.pl{font-weight:600}
+.ps{font-size:13.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pnone{padding:24px 12px;color:var(--mute)}
+.palfoot{padding:11px 20px;border-top:1px solid var(--line);font-size:13px;color:var(--mute);background:var(--paper)}
+.tail{height:clamp(90px,12vw,170px);background:linear-gradient(180deg,#8fc2d4 0%,var(--reef) 35%,#0b2333 100%)}
+.above .wrap,.below .wrap{position:relative;z-index:4}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="#" id="brand">
+   <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="#0b1a26"/><path d="M9 13l4-5 3 3 2-2 3 4z" fill="#fff"/><path d="M5 14.5h20" stroke="#9fcfdf" stroke-width="1.4"/><path d="M8.5 15.5l3.5 8 6 1.5 4-6.5-1-3z" fill="#4f8fab"/></svg>
+   <span data-i="brand">Below the Surface</span>
+  </a>
+  <nav class="navl" aria-label="Site"><a href="#" id="n-home" data-i="navA">Fields</a><a href="#situations" id="n-sit" data-i="navS">Situations</a><a href="#things" id="n-thg" data-i="navT">Things A–Z</a><a href="#standards" id="n-std" data-i="navB">Standards</a></nav>
+  <button type="button" class="sbtn" id="sbtn" aria-label="Search"><span class="ic"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><span data-i="sTxt">Search</span><kbd>⌘K</kbd></button>
+  <div class="lang" role="group" aria-label="Language"><button type="button" id="l-en" data-l="en" aria-pressed="true">EN</button><button type="button" id="l-zh" data-l="zh" aria-pressed="false">中</button></div>
+ </div>
+</header>
+<div class="prog" id="prog"></div>
+<div class="pal" id="pal" hidden role="dialog" aria-modal="true" aria-label="Search"><div class="palbox"><div class="palin"><span class="ic"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><input id="pq" type="search" autocomplete="off" aria-label="Search" aria-controls="pres"><kbd>Esc</kbd></div><div class="palres" id="pres" role="listbox"></div><div class="palfoot" id="phint"></div></div></div>
+<div class="gauge" id="gauge" aria-hidden="true"><div class="col"><div class="mk" id="mk"><span class="val" id="gv">0 m</span></div></div></div>
+<main id="view"><section class="band"><div class="wrap"><h1>Below the Surface</h1><p class="lede">The information every industry knows and rarely puts up front.</p></div></section></main>
+<footer><div class="wrap"><span data-i="disc">For general education; not a substitute for a doctor, pharmacist or testing lab. Standards change; the latest official text prevails.</span><span><span data-i="foot">Designed and built by Miller-Lu-622</span> · <a href="https://github.com/Miller-Lu-622/below-the-surface">GitHub</a> · <a href="../">Current design</a> · <a href="../classic/">Classic design</a></span></div></footer>
+
+<script>
+{
+/* ================= UI strings ================= */
+const T={
+en:{brand:'Below the Surface',navA:'Fields',navB:'Standards',navS:'Situations',navT:'Things A–Z',sTxt:'Search',sPh:'Search a thing, a situation or a standard…',hint:'↑ ↓ to move · Enter to open · Esc to close',findH:'Find it your way',findP:'Start from a field, a moment in your life, a single thing, or the number printed on it.',find:[['grid','By field','Eight fields, from food to pets','#fields'],['compass','By situation','Moving house, a new baby, winter, travel…','#situations'],['tag','By thing','Rice, power banks, contact lenses, honey…','#things'],['seal','By standard','3C, GB 4806, UV400, CADR…','#standards']],sitH:'Situations',sitP:'Start from what’s happening in your life. Each situation gathers the topics that matter for it.',sitOpen:'See topics',thgH:'Things A–Z',thgP:'Every thing covered on this site, from albacore to xylitol. Pick one to jump to the topic that covers it.',thgF:'Filter things, e.g. rice, battery, lenses',noRes:'Nothing found. Try a simpler word.',g_thing:'Things',g_scene:'Situations',g_topic:'Topics',g_field:'Fields',g_std:'Standards',kick:'Hidden information, field by field',
+h1:'What every industry knows, and rarely says',
+lede:'Every field has its fine print: the standards things are held to, the approval tier behind a label, the hazard sitting under the obvious one. This is a field guide to what lies below the surface.',
+st:['fields','topics','standards & marks'],browse:'Explore the fields',stdIdx:'Standards index',
+fieldsH:'Fields',fieldsP:'Each field opens into topics. Every topic gives the one-line takeaway, the standards behind it and what sits below the surface.',
+newH:'Recently added',topics:'topics',explore:'Explore',
+berg:{see:'What you see',seeT:'The label, the claim, the price',wl:'Below the surface',u:['Approval tier','Product standard','Hidden contaminants','How it works','Usage traps']},
+methH:'How every topic is built',meth:[['In one line','The takeaway, before anything else.'],['Standards & marks','The mark or number, what it means and where to verify it.'],['Below the surface','The things insiders know and most people miss; the most overlooked in red.'],['How it works','The mechanism, with a figure where numbers help.'],['Sources','Regulators, standards and peer-reviewed studies.']],
+logH:'Changelog',home:'Home',upd:'Updated',min:'{m} min read',nstd:'{n} standards',nhid:'{n} hidden points',concl:'In one line',
+stdH:'Standards & marks',hidH:'Below the surface',whyH:'How it works',srcH:'Sources',th:['Mark or standard','What it means','Verify at'],
+inCat:'More in this field',prev:'Previous',next:'Next',over:'most overlooked',
+idxH:'Standards index',idxP:'Every mark, code and standard on this site, grouped by field. Search by number or keyword.',search:'Search standards, e.g. 3C, GB 4806, UV400, CADR',none:'No match. Try another number or word.',
+topicCol:'Topic',disc:'For general education; not a substitute for a doctor, pharmacist or testing lab. Standards change; the latest official text prevails.',foot:'Designed and built by Miller-Lu-622',classic:'Classic design'},
+zh:{brand:'水面之下',navA:'领域',navB:'标准',navS:'场景',navT:'物品索引',sTxt:'搜索',sPh:'搜索一样东西、一个场景或一条标准…',hint:'↑ ↓ 选择 · 回车打开 · Esc 关闭',findH:'换个方式找',findP:'可以从领域、生活里的某个场景、一样具体的东西，或者它上面印着的编号开始。',find:[['grid','按领域','从食品到宠物的八个领域','#fields'],['compass','按场景','搬家、有了宝宝、冬天、出行…','#situations'],['tag','按物品','大米、充电宝、隐形眼镜、蜂蜜…','#things'],['seal','按标准','3C、GB 4806、UV400、CADR…','#standards']],sitH:'场景',sitP:'从你生活里正在发生的事开始，每个场景汇集了与它相关的主题。',sitOpen:'查看主题',thgH:'物品索引',thgP:'本站涉及的所有东西，按字母排列。点一样东西，直接跳到讲它的主题。',thgF:'筛选物品，例如 大米、电池、隐形眼镜',noRes:'没有找到，换个更简单的词试试。',g_thing:'物品',g_scene:'场景',g_topic:'主题',g_field:'领域',g_std:'标准',kick:'各行各业的隐藏信息',
+h1:'每个行业都知道、却很少明说的事',
+lede:'每个领域都有自己的“小字”：东西要符合的标准、标签背后的审批级别、显而易见的风险下面藏着的那一个。这里是一份关于水面之下的领域指南。',
+st:['个领域','个主题','条标准与标识'],browse:'进入各个领域',stdIdx:'标准索引',
+fieldsH:'领域',fieldsP:'每个领域下有若干主题，每个主题给出一句话结论、背后的标准，以及水面之下的事。',
+newH:'最新加入',topics:'个主题',explore:'进入',
+berg:{see:'你看到的',seeT:'标签、宣传语、价格',wl:'水面之下',u:['审批级别','执行标准','隐藏污染物','作用原理','使用陷阱']},
+methH:'每个主题怎么写',meth:[['一句话','先给结论。'],['标准与标识','标志或编号、代表什么、去哪核对。'],['水面之下','业内都知道、大多数人会忽略的事，红色是最容易忽略的。'],['原理','背后的机制，需要数字时配一张图。'],['来源','监管机构、标准和同行评议研究。']],
+logH:'更新记录',home:'首页',upd:'更新',min:'阅读约 {m} 分钟',nstd:'{n} 条标准',nhid:'{n} 条隐藏信息',concl:'一句话',
+stdH:'标准与标识',hidH:'水面之下',whyH:'原理',srcH:'来源',th:['标志或标准','代表什么','去哪核对'],
+inCat:'同领域主题',prev:'上一篇',next:'下一篇',over:'条最易忽略',
+idxH:'标准索引',idxP:'本站提到的所有标志、编号和标准，按领域排列。可以按编号或关键词搜索。',search:'搜索标准，例如 3C、GB 4806、UV400、CADR',none:'没有匹配的条目，换个编号或关键词试试。',
+topicCol:'主题',disc:'科普整理，不替代医生、药师或检测机构的意见；标准会更新，以官方最新发布为准。',foot:'设计与制作：Miller-Lu-622',classic:'经典版'}
+};
+
+/* ================= fields ================= */
+const IC={
+grid:'<rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/>',
+compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+tag:'<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/>',
+seal:'<circle cx="12" cy="10" r="6"/><path d="M9 15l-1.5 6L12 19l4.5 2L15 15"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+food:'<path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 7.5c0-2 2-2 2-4.5M13 7.5c0-2 2-2 2-4.5"/>',
+baby:'<path d="M9 2h6M10 2v3L8 8v12a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V8l-2-3V2"/><path d="M8 12h8M8 16h8"/>',
+care:'<path d="M12 3c3 4.5 6 7.5 6 11.5a6 6 0 0 1-12 0C6 10.5 9 7.5 12 3z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/>',
+house:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+elec:'<path d="M13 2L5 13.5h6L10 22l8-11.5h-6z"/>',
+med:'<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 7.5v9M7.5 12h9"/>',
+drug:'<rect x="1.5" y="8.5" width="21" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="M9.5 9.5l5 5"/>',
+pets:'<circle cx="6" cy="10" r="1.8"/><circle cx="10" cy="5.8" r="1.8"/><circle cx="14" cy="5.8" r="1.8"/><circle cx="18" cy="10" r="1.8"/><path d="M7.5 18c0-3.2 2.2-6 4.5-6s4.5 2.8 4.5 6c0 2-2 2.6-4.5 2.6S7.5 20 7.5 18z"/>'};
+const icon=(c,name)=>`<span class="ic"${name?` style="view-transition-name:${name}"`:''}><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[c]}</svg></span>`;
+const tile=(c,name,sz)=>`<span class="tile${sz?' '+sz:''}">${icon(c,name)}</span>`;
+const CATS=[
+{id:'food',en:['Food & farming','What soil, storage and the food chain leave behind.'],zh:['食品与农业','土壤、储存和食物链留下的东西。']},
+{id:'baby',en:['Children & parenting','Smaller bodies, stricter limits, and creams that hide drugs.'],zh:['母婴育儿','身体小、限量严，还有藏着药的药膏。']},
+{id:'care',en:['Beauty & personal care','Claims that need approval, and actives that need a number.'],zh:['美妆个护','需要审批的功效，和需要看数字的成分。']},
+{id:'house',en:['Home & materials','What touches your food, and what your furniture breathes out.'],zh:['家居与材料','接触食物的材料，和家具释放出来的东西。']},
+{id:'elec',en:['Electrical & energy','Mandatory safety marks, test ratings, and the habits that start fires.'],zh:['电器与能源','强制安全标志、测试指标，以及引发火灾的习惯。']},
+{id:'med',en:['Medical devices','Everyday items that are legally medical devices.'],zh:['医疗器械','法律上属于医疗器械的日常用品。']},
+{id:'drug',en:['Pharmacy & supplements','What counts as a drug, how doses really work, and what gets spiked.'],zh:['医药与保健','什么才算药、剂量怎么算，以及哪些会被非法添加。']},
+{id:'pets',en:['Pets','Label claims that decide whether a diet is complete, and foods that poison.'],zh:['宠物','决定一种食物能否当主粮的标签，和会让宠物中毒的食物。']}];
+
+/* ================= helpers ================= */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const val=(p,t)=>p>55?`<span class="v in" style="right:calc(${100-p}% + 8px)">${esc(t)}</span>`:`<span class="v" style="left:calc(${p}% + 8px)">${esc(t)}</span>`;
+const frame=(code,title,inner,cap)=>`<figure class="fig"><div class="figtop"><span>${esc(title)}</span><span class="code">${code}</span></div>${inner}<figcaption class="figcap">${esc(cap)}</figcaption></figure>`;
+const bars=(rows,max)=>`<div class="bars">${rows.map((r,i)=>{const p=Math.min(100,r[1]/max*100);return `<div class="bar"><span>${esc(r[0])}</span><span class="tr">${r[3]!=null&&r[3]!==''&&typeof r[3]==='number'?`<i class="s" style="width:${p}%;--i:${i}"></i><i style="width:${r[3]/max*100}%;--i:${i}"></i>`:`<i class="${r[3]||''}" style="width:${p}%;--i:${i}"></i>`}${val(p,r[2])}</span></div>`}).join('')}</div>`;
+
+/* ================= figures ================= */
+const FIG={
+thermo:L=>{
+ const top=105,pos=t=>(1-t/top)*100,z=L==='zh';
+ const tk=z?[[100,'沸腾 1 分钟：可以杀灭','bl'],[60,'热水器常见储水温度',''],[47,'低于此温度的热水器可能藏有阿米巴','r'],[37,'体温：洗鼻合适的温度',''],[25,'约从这里起阿米巴活跃','r'],[5,'冷水','']]
+ :[[100,'Rolling boil, 1 min: kills it','bl'],[60,'Common water-heater setting',''],[47,'Heaters below this can harbour it','r'],[37,'Body temperature: right for rinsing',''],[25,'Amoeba active from about here','r'],[5,'Cold water','']];
+ return frame('FIG-01',z?'温水正好落在它最喜欢的区间':'Warm water sits in its favourite range',`<div class="thermo" role="img" aria-label="${z?'阿米巴在约 25 到 46 摄氏度之间活跃':'The amoeba thrives at about 25 to 46 °C'}"><div class="tube"><div class="zone" style="top:${pos(46)}%;bottom:${100-pos(25)}%"></div></div><div class="tlabels">${tk.map(t=>`<div class="tick ${t[2]}" style="top:${pos(t[0])}%"><b>${t[0]}°C</b><span>${esc(t[1])}</span></div>`).join('')}</div></div>`,z?'红色区间为福氏耐格里阿米巴的适宜温度，约 25–46°C。先烧开杀灭，再放凉到体温。来源：美国疾控中心。':'Red band: growth range of Naegleria fowleri, about 25–46 °C. Boil first, then cool to body temperature. Source: US CDC.');
+},
+rice:L=>{const z=L==='zh';return frame('FIG-02',z?'不同煮法能去掉的无机砷比例':'Inorganic arsenic removed, by cooking method',bars(z?[['吸干法（常规）',1,'≈ 0%'],['只淘洗',10,'约 10%'],['多水煮倒米汤',60,'约 40–60%',40],['先焯再吸干：糙米',54,'约 54%'],['先焯再吸干：白米',74,'约 74%']]:[['Absorption (usual)',1,'≈ 0%'],['Rinsing only',10,'about 10%'],['Excess water, drained',60,'about 40–60%',40],['Parboil, absorb: brown',54,'about 54%'],['Parboil, absorb: white',74,'about 74%']],100),z?'浅色部分为研究结果的范围。来源：美国 FDA；Menon 等，2021。':'Light segment: reported range. Sources: US FDA; Menon et al., 2021.')},
+afla:L=>{const z=L==='zh';return frame('FIG-04',z?'家里的烹饪温度够不着它':'Home cooking never gets hot enough',bars(z?[['水沸腾',100,'100°C'],['炒菜油温',180,'约 180°C'],['黄曲霉毒素 B1 分解',268,'约 268°C','r']]:[['Boiling water',100,'100 °C'],['Stir-fry oil',180,'about 180 °C'],['Aflatoxin B1 breaks down',268,'about 268 °C','r']],300),z?'刻度 0–300°C。来源：世界卫生组织；IARC。':'Scale 0–300 °C. Sources: WHO; IARC.')},
+fish:L=>{const z=L==='zh';const r=[[z?'沙丁鱼':'Sardine',.013],[z?'三文鱼':'Salmon',.022],[z?'鳕鱼':'Cod',.111],[z?'罐装淡金枪鱼':'Canned light tuna',.126],[z?'长鳍金枪鱼':'Albacore tuna',.350],[z?'大鲭鱼（王鲭）':'King mackerel',.730],[z?'鲨鱼':'Shark',.979],[z?'剑鱼':'Swordfish',.995],[z?'方头鱼（墨西哥湾）':'Tilefish (Gulf)',1.123]].map(x=>[x[0],x[1],x[1].toFixed(3),x[1]>.5?'r':'']);return frame('FIG-05',z?'大型掠食鱼的汞含量是小鱼的几十倍':'Big predators carry dozens of times more mercury',bars(r,1.2),z?'平均汞含量，单位 ppm（mg/kg）。来源：美国 FDA（1990–2012）。':'Mean mercury, ppm (mg/kg). Source: US FDA (1990–2012).')},
+form:L=>{const z=L==='zh';return frame('FIG-07',z?'人造板甲醛释放等级（GB/T 39600）':'Wood-panel formaldehyde grades (GB/T 39600)',bars([['ENF',.025,'≤ 0.025'],['E0',.050,'≤ 0.050'],['E1',.124,'≤ 0.124','r']],.14),z?'单位 mg/m³，为气候箱法测得的释放量，不是房间空气浓度。室内空气标准 GB/T 18883 的甲醛限值为 0.08 mg/m³。':'mg/m³ in a chamber emission test, not room air. China’s indoor air standard GB/T 18883 caps formaldehyde at 0.08 mg/m³.')},
+tiers:L=>{const z=L==='zh';const G3=[['t1',z?'注册审批':'Approval',z?'上市前审查安全性和效果':'Reviewed before sale',[[z?'药品':'Drugs','国药准字'],[z?'三类医疗器械':'Class III devices','国械注准'],[z?'二类医疗器械':'Class II devices','×械注准'],[z?'特殊化妆品':'Special cosmetics','国妆特字'],[z?'保健食品（注册）':'Health food (registered)','国食健注']]],['t2',z?'备案':'Filing',z?'提交资料，不做实质审批':'Paperwork lodged, no substantive review',[[z?'一类医疗器械':'Class I devices','×械备'],[z?'普通化妆品':'Ordinary cosmetics',z?'备案编号':'filing no.'],[z?'保健食品（备案）':'Health food (filed)','食健备'],[z?'消毒产品':'Disinfectants','卫消证字']]],['t3',z?'一般管理':'General',z?'生产许可或强制认证，不针对功效':'Licence or safety mark, not efficacy',[[z?'普通食品':'Ordinary food','SC'],[z?'电器、玩具等':'Appliances, toys','3C']]]];return frame('FIG-03',z?'包装上的字号，对应三种审查力度':'Label codes map to three levels of scrutiny',`<div class="tiers">${G3.map(t=>`<div class="tier ${t[0]}"><b>${esc(t[1])}<small>${esc(t[2])}</small></b><div class="chips">${t[3].map(c=>`<span>${esc(c[0])}<code>${esc(c[1])}</code></span>`).join('')}</div></div>`).join('')}</div>`,z?'大致分层，以国家药监局和市场监管总局规定为准。':'Simplified; NMPA and SAMR rules govern the details.')},
+plastic:L=>{const z=L==='zh';const P=[[1,'PET',z?'水瓶、饮料瓶':'Water and drink bottles',z?'不加热，别长期重复用':'No heat; don’t reuse long-term','no'],[2,'HDPE',z?'牛奶瓶、洗护瓶':'Milk jugs, toiletries',z?'不加热':'No heat','no'],[3,'PVC',z?'部分保鲜膜、管材':'Some cling film, pipes',z?'不碰热食和油脂':'Keep from hot or fatty food','no'],[4,'LDPE',z?'保鲜膜、塑料袋':'Cling film, bags',z?'不加热':'No heat','no'],[5,'PP',z?'饭盒、奶瓶':'Food tubs, baby bottles',z?'可微波（看标识）':'Microwave-safe if marked','ok'],[6,'PS',z?'泡沫饭盒、一次性杯':'Foam boxes, cups',z?'不装热食':'Not for hot food','no'],[7,z?'其他':'Other',z?'PC、Tritan 等':'PC, Tritan, etc.',z?'看材质，PC 可能含 BPA':'Depends; PC may contain BPA','mid']];const tri=n=>`<svg viewBox="0 0 40 38" aria-hidden="true"><path d="M20 3 L37 33 L3 33 Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><text x="20" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor" font-family="Archivo,sans-serif">${n}</text></svg>`;return frame('FIG-06',z?'底部三角里的数字决定能不能加热':'The number in the triangle decides about heat',`<div class="plast">${P.map(p=>`<div class="pc ${p[4]}">${tri(p[0])}<b>${esc(p[1])}</b><span class="mute">${esc(p[2])}</span><span class="vd">${esc(p[3])}</span></div>`).join('')}</div>`,z?'塑料回收编号 1–7（GB/T 16288）。蓝色为适合加热的材质。':'Resin codes 1–7 (GB/T 16288). Blue: suitable for heating.')}
+};
+
+/* ================= topics =================
+ each: id, c (category), d (updated), fig (optional), src [[en, zh, url]]
+ en/zh: t title, s summary, b bottom line, std [[mark, meaning, verify]], hid [[lead, text, hot]], why [[heading, paragraph]]
+*/
+const TP=[
+/* ---------- FOOD ---------- */
+{id:'rice-metals',c:'food',d:'2026-12-15',fig:'rice',
+en:{t:'Rice: cadmium and inorganic arsenic',s:'The real issue with rice isn’t pesticide. It’s two metal contaminants, and how you cook changes how much you eat.',b:'Rotate where your rice comes from, and cook it in excess water or parboil it to remove roughly half the inorganic arsenic.',
+std:[['GB 2762: cadmium ≤ 0.2 mg/kg','China’s contaminant limit for rice','Standard text; brand test reports'],['GB 2762: inorganic arsenic ≤ 0.2 mg/kg','China’s arsenic limit for rice','Standard text'],['EU 2023/915: ≤ 0.10 mg/kg','Stricter arsenic limit for rice used in infant food','EU regulation'],['SC + 14 digits','Food production licence','Local market regulation bureau']],
+hid:[['Rotate origins','Cadmium runs higher in rice from some acidic-soil regions. Rotating origins and brands spreads the risk better than loyalty to one.',1],['Cooking method matters','The usual absorption method keeps all the arsenic. Boiling in 6–10 parts water and draining removes about 40–60%; parboiling then absorbing removes about 54% from brown and 74% from white rice.',1],['Brown rice carries more arsenic','Arsenic concentrates in the bran. Brown rice is still nutritious; rotate it with white rice and other grains.'],['Babies eat more per kilo','Rice cereal and rice cakes are common first foods. Rotate in oats and millet.',1],['Damp means aflatoxin','Buy small bags, check the date, keep opened rice sealed and dry.'],['Unusually glossy rice','Old rice can be polished or waxed and sold as new. Be wary of grains that feel oily.']],
+why:[['Why rice in particular','Rice grows in flooded paddies, and flooding makes soil arsenic easier for roots to absorb, so rice is a leading dietary source of inorganic arsenic, a Group 1 carcinogen. Cadmium, more mobile in acidic soil, accumulates in the kidneys and bones. Neither has a taste or washes off; the defence is lower long-term intake.']]},
+zh:{t:'大米：镉和无机砷',s:'稻米真正需要注意的不是农残，而是两种重金属类污染物，而且怎么煮会明显改变你吃进去的量。',b:'换着产地买米，用多水煮或先焯再煮的方法，可以去掉大约一半的无机砷。',
+std:[['GB 2762：镉 ≤ 0.2 mg/kg','我国大米的镉限量','标准原文；品牌检测报告'],['GB 2762：无机砷 ≤ 0.2 mg/kg','我国大米的无机砷限量','标准原文'],['欧盟 2023/915：≤ 0.10 mg/kg','婴幼儿食品用大米的更严限量','欧盟法规'],['SC + 14 位数字','食品生产许可','各地市场监管局']],
+hid:[['轮换产地','部分酸性土壤产区的大米镉含量偏高，换着产地和品牌买，比死认一个牌子更能分散风险。',1],['煮法影响很大','常规吸干法把砷全部留在饭里。6–10 倍水煮后倒掉米汤可去掉约 40–60%；先焯再吸干，糙米约去掉 54%，白米约 74%。',1],['糙米的砷更多','砷集中在麸皮层。糙米营养更多，可以和白米、杂粮换着吃。'],['婴幼儿按体重吃得更多','米粉、米饼是常见辅食，最好和燕麦、小米等轮换。',1],['受潮就有黄曲霉','买小包装、看生产日期，开封后密封防潮。'],['异常发亮的米','陈米可能被抛光打蜡冒充新米，手摸发油要警惕。']],
+why:[['为什么偏偏是稻米','水稻长在淹水的田里，淹水让土壤中的砷更容易被根系吸收，所以稻米是饮食中无机砷（一类致癌物）的主要来源之一。镉在酸性土壤中更活跃，会在肾和骨骼里累积。两者都尝不出、洗不掉，只能靠降低长期摄入。']]},
+src:[['US FDA: Arsenic in food','美国 FDA：食品中的砷','https://www.fda.gov/food/environmental-contaminants-food/arsenic-food-and-dietary-supplements'],['Menon et al., 2021, Science of the Total Environment','Menon 等，2021，Science of the Total Environment',''],['GB 2762, Maximum levels of contaminants in foods','GB 2762《食品中污染物限量》','']]},
+
+{id:'produce',c:'food',d:'2026-12-15',
+en:{t:'Vegetables & fruit: beyond pesticide',s:'Washing deals with residue on the surface. Heavy metals, nitrite and fungal toxins need different habits.',b:'Rinse under running water then soak briefly, rotate the kinds and origins of leafy and root vegetables, and throw out soft rotten fruit whole.',
+std:[['GB 2763','China’s maximum pesticide residue limits','Standard text'],['GB 2762','Lead and cadmium limits in vegetables','Standard text'],['China organic mark + 17-digit code','Certified organic; the code traces the certificate','CNCA certification lookup'],['BioGro / AsureQuality (NZ)','Organic certifiers in New Zealand','Certifier websites']],
+hid:[['Leafy and root vegetables absorb metals','Spinach, lettuce and radish take up more cadmium and lead. Rotate both kinds and origins.',1],['Long soaks can backfire','Rinse under running water first, then soak briefly. Very long soaks can let dissolved residue seep back.'],['Leftover greens build nitrite','Cooked leafy greens left overnight, and pickles about a week into curing, carry the most.'],['Cutting off the rot isn’t enough','Patulin spreads beyond the visible rot in apples and pears. Discard soft rotting fruit whole.',1],['Green or sprouted potatoes','They contain solanine; if the green is extensive, bin the potato.'],['Organic isn’t metal-free','Organic certification controls synthetic pesticides; it doesn’t make crops immune to metals in soil.']],why:[]},
+zh:{t:'蔬菜水果：不只是农残',s:'清洗只能处理表面的残留。重金属、亚硝酸盐和霉菌毒素需要别的习惯。',b:'先流水冲洗再短时间浸泡；叶菜和根茎类换着种类和产地买；软烂的水果整个扔。',
+std:[['GB 2763','我国农药最大残留限量','标准原文'],['GB 2762','蔬菜中铅、镉限量','标准原文'],['中国有机产品标志 + 17 位有机码','有机认证，有机码可追溯证书','认监委认证信息查询'],['BioGro / AsureQuality（新西兰）','新西兰的有机认证机构','认证机构网站']],
+hid:[['叶菜和根茎类更吸重金属','菠菜、生菜、萝卜等更容易吸收镉、铅，种类和产地都要轮换。',1],['泡太久反而不好','先流水冲洗，再短时间浸泡；泡太久可能让溶出的残留回渗。'],['隔夜绿叶菜的亚硝酸盐','隔夜的熟绿叶菜和腌制约一周内的腌菜最高。'],['削掉烂处不够','苹果、梨的展青霉素会扩散到看不见的地方，软烂的整个扔。',1],['发绿发芽的土豆','含龙葵素，发绿面积大就整个扔。'],['有机不等于没有重金属','有机认证管的是化学农药，并不能让作物不吸收土壤里的重金属。']],why:[]},
+src:[['GB 2763, Maximum residue limits for pesticides in food','GB 2763《食品中农药最大残留限量》',''],['CNCA, China (certification lookup)','国家认证认可监督管理委员会','https://www.cnca.gov.cn']]},
+
+{id:'aflatoxin',c:'food',d:'2026-12-15',fig:'afla',
+en:{t:'Nuts, grains & oil: aflatoxin',s:'It comes from damp, mouldy nuts, grains and oil, survives high heat, and is a Group 1 carcinogen.',b:'Spit out bitter nuts, bin mouldy grain whole, skip unrefined small-mill peanut oil, and replace mouldy wooden boards.',
+std:[['GB 2761: aflatoxin B1','≤ 20 µg/kg in peanut and corn oil, ≤ 10 µg/kg in rice','Standard text'],['Pressed or extracted, grade','Process and refining grade on oil labels','Package label'],['SC + 14 digits','A licensed producer, not a backyard mill','Local market regulation bureau']],
+hid:[['Cooking doesn’t destroy it','Aflatoxin B1 breaks down around 268 °C, beyond any home cooking.',1],['Small-mill peanut oil','Unrefined oil from backyard presses keeps any toxin from mouldy nuts, and tops failed-test lists.',1],['Bitter means spit','A bitter or rancid nut is a mould signal. Spit it out and rinse. No taste doesn’t mean no toxin.'],['Don’t pick out mouldy grains','The toxin spreads beyond visible mould. Throw out the whole bag.'],['Mouldy boards and chopsticks','Wood that has gone mouldy can carry it; replace rather than wash.'],['Worse with hepatitis B','Aflatoxin and hepatitis B together sharply raise liver cancer risk.']],
+why:[['Why it’s hard to avoid','Aspergillus moulds grow on crops stored warm and damp and produce aflatoxins, which IARC classes as Group 1 carcinogens. They mainly damage the liver. Since you can’t cook them out or always see them, storage beats detection.']]},
+zh:{t:'坚果、粮食与油：黄曲霉毒素',s:'它来自受潮发霉的坚果、粮食和油，耐高温，被列为一类致癌物。',b:'发苦的坚果吐掉，霉变粮食整包扔，不买小作坊土榨花生油，竹木砧板发霉就换。',
+std:[['GB 2761：黄曲霉毒素 B1','花生油、玉米油 ≤ 20 µg/kg，大米 ≤ 10 µg/kg','标准原文'],['压榨 / 浸出、质量等级','油的工艺和精炼等级','包装标签'],['SC + 14 位数字','有生产许可的企业，而不是小作坊','各地市场监管局']],
+hid:[['煮不掉','黄曲霉毒素 B1 约 268°C 才分解，家里的煮炒炸都达不到。',1],['小作坊土榨花生油','不经精炼，原料霉变时毒素全留在油里，是抽检超标重灾区。',1],['发苦就吐','发苦、有哈喇味是霉变信号，吐掉并漱口。尝不出不代表没有。'],['不要挑掉霉粒继续吃','毒素会扩散到看不见的地方，整包扔。'],['发霉的砧板和筷子','竹木制品发霉也可能带有，要换不是洗。'],['乙肝人群风险更高','黄曲霉毒素和乙肝病毒叠加，肝癌风险明显升高。']],
+why:[['为什么难防','曲霉在温暖潮湿储存的作物上生长，产生黄曲霉毒素，被国际癌症研究机构列为一类致癌物，主要伤肝。它煮不掉，也不一定看得见，所以储存比辨别更重要。']]},
+src:[['WHO: Mycotoxins','世界卫生组织：霉菌毒素','https://www.who.int/news-room/fact-sheets/detail/mycotoxins'],['GB 2761, Maximum levels of mycotoxins in foods','GB 2761《食品中真菌毒素限量》','']]},
+
+{id:'fish-mercury',c:'food',d:'2026-12-15',fig:'fish',
+en:{t:'Seafood: mercury and other hidden risks',s:'Mercury concentrates up the food chain, and some shellfish toxins survive cooking. Species matters more than amount.',b:'Favour salmon, sardines and cod; limit swordfish, shark, tilefish and king mackerel, especially in pregnancy and for children.',
+std:[['GB 2762: methylmercury','≤ 1.0 mg/kg in predatory fish, ≤ 0.5 mg/kg in other fish','Standard text'],['FDA/EPA “Best choices”','Low-mercury species for 2–3 servings a week','FDA website'],['MPI fish advice (NZ)','New Zealand guidance for pregnancy','MPI website']],
+hid:[['Bigger fish, more mercury','Swordfish averages over forty times the mercury of salmon.',1],['Shellfish toxins survive cooking','During algal blooms shellfish can carry paralytic toxins. Heed local harvest warnings.',1],['Stale fish builds histamine','Mackerel and tuna kept warm make histamine, which causes allergy-like reactions and survives cooking.'],['Albacore is moderate','White tuna sits well above light tuna; eat it in moderation.'],['Raw freshwater fish','Carries parasites; don’t eat it raw.']],
+why:[['Biomagnification','Microbes turn mercury in water into methylmercury, which passes from plankton to small fish to the fish that eat them, concentrating at every step. It mainly harms the developing nervous system, so foetuses and young children are most sensitive. Fish is still worth eating for protein and omega-3; choose species well.']]},
+zh:{t:'海鲜：汞和其他隐藏风险',s:'汞会沿食物链一级级放大，有些贝毒煮熟也去不掉。选对种类比吃多少更重要。',b:'多吃三文鱼、沙丁鱼、鳕鱼；少吃剑鱼、鲨鱼、方头鱼、大鲭鱼，孕妇和儿童尤其如此。',
+std:[['GB 2762：甲基汞','肉食性鱼类 ≤ 1.0 mg/kg，其他鱼类 ≤ 0.5 mg/kg','标准原文'],['FDA/EPA“最佳选择”名单','每周两到三份的低汞鱼','FDA 网站'],['MPI 吃鱼建议（新西兰）','新西兰给孕妇的建议','MPI 网站']],
+hid:[['鱼越大，汞越多','剑鱼的平均汞含量是三文鱼的四十多倍。',1],['贝毒煮不掉','赤潮季节贝类可能带麻痹性贝毒，留意当地禁采通告。',1],['不新鲜的鱼会产生组胺','鲭鱼、金枪鱼放久了产生组胺，引起类似过敏的反应，加热去不掉。'],['长鳍金枪鱼汞含量中等','白金枪鱼明显高于淡金枪鱼，适量吃。'],['淡水鱼不要生吃','有寄生虫风险。']],
+why:[['生物放大','水里的汞被微生物转化成甲基汞，从浮游生物到小鱼再到大鱼，每一级都浓缩一次。它主要影响神经发育，胎儿和幼儿最敏感。鱼仍然值得吃，关键是选对种类。']]},
+src:[['US FDA: Mercury levels in commercial fish (1990–2012)','美国 FDA：商业鱼类汞含量','https://www.fda.gov/food/environmental-contaminants-food/mercury-levels-commercial-fish-and-shellfish-1990-2012'],['US FDA / EPA: Advice about eating fish','美国 FDA / EPA：吃鱼建议','https://www.fda.gov/food/consumers/advice-about-eating-fish'],['New Zealand MPI food safety','新西兰 MPI 食品安全','https://www.mpi.govt.nz/food-safety-home/']]},
+
+{id:'honey-tea',c:'food',d:'2026-12-15',
+en:{t:'Honey & tea: adulteration and grading',s:'Syrup-cut honey is common, mānuka has its own grading, and tea has lead and mould limits few people know.',b:'Read the ingredient list for honey only, check grading marks on mānuka, never give honey to babies under one, and discard damp mouldy tea.',
+std:[['GB 14963','China’s national honey standard','Label'],['Ingredients: honey only','No syrup; not “honey paste” or “honey product”','Ingredient list'],['UMF or MGO rating','Independent grading of mānuka activity','UMF Honey Association'],['MPI mānuka definition (NZ)','Government test for what counts as mānuka','MPI website'],['GB 2762: tea lead ≤ 5.0 mg/kg','Lead limit for tea leaves','Standard text']],
+hid:[['No honey under one year','Risk of infant botulism.',1],['Watch the wording','“Honey paste”, “honey drink” and “honey product” allow added syrup.',1],['Mānuka numbers aren’t interchangeable','UMF and MGO are different scales; “active” or “bio-active” without a number means little.'],['Damp tea goes mouldy','Pu-erh and dark tea stored damp can grow mould. Don’t drink it.'],['Tea and lead','Lead can come from soil and roadside dust; rotating sources helps.']],why:[]},
+zh:{t:'蜂蜜与茶叶：掺假和分级',s:'掺糖浆的蜂蜜很常见，麦卢卡有自己的分级，茶叶也有很少人知道的铅和霉变限制。',b:'蜂蜜配料表只能有蜂蜜，麦卢卡看分级标志，1 岁以下不吃蜂蜜，受潮发霉的茶叶扔掉。',
+std:[['GB 14963','我国蜂蜜国家标准','标签'],['配料表：仅蜂蜜','不含糖浆，不是“蜂蜜膏”“蜂蜜制品”','配料表'],['UMF 或 MGO 分级','麦卢卡活性的独立分级','UMF 蜂蜜协会'],['MPI 麦卢卡定义（新西兰）','政府规定什么才算麦卢卡','MPI 网站'],['GB 2762：茶叶铅 ≤ 5.0 mg/kg','茶叶的铅限量','标准原文']],
+hid:[['1 岁以下不吃蜂蜜','有婴儿肉毒杆菌中毒风险。',1],['注意字眼','“蜂蜜膏”“蜂蜜饮品”“蜂蜜制品”都允许加糖浆。',1],['麦卢卡的数字不能互换','UMF 和 MGO 是两套刻度；只写“活性”而没有数字的意义不大。'],['受潮的茶会发霉','普洱、黑茶受潮发霉就别喝。'],['茶叶和铅','铅可能来自土壤和路边粉尘，换着产地买更稳。']],why:[]},
+src:[['GB 14963, Honey','GB 14963《蜂蜜》',''],['New Zealand MPI: mānuka honey','新西兰 MPI：麦卢卡蜂蜜','https://www.mpi.govt.nz/'],['UMF Honey Association','UMF 蜂蜜协会','https://www.umf.org.nz']]},
+
+/* ---------- BABY ---------- */
+{id:'eczema-creams',c:'baby',d:'2026-12-15',
+en:{t:'“Natural” eczema creams with hidden steroids',s:'Creams registered as disinfectant products can’t legally treat anything, yet some have been caught with undeclared steroids.',b:'For a baby’s eczema use a doctor-recommended product or a real drug with 国药准字; treat “natural, works in one go” disinfectant-class creams as suspect.',
+std:[['国药准字','The only approval that lets a product treat eczema','NMPA database'],['卫消证字','Disinfectant class; may not claim to treat','A warning sign on a “treatment” cream'],['Small gold shield','China’s mark for children’s cosmetics','Package'],['Medsafe (NZ)','Approved medicines in New Zealand','Medsafe website']],
+hid:[['Disinfectant-class creams can’t treat','A 消字号 cream that claims to heal eczema is already breaking the rules.',1],['“Works instantly” is the red flag','Fast clearing followed by flare-ups when stopped is typical of hidden steroids.',1],['Unknown strength is the danger','Prescribed steroids are safe at the right strength and duration. Hidden ones aren’t dosed or monitored.'],['Check the number','Look up the code; no record or a different product name means don’t use it.']],
+why:[['Why it happens','Disinfectant products only need filing, not efficacy review, so they’re an easy route to market. Adding a steroid makes a rash vanish fast, which sells, but long-term hidden use can thin a baby’s skin and cause rebound flares.']]},
+zh:{t:'“纯天然”湿疹膏里的激素',s:'按消毒产品备案的药膏依法不能治疗任何疾病，却多次被查出添加了未标注的激素。',b:'宝宝湿疹用医生推荐的产品或有国药准字的药；宣称“纯天然、一抹就好”的消字号药膏要警惕。',
+std:[['国药准字','只有药品才能用于治疗湿疹','国家药监局数据查询'],['卫消证字','消毒产品，不能宣称治疗','出现在“治疗”药膏上就是警示'],['小金盾','我国儿童化妆品标志','包装'],['Medsafe（新西兰）','新西兰批准的药品','Medsafe 网站']],
+hid:[['消字号不能治病','宣称能治湿疹的消字号药膏本身就已违规。',1],['“立刻见效”是警示','见效快、一停就反弹，是隐藏激素的典型表现。',1],['危险在于不知道剂量','医生开的激素按强度和疗程用是安全的，偷偷添加的没有剂量也没人监测。'],['查编号','按编号查询，查不到或名称不符就别用。']],
+why:[['为什么会这样','消毒产品只需备案、不审功效，容易上市。加入激素能让皮疹很快消退，很好卖；但长期在不知情的情况下使用，可能让宝宝皮肤变薄并反复发作。']]},
+src:[['NMPA, China (database search)','国家药品监督管理局','https://www.nmpa.gov.cn'],['New Zealand Medsafe','新西兰 Medsafe','https://www.medsafe.govt.nz']]},
+
+{id:'baby-gear',c:'baby',d:'2026-12-15',
+en:{t:'Feeding & gear: bottles, formula, toys, car seats',s:'From formula water temperature to second-hand car seats, the hidden risks are in the details.',b:'Prepare powdered formula with water at 70 °C or above, choose PP, PPSU or glass bottles, keep button batteries locked away, and never buy a car seat with unknown history.',
+std:[['国食注字YP','Infant formula recipe registration','SAMR special-food lookup'],['GB 4806 / 食品接触用','Food-contact bottles, teats, tableware','Label'],['3C','Toys and child car seats in China','CNCA'],['ECE R129 / AS/NZS 1754','Car seat standards (EU / NZ)','Seat label'],['GB 31701','Children’s textiles, incl. drawstrings','Tag']],
+hid:[['Formula water at 70 °C or above','Powdered formula isn’t sterile. WHO advises water of at least 70 °C to kill Cronobacter, then cool before feeding.',1],['Button batteries and magnets','Swallowing either is an emergency. Battery covers must screw shut.',1],['Second-hand car seats','A seat that has been in a crash or is past its expiry date may not protect. Buy new or from someone you trust.',1],['Retire polycarbonate bottles','Old PC bottles can release BPA, especially when heated.'],['No drawstrings at neck','Hood and neck cords can catch and strangle.'],['Rice cereal arsenic','Rotate in other grains.']],why:[]},
+zh:{t:'喂养与用品：奶瓶、奶粉、玩具、安全座椅',s:'从冲奶粉的水温到二手安全座椅，隐藏的风险都在细节里。',b:'冲奶粉用 70°C 以上的水；奶瓶选 PP、PPSU 或玻璃；纽扣电池收好；不买来历不明的安全座椅。',
+std:[['国食注字YP','婴幼儿配方奶粉配方注册','市场监管总局特殊食品查询'],['GB 4806 / 食品接触用','奶瓶、奶嘴、餐具','标签'],['3C','国内玩具和儿童安全座椅','认监委'],['ECE R129 / AS/NZS 1754','安全座椅标准（欧盟 / 新西兰）','座椅标签'],['GB 31701','儿童纺织品，含绳带要求','吊牌']],
+hid:[['冲奶粉用 70°C 以上的水','奶粉本身不是无菌的。世卫组织建议用至少 70°C 的水冲调以杀灭阪崎肠杆菌，再放凉喂。',1],['纽扣电池和强磁珠','误吞都是急症，电池仓要能拧紧。',1],['二手安全座椅','出过事故或过了有效期的座椅可能起不到保护作用，买新的或来源可靠的。',1],['淘汰 PC 奶瓶','旧的 PC 奶瓶加热时可能释放双酚 A。'],['领口不要抽绳','帽绳和领口绳可能勒到孩子。'],['米粉的砷','和其他谷物轮换。']],why:[]},
+src:[['WHO: Safe preparation of powdered infant formula','世卫组织：安全冲调婴儿配方奶粉','https://www.who.int'],['NZTA: Child restraints','新西兰交通局：儿童约束装置','https://www.nzta.govt.nz']]},
+
+/* ---------- CARE ---------- */
+{id:'cosmetics',c:'care',d:'2026-12-15',
+en:{t:'Skincare & cosmetics: special-use approval',s:'Whitening, sunscreen, hair dye, perm and anti-hair-loss claims need approval in China. Many products skip it.',b:'For any special-use claim, look for 国妆特字 and verify it; avoid unlabelled whitening creams and anything that works “overnight”.',
+std:[['国妆特字','Special-use cosmetics approval','NMPA cosmetics lookup'],['Cosmetic filing number','Ordinary cosmetics (filing only)','NMPA cosmetics lookup'],['Small gold shield','Children’s cosmetics','Package'],['Full ingredient list','Required on the package','Package']],
+hid:[['Special claims need 国妆特字','A whitening or anti-hair-loss claim without it is a red flag.',1],['Overnight results can mean steroids','Masks and repair creams that work instantly may hide steroids; skin flares when you stop.',1],['Mercury in whitening creams','Unlabelled whitening and spot creams have been found with mercury.'],['“Medical-device masks” is a misnomer','Medical dressings treat specific conditions; they aren’t daily skincare.'],['Patch-test hair dye every time','p-Phenylenediamine allergy can develop after years of use.']],why:[]},
+zh:{t:'护肤与化妆品：特殊化妆品资质',s:'美白、防晒、染发、烫发、防脱这些宣称在国内需要审批，很多产品却绕过了。',b:'凡宣称这些功效，就找“国妆特字”并去官网核对；避开三无美白霜和“一夜见效”的产品。',
+std:[['国妆特字','特殊化妆品审批','国家药监局化妆品查询'],['化妆品备案编号','普通化妆品（仅备案）','国家药监局化妆品查询'],['小金盾','儿童化妆品','包装'],['全成分表','包装上必须标注','包装']],
+hid:[['特殊功效要有国妆特字','宣称美白、防脱却没有，就是警示。',1],['一夜见效可能是激素','见效特别快的面膜、修复霜可能含激素，停用就反弹。',1],['美白霜里的汞','三无美白、祛斑产品被查出过含汞。'],['“械字号面膜”说法不规范','医用敷料用于特定皮肤问题，不是日常护肤品。'],['染发前每次都做皮试','对苯二胺过敏可能在用了几年之后才出现。']],why:[]},
+src:[['NMPA, China (cosmetics lookup)','国家药品监督管理局（化妆品查询）','https://www.nmpa.gov.cn']]},
+
+{id:'sunscreen',c:'care',d:'2026-12-15',
+en:{t:'Sun protection: the numbers behind SPF and UPF',s:'SPF is tested at a thickness almost nobody applies, and UV clothing has its own pass mark.',b:'Apply generously (about half a teaspoon for face and neck), reapply every two hours and after swimming, and buy UV clothing labelled UPF 40+.',
+std:[['国妆特字','Sunscreen approval in China','NMPA'],['SPF / PA++++','UVB / UVA protection grades','Label'],['AS/NZS 2604','Sunscreen standard in New Zealand and Australia','Label'],['GB/T 18830: UPF > 40, UVA < 5%','What counts as UV-protective clothing','Swing tag']],
+hid:[['Most people apply too little','SPF is measured at about 2 mg/cm². A thin layer gives far less than the label.',1],['Water resistant isn’t waterproof','Reapply after swimming or towelling.',1],['Makeup SPF isn’t enough','You won’t wear enough foundation to reach its SPF.'],['Sunscreen expires','Check the date; old sunscreen loses strength.'],['Dark fabric isn’t a rating','Only a tested UPF label tells you the protection.']],why:[]},
+zh:{t:'防晒：SPF 和 UPF 背后的数字',s:'SPF 是按几乎没人会涂的厚度测出来的，防晒衣也有自己的及格线。',b:'涂足量（脸和脖子约半茶匙），每两小时和游泳后补涂，防晒衣认准 UPF 40+。',
+std:[['国妆特字','国内防晒霜审批','国家药监局'],['SPF / PA++++','UVB / UVA 防护等级','标签'],['AS/NZS 2604','新西兰和澳洲防晒霜标准','标签'],['GB/T 18830：UPF > 40，UVA < 5%','防紫外线服装的门槛','吊牌']],
+hid:[['大多数人涂得太少','SPF 按约 2 mg/cm² 测得，薄薄一层效果远低于标称。',1],['防水不等于不怕水','游泳、擦毛巾之后要补涂。',1],['粉底的 SPF 不够','你不会涂那么多粉底去达到它的 SPF。'],['防晒霜会过期','看日期，过期的效果下降。'],['深色衣服不等于防晒','只有检测过的 UPF 标签才说明防护力。']],why:[]},
+src:[['GB/T 18830, Textiles: evaluation of UV protection','GB/T 18830《纺织品 防紫外线性能的评定》',''],['Cancer Society NZ: SunSmart','新西兰癌症协会：SunSmart','https://www.cancer.org.nz']]},
+
+/* ---------- HOUSE ---------- */
+{id:'plastics-heat',c:'house',d:'2026-12-15',fig:'plastic',
+en:{t:'Plastics: which ones can be heated',s:'The number in the little triangle decides whether a container can touch heat.',b:'Heat only in #5 PP marked microwave-safe, glass or ceramic; never in foam or takeaway boxes.',
+std:[['GB 4806.7','Food-contact plastics','Label'],['Resin code 1–7 (GB/T 16288)','Material identification','Base of the item'],['Microwave-safe mark','Tested for microwave use','Base or label']],
+hid:[['Only #5 PP suits heat','Other codes can soften, deform or release substances.',1],['Polycarbonate and BPA','PC sits under #7 “other” and may release BPA, especially hot.',1],['Foam boxes are #6 PS','Not for hot food or the microwave.'],['Cling film off hot, fatty food','Keep it from touching hot or oily food in the microwave.'],['Scratched or cloudy tubs','Replace worn containers; damage raises migration.']],why:[]},
+zh:{t:'塑料：哪些能加热',s:'底部小三角里的数字，决定一个容器能不能碰热的。',b:'加热只用标“可微波”的 5 号 PP、玻璃或陶瓷；泡沫盒和外卖盒不要进微波炉。',
+std:[['GB 4806.7','食品接触用塑料','标签'],['回收编号 1–7（GB/T 16288）','材质标识','底部'],['“可微波”标识','经过微波适用性测试','底部或标签']],
+hid:[['只有 5 号 PP 适合加热','其他编号可能软化、变形或释放物质。',1],['PC 和双酚 A','PC 属于 7 号“其他”，受热时可能释放双酚 A。',1],['泡沫饭盒是 6 号 PS','不能装热食，不能进微波炉。'],['保鲜膜别贴着热油食物','微波时不要让保鲜膜碰到热的、油的食物。'],['刮花发白的饭盒要换','磨损会增加迁移。']],why:[]},
+src:[['GB 4806.7, Food-contact plastics','GB 4806.7《食品接触用塑料材料及制品》',''],['GB/T 16288, Marking of plastic products','GB/T 16288《塑料制品的标志》','']]},
+
+{id:'cookware',c:'house',d:'2026-12-15',
+en:{t:'Ceramics, metal & non-stick',s:'Coloured glazes, melamine, cheap stainless steel and overheated non-stick pans each have a hidden catch.',b:'Choose white food-side glazes, 304 or 316 stainless steel, keep melamine away from heat and acid, and never heat a non-stick pan empty.',
+std:[['GB 4806.4','Food-contact ceramics (lead, cadmium limits)','Label'],['GB 4806.9','Food-contact metals; 304 / 316 stainless','Label'],['GB 4806.10','Food-contact coatings, incl. non-stick','Label'],['GB 4806.6 / melamine','Food-contact resins','Label']],
+hid:[['Coloured glaze can leach lead','Colourful interiors may leach lead and cadmium with hot or acidic food.',1],['Melamine isn’t china','It releases melamine and formaldehyde when hot or acidic; never microwave it.',1],['201 stainless','Higher manganese; less suited to acidic food. Prefer 304 or 316.'],['Empty non-stick pans','Coatings break down well above normal cooking temperatures; don’t preheat empty on high heat.'],['Scratched coating','Replace pans once the coating is worn through.'],['Aluminium and acid','Don’t store tomato sauce or vinegar dishes in aluminium.']],why:[]},
+zh:{t:'陶瓷、金属与不粘锅',s:'彩色釉、密胺、便宜的不锈钢和空烧的不粘锅，各有一个隐藏的坑。',b:'盛食物的一面选白色釉，不锈钢选 304 或 316，密胺远离热和酸，不粘锅不要空烧。',
+std:[['GB 4806.4','食品接触用陶瓷（铅、镉限量）','标签'],['GB 4806.9','食品接触用金属；304 / 316 不锈钢','标签'],['GB 4806.10','食品接触用涂层，含不粘涂层','标签'],['GB 4806.6 / 密胺','食品接触用树脂','标签']],
+hid:[['彩色釉可能溶出铅','彩色内壁遇热和酸可能溶出铅、镉。',1],['密胺不是瓷','遇热和酸会迁移出三聚氰胺和甲醛，不能进微波炉。',1],['201 不锈钢','含锰较高，不适合长期接触酸性食物，选 304 或 316。'],['不粘锅空烧','涂层在远高于正常烹饪的温度下会分解，不要大火空烧预热。'],['涂层磨穿就换','涂层磨损露底后要换锅。'],['铝和酸','番茄酱、醋类菜不要放在铝锅里过夜。']],why:[]},
+src:[['GB 4806 series, food-contact materials','GB 4806 食品接触材料系列标准','']]},
+
+{id:'furniture',c:'house',d:'2026-12-15',fig:'form',
+en:{t:'Furniture & renovation: formaldehyde',s:'Formaldehyde grades are tested per panel, but a room full of panels adds up, and release goes on for years.',b:'Ask for ENF or E0 panels with a test report, ventilate for months, and have the air tested before moving in, especially with children.',
+std:[['GB/T 39600: ENF','Top panel grade, ≤ 0.025 mg/m³','Test report'],['E0 / E1','≤ 0.050 / ≤ 0.124 mg/m³','Test report'],['GB/T 18883','Indoor air: formaldehyde ≤ 0.08 mg/m³','Accredited testing agency'],['GB 50325','Acceptance testing for new buildings','Testing agency']],
+hid:[['“Formaldehyde-free” is marketing','Ask for the grade and the report instead.',1],['Many panels add up','Each panel may pass, yet a room of wardrobes and floors can exceed the indoor limit.',1],['It releases for years','Release is highest in summer heat.'],['Ventilation beats charcoal','Pomelo peel and charcoal bags do little; airflow does the work.'],['Test before moving in','Use an accredited agency, and wait longer with pregnancy or young children.']],why:[]},
+zh:{t:'家具与装修：甲醛',s:'甲醛等级按单块板材检测，但满屋子的板材会叠加，而且释放会持续好几年。',b:'要求 ENF 或 E0 板材并出具检测报告，通风几个月，入住前请机构检测，有孩子的家庭尤其要等。',
+std:[['GB/T 39600：ENF','最高等级，≤ 0.025 mg/m³','检测报告'],['E0 / E1','≤ 0.050 / ≤ 0.124 mg/m³','检测报告'],['GB/T 18883','室内空气甲醛 ≤ 0.08 mg/m³','有资质的检测机构'],['GB 50325','新建工程室内环境验收','检测机构']],
+hid:[['“无醛”是营销词','问清等级，要检测报告。',1],['板材多了会叠加','每块板都合格，满屋柜子地板加起来也可能超出室内限值。',1],['释放持续好几年','夏天高温时释放最多。'],['通风比活性炭管用','柚子皮、活性炭包作用很小，靠的是空气流通。'],['入住前检测','找有资质的机构，有孕妇或幼儿的家庭等更久。']],why:[]},
+src:[['GB/T 39600-2021, Formaldehyde emission grades for wood-based panels','GB/T 39600-2021《人造板及其制品甲醛释放量分级》',''],['GB/T 18883-2022, Indoor air quality','GB/T 18883-2022《室内空气质量标准》','']]},
+
+{id:'textiles',c:'house',d:'2026-12-15',
+en:{t:'Clothing & bedding',s:'New fabric can carry formaldehyde finishes and loose dye. The tag tells you which safety class it meets.',b:'Wash new clothes and bedding before use, choose GB 18401 Class A for babies, and skip anything with a sharp smell.',
+std:[['GB 18401 Class A / B / C','Infant / skin contact / no skin contact','Swing tag'],['GB 31701','Children’s textiles, incl. cords','Swing tag'],['OEKO-TEX Standard 100','International harmful-substance test','Label number, checkable online']],
+hid:[['Wash before first use','Removes formaldehyde finishes and loose dye.',1],['“Non-iron” finishes','Wrinkle-free treatments often use formaldehyde-based resins; wash first.',1],['Sharp smell','Don’t wear it next to skin.'],['Heavy dye bleed','Wash separately; avoid for babies.']],why:[]},
+zh:{t:'衣服与床品',s:'新面料可能带甲醛整理剂和浮色，吊牌会写明它符合哪个安全类别。',b:'新衣服、床品先洗再用，婴幼儿选 GB 18401 A 类，有刺鼻气味的不要穿。',
+std:[['GB 18401 A / B / C 类','婴幼儿 / 直接接触皮肤 / 不直接接触','吊牌'],['GB 31701','儿童纺织品，含绳带要求','吊牌'],['OEKO-TEX Standard 100','国际有害物质检测','标签编号可在线查']],
+hid:[['先洗再用','去掉甲醛整理剂和浮色。',1],['“免烫”整理','免烫处理常用含甲醛的树脂，先洗。',1],['有刺鼻气味','不要贴身穿。'],['严重掉色','分开洗，婴幼儿不要用。']],why:[]},
+src:[['GB 18401, National general safety technical code for textile products','GB 18401《国家纺织产品基本安全技术规范》',''],['OEKO-TEX','OEKO-TEX','https://www.oeko-tex.com']]},
+
+/* ---------- ELEC ---------- */
+{id:'power',c:'elec',d:'2026-12-15',
+en:{t:'Power banks, power strips & lithium batteries',s:'Mandatory marks, airline limits in watt-hours, and the habits that turn a charger into a fire.',b:'Power banks and strips need 3C (RCM in New Zealand), airlines count watt-hours rather than mAh, power strips should never be chained, and a swollen battery should be retired at once.',
+std:[['3C','Mandatory for power banks, strips and chargers in China','CNCA certificate lookup'],['GB 2099 (current)','Power strips: shutters, cable gauge','Label'],['GB 43854-2024','E-bike lithium battery safety','Label'],['RCM','Electrical compliance mark in New Zealand and Australia','Label'],['≤ 100 Wh','Power banks allowed in carry-on without approval','Airline rules']],
+hid:[['No 3C, no boarding','Chinese airlines have barred power banks without a 3C mark since 2025.',1],['Capacity in watt-hours','Airlines count Wh, not mAh. 100–160 Wh needs approval; above 160 Wh is banned.'],['Never chain power strips','And don’t run heaters or kettles from cheap strips.',1],['Swelling or heat means stop','A swollen lithium battery can ignite.',1],['Charge e-bikes outdoors','Never in stairwells or bedrooms.']],why:[]},
+zh:{t:'充电宝、插线板与锂电池',s:'强制标志、按瓦时算的航空限制，以及让充电器变成火源的习惯。',b:'充电宝、插线板必须有 3C（新西兰为 RCM），航空按瓦时而不是毫安时计算，插线板不能串联，鼓包的电池应立刻停用。',
+std:[['3C','国内充电宝、插线板、充电器的强制认证','认监委证书查询'],['GB 2099（现行版）','插线板：保护门、线径','标签'],['GB 43854-2024','电动自行车锂电池安全','标签'],['RCM','新西兰和澳洲的电气合规标志','标签'],['≤ 100 Wh','无需批准即可随身携带的充电宝','航空公司规定']],
+hid:[['没有 3C 不能登机','国内航班自 2025 年起禁止携带无 3C 标识的充电宝。',1],['容量看瓦时','航空按 Wh 而不是 mAh 计算：100–160 Wh 需批准，超过 160 Wh 禁止。'],['插线板不要串联','也不要用劣质插线板带取暖器、电热水壶。',1],['鼓包发烫立刻停','鼓包的锂电池可能起火。',1],['电动车在室外充电','不要在楼道和卧室充。']],why:[]},
+src:[['CNCA, China (3C)','国家认证认可监督管理委员会（3C）','https://www.cnca.gov.cn'],['IATA: Lithium batteries guidance','国际航协：锂电池指南','https://www.iata.org']]},
+
+{id:'water-purifiers',c:'elec',d:'2026-12-15',
+en:{t:'Water purifiers: what certification really covers',s:'A certification covers specific contaminants, not “everything”, and an overdue filter can make water worse.',b:'Check which contaminants the certification lists, prefer “certified” over “tested to”, and change filters on schedule.',
+std:[['涉水批件 (卫水字)','China drinking-water product permit','Provincial health commission'],['NSF/ANSI 42 / 53 / 58 / 401','Taste / health contaminants / RO / emerging','NSF listings'],['WQA Gold Seal','Alternative certification','WQA listings']],
+hid:[['Certification is per contaminant','A filter certified for chlorine taste may do nothing for lead. Read the list.',1],['“Tested to” isn’t “certified”','Only listings by the certifier prove it.',1],['Overdue filters breed bacteria','Change on schedule, not when the water tastes off.'],['Know your water first','Read your local water report before buying reverse osmosis.'],['RO strips minerals and wastes water','Worth it only when your water needs it.']],why:[]},
+zh:{t:'净水器：认证到底管什么',s:'认证只针对具体污染物，不是“什么都能过滤”，过期的滤芯反而让水更差。',b:'看认证列出了哪些污染物，选“已认证”而不是“按标准测试”，滤芯按时更换。',
+std:[['涉水批件（卫水字）','国内涉及饮用水的产品许可','省级卫生健康委'],['NSF/ANSI 42 / 53 / 58 / 401','口感 / 健康污染物 / 反渗透 / 新兴污染物','NSF 认证名录'],['WQA 金印','另一套认证','WQA 名录']],
+hid:[['认证按污染物分','只认证了余氯口感的滤芯，对铅可能毫无作用，要看清单。',1],['“按标准测试”不等于“已认证”','认证机构名录里查得到才算。',1],['滤芯过期会滋生细菌','按时间换，不要等到水味变了。'],['先了解你家的水','买反渗透前先看当地水质报告。'],['反渗透去矿物质也费水','水质确实需要时才值得。']],why:[]},
+src:[['NSF: Drinking water treatment units','NSF：饮用水处理设备','https://www.nsf.org']]},
+
+/* ---------- MED ---------- */
+{id:'nasal-rinse',c:'med',d:'2026-12-15',fig:'thermo',
+en:{t:'Nasal rinsing: the water matters more than the salt',s:'Pick the right rinse salt, use the wrong water, and the risk goes up. The culprit is an amoeba that loves warm water.',b:'Rinse only with boiled water (cooled, or mixed with cooled boiled water), distilled or sterile water. Never tap, bathroom hot water or bottled mineral water.',
+std:[['×械备 / ×械注准','Rinse salt regulated as a medical device in China','NMPA database'],['Sodium chloride only (± bicarbonate)','No iodine, no anti-caking agent','Ingredient list'],['Distilled or sterile water','Labelled distilled or sterile','Bottle label']],
+hid:[['Bathroom hot water is worse than cold tap','Heater water was never boiled, and the amoeba thrives in warm tanks and pipes. The CDC flags heaters below about 47 °C.',1],['Bottled mineral water isn’t sterile','It’s safe to drink, not to rinse with.',1],['Boil for a full minute','Three minutes above 2,000 m, then cool to near body temperature.',1],['Exact 38 °C isn’t needed','Comfortable on the inside of the wrist is right.'],['Use stored boiled water within 24 hours','Keep it covered in a clean container.'],['Not table salt','Iodine and anti-caking agents irritate the nasal lining.'],['Clean the bottle','Wash and air-dry after every use; replace regularly.']],
+why:[['An amoeba that enters through the nose','Naegleria fowleri lives in warm fresh water and is most active at about 25–46 °C. Swallowed, it’s harmless; pushed up the nose, it can travel along the olfactory nerve to the brain and cause primary amoebic meningoencephalitis, fatal in over 97% of cases. Cases are rare, but the fix is simple: start from boiled or sterile water.']]},
+zh:{t:'洗鼻：水比盐更重要',s:'洗鼻盐选对了，水用错了，风险反而更大。问题出在一种喜欢温水的阿米巴。',b:'洗鼻只用烧开过的水（放凉或兑凉开水）、蒸馏水或灭菌水；自来水、浴室热水和矿泉水都不要用。',
+std:[['×械备 / ×械注准','按医疗器械管理的洗鼻盐','国家药监局数据查询'],['仅含氯化钠（可含碳酸氢钠）','无碘、无抗结剂','配料表'],['蒸馏水或灭菌水','标明蒸馏或灭菌','瓶身标签']],
+hid:[['浴室热水比冷自来水更糟','热水器的水没烧开过，而阿米巴喜欢温暖的水箱和管道。美国疾控中心特别提到低于约 47°C 的热水器。',1],['矿泉水不是无菌的','能喝，但不适合洗鼻。',1],['滚沸要满 1 分钟','海拔 2000 米以上 3 分钟，再放凉到接近体温。',1],['不必精确到 38°C','滴在手腕内侧不烫即可。'],['烧好的水 24 小时内用完','用干净容器加盖保存。'],['不能用食盐','碘和抗结剂会刺激鼻黏膜。'],['洗鼻壶要清洁','每次用完洗净晾干，定期更换。']],
+why:[['一种从鼻子进入的阿米巴','福氏耐格里阿米巴生活在温暖的淡水里，约 25–46°C 最活跃。喝下去无害；从鼻腔进入时，它可沿嗅神经到达大脑，引起原发性阿米巴脑膜脑炎，死亡率超过 97%。病例罕见，但预防很简单：从烧开或无菌的水开始。']]},
+src:[['US CDC: Naegleria fowleri','美国疾控中心：福氏耐格里阿米巴','https://www.cdc.gov/naegleria/']]},
+
+{id:'eyewear',c:'med',d:'2026-12-15',
+en:{t:'Contact lenses & sunglasses',s:'Coloured lenses are Class III medical devices, tap water is their enemy, and dark sunglasses can be worse than none.',b:'Contact lenses, coloured ones included, are Class III devices that need 国械注准; tap water must never touch them; sunglasses protect only if rated UV400.',
+std:[['国械注准','Contact lenses (Class III device), incl. coloured','NMPA database'],['UV400 / 100% UV','Sunglass UV blocking','Label'],['GB 39552.1','China sunglasses standard','Label'],['AS/NZS 1067','Sunglasses standard in New Zealand and Australia','Label']],
+hid:[['Coloured lenses are medical devices','Cosmetic lenses from unlicensed shops are a leading cause of eye infections.',1],['Never tap water','Acanthamoeba in tap water can cause a severe corneal infection. Don’t rinse lenses or cases with it.',1],['Dark lenses without UV filter','Dark tint widens the pupil; without UV blocking more UV gets in.',1],['Polarised isn’t UV','Polarisation cuts glare; UV protection is a separate rating.'],['Blue-light lenses','Evidence of benefit for everyday use is weak.']],why:[]},
+zh:{t:'隐形眼镜与太阳镜',s:'美瞳是三类医疗器械，自来水是它的大敌，而深色太阳镜可能比不戴还糟。',b:'隐形眼镜（含美瞳）是需要国械注准的三类器械；镜片绝不能碰自来水；太阳镜只有达到 UV400 才真正防紫外线。',
+std:[['国械注准','隐形眼镜（三类器械），含美瞳','国家药监局数据查询'],['UV400 / 100% 防 UV','太阳镜防紫外线','标签'],['GB 39552.1','我国太阳镜标准','标签'],['AS/NZS 1067','新西兰和澳洲太阳镜标准','标签']],
+hid:[['美瞳是医疗器械','无资质网店的美瞳是眼部感染的重要原因。',1],['绝不碰自来水','自来水里的棘阿米巴可引起严重角膜感染，镜片和镜盒都不要用它冲。',1],['深色但不防 UV','深色让瞳孔放大，没有 UV 过滤反而进更多紫外线。',1],['偏光不等于防 UV','偏光减少眩光，防紫外线是另一个指标。'],['防蓝光镜片','日常使用的益处证据很弱。']],why:[]},
+src:[['NMPA, China (device lookup)','国家药品监督管理局','https://www.nmpa.gov.cn'],['US CDC: Healthy contact lens wear','美国疾控中心：健康佩戴隐形眼镜','https://www.cdc.gov/contact-lenses/']]},
+
+{id:'masks',c:'med',d:'2026-12-15',
+en:{t:'Masks: the standard printed on the box',s:'Surgical masks, medical respirators and KN95s meet different standards for different jobs, and none works without a seal.',b:'Match the standard to the job, choose the right size, and press the nose clip until it seals.',
+std:[['YY 0469','Surgical masks (fluid and bacterial filtration)','Box'],['GB 19083','Medical protective masks','Box'],['GB 2626 KN95','Particulate respirators','Box'],['NIOSH N95','US respirators','CDC NIOSH list']],
+hid:[['No seal, no protection','Gaps around the nose and cheeks bypass the filter.',1],['Beards leak','Respirators need a clean-shaven seal.'],['“Medical” needs a device number','A mask labelled medical without one is suspect.',1],['KN95 isn’t a surgical mask','It filters particles but isn’t tested for fluid splash.'],['Children need child sizes','Adult masks won’t seal on a small face.']],why:[]},
+zh:{t:'口罩：盒子上的标准号',s:'医用外科口罩、医用防护口罩和 KN95 对应不同的标准和用途，而不贴合哪个都没用。',b:'按用途选标准，选对尺码，鼻夹压到完全贴合。',
+std:[['YY 0469','医用外科口罩（防液体、细菌过滤）','包装'],['GB 19083','医用防护口罩','包装'],['GB 2626 KN95','防颗粒物口罩','包装'],['NIOSH N95','美国防护口罩','美国疾控中心 NIOSH 名录']],
+hid:[['不贴合等于没戴','鼻子和脸颊两侧的缝隙会让空气绕过滤材。',1],['胡子会漏气','防护口罩需要刮净胡子才能贴合。'],['“医用”要有械字号','印着医用却没有器械编号的要警惕。',1],['KN95 不是外科口罩','它过滤颗粒，但不测试防液体喷溅。'],['儿童要用儿童尺码','成人口罩在小脸上贴合不了。']],why:[]},
+src:[['GB 2626, Respiratory protection','GB 2626《呼吸防护 自吸过滤式防颗粒物呼吸器》',''],['US CDC NIOSH: Approved respirators','美国疾控中心 NIOSH：认证呼吸器','https://www.cdc.gov/niosh/']]},
+
+/* ---------- DRUG ---------- */
+{id:'label-codes',c:'drug',d:'2026-12-15',fig:'tiers',
+en:{t:'Approval codes: same claim, different scrutiny',s:'The code on a Chinese package tells you how hard the product was checked. It is more useful than the slogan.',b:'Work out which category a product should be in, check the code matches, and count it only if the official site finds it.',
+std:[['国药准字','Drug (H chemical, Z Chinese patent, S biologic)','NMPA database'],['国械注准 / ×械注准 / ×械备','Medical device Class III / II / I','NMPA database'],['国妆特字','Special-use cosmetic','NMPA cosmetics lookup'],['Blue hat + 国食健注 / 食健备','Health food','SAMR special-food lookup'],['卫消证字','Disinfectant; may not claim treatment','National disinfectant filing platform'],['SC + 14 digits','Food production licence (old QS retired)','Local market regulation bureau'],['Q/ vs GB','Company standard vs national standard','Package']],
+hid:[['Same slogan, different bar','“Repair”, “antibacterial” and “soothing” products may be drugs, devices, cosmetics or disinfectants.',1],['Printed isn’t proof','Codes can be borrowed or invented. No record, or a different product name, means don’t buy.',1],['健字号 is long gone','A health product still showing it is a warning sign.'],['Q/ standards are usually looser','Prefer products meeting a GB standard.']],why:[]},
+zh:{t:'资质字号：同样的宣称，不同的审查',s:'包装上那串字号决定了产品经过多严的审查，比广告词有用得多。',b:'先判断产品应该属于哪一类，再看字号对不对，最后官网查得到才算。',
+std:[['国药准字','药品（H 化学药、Z 中成药、S 生物制品）','国家药监局数据查询'],['国械注准 / ×械注准 / ×械备','医疗器械三类 / 二类 / 一类','国家药监局数据查询'],['国妆特字','特殊化妆品','国家药监局化妆品查询'],['蓝帽子 + 国食健注 / 食健备','保健食品','市场监管总局特殊食品查询'],['卫消证字','消毒产品，不能宣称治疗','全国消毒产品网上备案信息服务平台'],['SC + 14 位数字','食品生产许可（旧 QS 已停用）','各地市场监管局'],['Q/ 与 GB','企业标准与国家标准','包装']],
+hid:[['同样的宣称，门槛不同','“修复”“抑菌”“舒缓”类产品可能是药、器械、化妆品或消毒产品。',1],['印着有不算数','字号可能被冒用或编造，查不到或名称不符就别买。',1],['健字号早已取消','还印着它的产品要警惕。'],['Q/ 标准通常更宽松','优先选执行 GB 国家标准的。']],why:[]},
+src:[['NMPA, China (database search)','国家药品监督管理局','https://www.nmpa.gov.cn'],['CNCA, China','国家认证认可监督管理委员会','https://www.cnca.gov.cn']]},
+
+{id:'medicines',c:'drug',d:'2026-12-15',
+en:{t:'Medicines: doubled ingredients and imported packs',s:'The biggest everyday risk isn’t fake drugs, it’s taking the same ingredient twice without noticing.',b:'Read the active ingredients of every product you take together, especially paracetamol, and dose children by weight.',
+std:[['国药准字','The only drug approval in China','NMPA database'],['Red OTC / green OTC','Class A pharmacy-only / Class B lower risk','Package'],['Medsafe','Approved medicines in New Zealand','Medsafe website']],
+hid:[['Paracetamol hides in cold remedies','Combination cold tablets plus a fever reducer can double the dose and harm the liver.',1],['Imported packs have no local label','Check units and children’s doses yourself.',1],['Children dose by weight','Not by age alone.'],['Expired medicines','Potency drops; liquids and drops spoil sooner once opened.']],why:[]},
+zh:{t:'药品：重复成分和代购药',s:'日常最大的风险不是假药，而是不知不觉吃了两份同样的成分。',b:'同时吃的每种药都看有效成分，尤其是对乙酰氨基酚；儿童按体重给药。',
+std:[['国药准字','国内唯一的药品批准文号','国家药监局数据查询'],['红色 OTC / 绿色 OTC','甲类须在药店购买 / 乙类风险较低','包装'],['Medsafe','新西兰批准的药品','Medsafe 网站']],
+hid:[['感冒药里藏着对乙酰氨基酚','复方感冒药再加退烧药，剂量可能翻倍，伤肝。',1],['代购药没有本地标签','剂量单位和儿童用量要自己核对。',1],['儿童按体重给药','不能只看年龄。'],['过期药','药效下降；液体和滴剂开封后更易变质。']],why:[]},
+src:[['NMPA, China','国家药品监督管理局','https://www.nmpa.gov.cn'],['New Zealand Medsafe','新西兰 Medsafe','https://www.medsafe.govt.nz']]},
+
+{id:'herbal-supplements',c:'drug',d:'2026-12-15',
+en:{t:'Herbal medicines & supplements',s:'“Natural” products can contain kidney toxins, undeclared drugs, heavy metals or sulphur residue.',b:'Avoid herbs containing aristolochic acid, distrust slimming and performance supplements, and check the blue hat or 国药准字 number.',
+std:[['Blue hat + 国食健注 / 食健备','Chinese health food approval; may not claim cures','SAMR special-food lookup'],['国药准字 Z','Approved Chinese patent medicine','NMPA database'],['NZ Dietary Supplements Regulations','Supplements are regulated as food in New Zealand','MPI']],
+hid:[['Aristolochic acid','Guan mu tong, guang fang ji and qing mu xiang contain it; it damages kidneys and causes cancer.',1],['Spiked supplements','Slimming, sexual-performance and blood-sugar products are often spiked with drugs like sibutramine or sildenafil.',1],['Sulphur-fumigated herbs','Unusually white or sour-smelling herbs may have been fumigated.'],['Natural doesn’t mean no interactions','St John’s wort, for example, interferes with many prescription drugs.']],why:[]},
+zh:{t:'中药材与保健品',s:'“天然”产品也可能含伤肾成分、未标注的西药、重金属或硫熏残留。',b:'避开含马兜铃酸的药材，警惕减肥和壮阳类保健品，认准蓝帽子或国药准字。',
+std:[['蓝帽子 + 国食健注 / 食健备','保健食品审批，不能宣称治疗','市场监管总局特殊食品查询'],['国药准字 Z','批准的中成药','国家药监局数据查询'],['新西兰膳食补充剂法规','新西兰把补充剂按食品管理','MPI']],
+hid:[['马兜铃酸','关木通、广防己、青木香等含有，伤肾且致癌。',1],['非法添加','减肥、壮阳、降糖类最常被添加西布曲明、西地那非等西药。',1],['硫熏药材','颜色过白、有酸味的可能被硫熏过。'],['天然也会相互作用','比如圣约翰草会影响很多处方药。']],why:[]},
+src:[['NMPA, China','国家药品监督管理局','https://www.nmpa.gov.cn'],['IARC: Aristolochic acids','国际癌症研究机构：马兜铃酸','']]},
+/* ---------- v3 additions ---------- */
+{id:'meat-eggs',c:'food',d:'2026-12-15',v:3,
+en:{t:'Meat & eggs: drug residues and withdrawal periods',s:'Animals treated with veterinary drugs must wait out a withdrawal period before slaughter or laying. “Antibiotic-free” labels sit on top of that system.',b:'Residue safety rests on withdrawal periods and national limits; “antibiotic-free” is mostly a marketing or association claim, while undercooked eggs and offal carry their own risks.',
+std:[['GB 31650','China’s maximum residue limits for veterinary drugs in food','Standard text'],['GB 31650.1','Additional residue limits (2022)','Standard text'],['Quarantine stamp / certificate','Carcass inspected by animal health authorities','Stamp on the meat; seller’s certificate'],['Withdrawal period (休药期)','Days between last dose and slaughter or eggs entering the food chain','Drug label; farm records'],['MPI residue programme (NZ)','National testing of animal products','MPI website']],
+hid:[['“Antibiotic-free” isn’t a national standard','In China such egg and meat claims mostly rest on company or association standards. All products must already meet residue limits.',1],['Banned growth promoters','Clenbuterol (瘦肉精) is banned in food animals; it concentrates in liver and offal and survives cooking.',1],['Offal concentrates residues','Liver and kidneys filter drugs and metals; eat them in moderation.'],['Runny eggs and salmonella','Raw or soft eggs are a risk in pregnancy, for babies, the elderly and the immunocompromised.',1],['Don’t wash eggs before storing','Washing can draw bacteria through shell pores; refrigerate and wash just before use if dirty.'],['Thaw in the fridge','Thawing on the counter lets the surface sit in the bacterial danger zone.']],
+why:[['Why withdrawal periods matter','A drug given to an animal takes time to clear. Each approved veterinary drug has a withdrawal period long enough for residues to fall below the legal limit. Residue problems usually come from skipping that wait or using drugs that are banned outright, which is why inspection and testing focus there.']]},
+zh:{t:'肉与蛋：兽药残留和休药期',s:'用过兽药的动物必须等过休药期才能屠宰或让蛋进入市场，“无抗”标签是建立在这套体系之上的。',b:'残留安全靠休药期和国家限量来保障；“无抗”多为营销或团体标准的说法，而没煮熟的蛋和内脏有各自的风险。',
+std:[['GB 31650','我国食品中兽药最大残留限量','标准原文'],['GB 31650.1','补充的兽药残留限量（2022）','标准原文'],['检疫印章 / 检疫证明','胴体经动物卫生监督检疫','肉上的印章；商家的证明'],['休药期','最后一次用药到屠宰或产蛋上市的间隔','兽药标签；养殖记录'],['MPI 残留监测（新西兰）','对动物产品的全国检测','MPI 网站']],
+hid:[['“无抗”不是国家标准','国内“无抗蛋”“无抗肉”多依据企业或团体标准；所有产品本来就必须符合残留限量。',1],['被禁的促生长剂','瘦肉精（克伦特罗）禁止用于食用动物，它在肝脏和内脏中浓度更高，加热也去不掉。',1],['内脏会富集残留','肝、肾负责过滤药物和重金属，适量吃。'],['溏心蛋和沙门氏菌','生蛋或溏心蛋对孕妇、婴幼儿、老人和免疫力低的人有风险。',1],['蛋不要先洗再存','清洗可能让细菌通过蛋壳气孔进入；冷藏，脏的话用前再洗。'],['在冰箱里解冻','放在台面上解冻，表面会长时间处在细菌易繁殖的温度。']],
+why:[['为什么休药期重要','兽药需要时间才能从动物体内代谢掉。每种获批的兽药都规定了休药期，长到足以让残留降到法定限量以下。残留问题通常来自不遵守休药期，或使用明令禁止的药物，所以检查和检测都集中在这里。']]},
+src:[['GB 31650, Maximum residue limits for veterinary drugs in foods','GB 31650《食品中兽药最大残留限量》',''],['New Zealand MPI: residue monitoring','新西兰 MPI：残留监测','https://www.mpi.govt.nz/']]},
+
+{id:'pet-food',c:'pets',d:'2026-12-15',v:3,
+en:{t:'Pet food: what “complete and balanced” means',s:'One line on the label decides whether a food can be a pet’s whole diet, and some human foods are quietly toxic.',b:'Only a food labelled complete and balanced for the right life stage can be the whole diet; treats and toppers can’t, and xylitol, grapes, onions and lilies must stay out of reach.',
+std:[['“Complete and balanced” (AAFCO)','Meets nutrient profiles for a life stage; can be the sole diet','Nutritional adequacy statement on the pack'],['FEDIAF','European nutritional guidelines for pet food','Pack; maker’s website'],['GB/T 31216 / GB/T 31217','China’s standards for complete dog / cat food','Pack'],['Feed production licence (饲证)','Licensed pet food maker in China','Pack; agriculture authority']],
+hid:[['Treats and toppers aren’t complete','“Complementary” or “intermittent feeding” foods lack nutrients if fed alone.',1],['“All life stages” means puppy-level calories','Such foods meet growth needs and can overfeed adult or less active pets.'],['Xylitol is deadly to dogs','Found in sugar-free gum, some peanut butters and baked goods.',1],['Lilies and cats','Every part of a lily, even pollen or vase water, can cause kidney failure in cats.',1],['Grapes, raisins, onions, garlic','Grapes and raisins can damage dogs’ kidneys; onions and garlic harm red blood cells in cats and dogs.'],['Raw diets and your household','Raw pet food often carries salmonella or listeria that can spread to people.'],['Grain-free and heart disease','The US FDA investigated a possible link between some grain-free dog diets and DCM; the evidence remains unsettled.']],why:[]},
+zh:{t:'宠物食品：“全价”到底是什么意思',s:'标签上的一句话决定了一种食物能不能当主粮，而有些人类食物对宠物有毒。',b:'只有标明“全价”并且适用于相应生长阶段的食物才能当主粮；零食和拌饭料不行，木糖醇、葡萄、洋葱和百合要放远。',
+std:[['“Complete and balanced”（AAFCO）','满足某一生长阶段营养标准，可作为唯一食物','包装上的营养充足声明'],['FEDIAF','欧洲宠物食品营养指南','包装；厂家网站'],['GB/T 31216 / GB/T 31217','我国全价犬粮 / 猫粮标准','包装'],['饲料生产许可证（饲证）','国内有资质的宠物食品生产企业','包装；农业农村部门']],
+hid:[['零食和拌饭料不是全价','“补充性”或“间歇喂食”的食物单独喂会缺营养。',1],['“全阶段”意味着幼年期的热量','这类粮满足生长需要，给成年或不爱动的宠物可能喂得过多。'],['木糖醇对狗致命','存在于无糖口香糖、部分花生酱和烘焙食品中。',1],['百合和猫','百合的任何部分，哪怕花粉或花瓶里的水，都可能让猫肾衰竭。',1],['葡萄、葡萄干、洋葱、大蒜','葡萄和葡萄干可能伤狗的肾；洋葱和大蒜会损伤猫狗的红细胞。'],['生食和家人','生肉宠物粮常带沙门氏菌或李斯特菌，可能传给人。'],['无谷粮和心脏病','美国 FDA 曾调查部分无谷狗粮与扩张型心肌病的可能关联，目前证据仍无定论。']],why:[]},
+src:[['AAFCO: Pet food labeling','AAFCO：宠物食品标签','https://www.aafco.org'],['US FDA: Investigation into diet and canine DCM','美国 FDA：饮食与犬扩张型心肌病调查','https://www.fda.gov'],['ASPCA: People foods to avoid feeding your pets','ASPCA：不要喂宠物的人类食物','https://www.aspca.org']]},
+
+{id:'toothpaste',c:'care',d:'2026-12-15',v:3,
+en:{t:'Toothpaste: the fluoride number',s:'Cavity protection comes down to one figure on the tube, written either as a percentage or in ppm.',b:'Use toothpaste with about 1,000–1,500 ppm fluoride, a rice-grain smear for under-threes and a pea-sized amount after that, and spit without rinsing.',
+std:[['GB/T 8372','China’s toothpaste standard; fluoride 0.05–0.15%','Tube'],['ISO 11609','International toothpaste standard','Tube'],['Toothpaste filing (牙膏备案)','China regulates toothpaste under its own filing system since 2023','NMPA'],['1,000–1,500 ppm F','The effective range for most people','Tube']],
+hid:[['0.1% means 1,000 ppm','Tubes write fluoride either way; 0.15% is 1,500 ppm.',1],['Spit, don’t rinse','Rinsing washes away the fluoride left on the teeth.',1],['Amount matters for kids','A rice-grain smear under 3, a pea-sized amount from 3 to 6, and supervise so they spit.'],['Fluoride-free means less protection','“Natural” fluoride-free pastes don’t protect against decay in the same way.'],['Whitening pastes are abrasive','They polish surface stains; heavy daily use can wear enamel.']],why:[]},
+zh:{t:'牙膏：含氟量那个数字',s:'防蛀效果取决于管身上的一个数字，有的写百分比，有的写 ppm。',b:'用含氟约 1000–1500 ppm 的牙膏；3 岁以下米粒大小，3 岁以上豌豆大小；刷完吐掉，不要漱口。',
+std:[['GB/T 8372','我国牙膏标准，含氟量 0.05–0.15%','管身'],['ISO 11609','国际牙膏标准','管身'],['牙膏备案','自 2023 年起牙膏按独立的备案制度管理','国家药监局'],['1000–1500 ppm 氟','对大多数人有效的范围','管身']],
+hid:[['0.1% 就是 1000 ppm','管身两种写法都有，0.15% 即 1500 ppm。',1],['吐掉，不要漱口','漱口会冲掉留在牙面上的氟。',1],['儿童要控制用量','3 岁以下米粒大小，3–6 岁豌豆大小，并看着孩子吐出来。'],['无氟就少了防蛀','“天然”无氟牙膏达不到同样的防蛀效果。'],['美白牙膏更磨','它靠摩擦去掉表面色斑，天天大量用可能磨损牙釉质。']],why:[]},
+src:[['GB/T 8372, Toothpaste','GB/T 8372《牙膏》',''],['American Dental Association: Fluoride toothpaste use for young children','美国牙医协会：幼儿含氟牙膏用量','https://www.ada.org'],['NHS: Children’s teeth','英国 NHS：儿童牙齿','https://www.nhs.uk']]},
+
+{id:'repellents',c:'care',d:'2026-12-15',v:3,
+en:{t:'Insect repellents: active ingredient and concentration',s:'Only a few actives are proven, and the percentage sets how long protection lasts, not how strong it is.',b:'Use DEET, picaridin (icaridin), IR3535 or oil of lemon eucalyptus at a stated concentration; in China a real repellent carries a pesticide registration number.',
+std:[['农药登记证 (WP…)','China treats repellents as public-health pesticides; a real one is registered','China pesticide information network'],['US EPA registration','Repellents registered for safety and efficacy','EPA search'],['DEET / picaridin / IR3535 / OLE (PMD)','Actives recommended by the US CDC','Ingredient list']],
+hid:[['Percentage means hours, not strength','Higher DEET lasts longer; above about 50% adds little.',1],['“Mosquito” products without registration','In China a “驱蚊” claim without a pesticide registration means it hasn’t been proven to repel.',1],['Wristbands, ultrasonic devices, plants','None has reliable evidence of repelling mosquitoes.'],['Children','DEET products are used from 2 months; oil of lemon eucalyptus is not for under-threes.'],['Sunscreen first','Apply sunscreen, let it settle, then repellent on top.']],why:[]},
+zh:{t:'驱蚊产品：有效成分和浓度',s:'被证实有效的成分只有几种，而百分比决定的是能管多久，不是有多强。',b:'选含避蚊胺（DEET）、派卡瑞丁、驱蚊酯（IR3535）或柠檬桉油并标明浓度的产品；国内真正的驱蚊产品有农药登记证号。',
+std:[['农药登记证（WP…）','国内驱蚊产品按卫生用农药管理，正规产品须登记','中国农药信息网'],['美国 EPA 登记','经安全性和有效性登记的驱虫剂','EPA 查询'],['DEET / 派卡瑞丁 / IR3535 / 柠檬桉油（PMD）','美国疾控中心推荐的有效成分','成分表']],
+hid:[['百分比代表时长，不是强度','DEET 浓度越高管得越久，超过约 50% 增益很小。',1],['没有登记证的“驱蚊”产品','国内宣称驱蚊却没有农药登记证，说明没有证明过有效。',1],['手环、超声波、驱蚊植物','都没有可靠证据能驱蚊。'],['儿童','DEET 产品 2 个月以上可用；柠檬桉油不适合 3 岁以下。'],['先防晒，后驱蚊','先涂防晒霜，等它吸收后再涂驱蚊产品。']],why:[]},
+src:[['US CDC: Preventing mosquito bites','美国疾控中心：预防蚊虫叮咬','https://www.cdc.gov/mosquitoes/'],['US EPA: Find the repellent that is right for you','美国 EPA：驱虫剂查询','https://www.epa.gov/insect-repellents'],['China pesticide information network','中国农药信息网','http://www.chinapesticide.org.cn']]},
+
+{id:'kids-fever',c:'drug',d:'2026-12-15',v:3,
+en:{t:'Children’s fever medicine: concentration and dose',s:'Infant drops and syrups of the same medicine can differ several-fold in strength. Mixing them up is the classic dosing error.',b:'Dose by weight, read the mg per mL on the pack, use the syringe that came with it, and never give aspirin to children.',
+std:[['mg per mL','Drops and suspensions of one drug differ in strength','Front of pack'],['Dose by kg','Paracetamol about 15 mg/kg per dose; ibuprofen about 5–10 mg/kg','Leaflet; pharmacist'],['国药准字 / Medsafe','Approved children’s medicine','NMPA / Medsafe'],['Supplied syringe or cup','Calibrated for that product','In the box']],
+hid:[['Drops are stronger than syrup','In China ibuprofen drops are typically 40 mg/mL and suspension 20 mg/mL; mixing them doubles or halves the dose.',1],['Kitchen spoons aren’t measures','Use the syringe in the box; don’t swap between products.',1],['Watch for hidden paracetamol','Cold and flu remedies may contain it too.'],['No aspirin for children','It is linked to Reye’s syndrome.',1],['Treat the child, not the number','The aim is comfort; any fever under 3 months old needs a doctor.']],why:[]},
+zh:{t:'儿童退烧药：浓度和剂量',s:'同一种药的婴儿滴剂和混悬液浓度可能差好几倍，弄混是最典型的用药错误。',b:'按体重给药，看清每毫升多少毫克，用盒里配的量具，儿童不用阿司匹林。',
+std:[['每毫升多少毫克','同一药物的滴剂和混悬液浓度不同','包装正面'],['按公斤给药','对乙酰氨基酚每次约 15 mg/kg；布洛芬约 5–10 mg/kg','说明书；药师'],['国药准字 / Medsafe','获批的儿童用药','国家药监局 / Medsafe'],['配套的量具','按该产品刻度校准','药盒内']],
+hid:[['滴剂比混悬液浓','国内布洛芬滴剂常见 40 mg/mL，混悬液 20 mg/mL，弄混剂量就翻倍或减半。',1],['家里的勺子不是量具','用盒里配的注射器，不同产品不要混用。',1],['小心藏着的对乙酰氨基酚','感冒药里可能也有。'],['儿童不用阿司匹林','与瑞氏综合征有关。',1],['看孩子，不只看体温','目的是让孩子舒服；3 个月以下发烧都要看医生。']],why:[]},
+src:[['New Zealand Medsafe','新西兰 Medsafe','https://www.medsafe.govt.nz'],['KidsHealth NZ: Fever','KidsHealth 新西兰：发烧','https://www.kidshealth.org.nz'],['NMPA, China','国家药品监督管理局','https://www.nmpa.gov.cn']]},
+
+{id:'air-purifiers',c:'elec',d:'2026-12-15',v:3,
+en:{t:'Air purifiers: CADR, CCM and room size',s:'The numbers on the box describe speed, filter life and formaldehyde separately, and they are measured at full power.',b:'Match particle CADR to the room, check CCM for filter life, treat formaldehyde figures separately, and prefer units with no ozone-producing ionizer.',
+std:[['GB/T 18801','China’s air purifier standard (CADR, CCM, efficiency)','Box; test report'],['CADR (m³/h)','Clean air delivered per hour, at maximum speed','Box'],['CCM P1–P4 / F1–F4','Cumulative clean mass: filter life for particles / formaldehyde','Box'],['AHAM AC-1','US CADR test','AHAM Verifide listing'],['H13 HEPA (EN 1822)','True HEPA filtration grade','Filter label']],
+hid:[['Room size ≈ CADR × 0.07–0.12','GB/T 18801 gives this rule of thumb for the applicable area in m².',1],['CADR is measured on max speed','At the quiet setting you’ll actually use, delivery is much lower.',1],['Particles and formaldehyde are separate ratings','A high particle CADR says nothing about formaldehyde removal.'],['“HEPA-type” isn’t HEPA','Look for a graded filter such as H13.'],['Ionizers can make ozone','Ozone irritates the lungs; prefer purifiers without it.'],['Spent filters stop working','CCM tells you roughly how long a filter lasts.']],why:[]},
+zh:{t:'空气净化器：CADR、CCM 和房间面积',s:'包装上的数字分别描述速度、滤网寿命和甲醛，而且都是在最高档测出来的。',b:'按房间选颗粒物 CADR，用 CCM 判断滤网寿命，甲醛指标单独看，优先选不带产生臭氧的负离子功能的。',
+std:[['GB/T 18801','我国空气净化器标准（CADR、CCM、能效）','包装；检测报告'],['CADR（m³/h）','每小时输出的洁净空气量，最高档测得','包装'],['CCM P1–P4 / F1–F4','累积净化量：颗粒物 / 甲醛滤网寿命','包装'],['AHAM AC-1','美国 CADR 测试','AHAM 认证名录'],['H13 HEPA（EN 1822）','真正的 HEPA 过滤等级','滤网标签']],
+hid:[['适用面积 ≈ CADR × 0.07–0.12','GB/T 18801 给出的经验公式，单位平方米。',1],['CADR 是最高档测的','你平时用的静音档，实际输出低得多。',1],['颗粒物和甲醛是两套指标','颗粒物 CADR 高不代表除甲醛强。'],['“类 HEPA”不是 HEPA','看有没有标明 H13 这类等级。'],['负离子可能产生臭氧','臭氧刺激呼吸道，优先选不产生臭氧的。'],['滤网用尽就没用了','CCM 大致说明滤网能用多久。']],why:[]},
+src:[['GB/T 18801-2022, Air cleaner','GB/T 18801-2022《空气净化器》',''],['AHAM Verifide','AHAM 认证','https://ahamverifide.org'],['US EPA: Guide to air cleaners in the home','美国 EPA：家用空气净化器指南','https://www.epa.gov/indoor-air-quality-iaq']]},
+
+{id:'heaters',c:'elec',d:'2026-12-15',v:3,
+en:{t:'Electric blankets & heaters',s:'Winter fires start with folded blankets, heaters too close to bedding and unflued gas heaters indoors.',b:'Store electric blankets rolled, check them each winter, keep heaters a metre from anything that burns, plug them into the wall, and avoid unflued gas heaters.',
+std:[['GB 4706.8','Electric blanket safety','Label'],['GB 4706.23','Room heater safety','Label'],['3C / RCM','Mandatory mark in China / New Zealand','Label'],['Tip-over switch','Cuts power if the heater falls','Spec sheet'],['Auto-off timer','Limits all-night heating','Spec sheet']],
+hid:[['Fold a blanket, break a wire','Folding damages heating wires; store it rolled and check for scorch marks each winter.',1],['Heater-metre rule','Keep heaters at least a metre from curtains, bedding and clothes.',1],['Wall socket, not a strip','Heaters draw high current; cheap strips overheat.'],['Unflued gas heaters','They release carbon monoxide, nitrogen dioxide and moisture indoors.',1],['Who shouldn’t use electric blankets','Babies, people who can’t feel heat well (such as with diabetic neuropathy) and anyone who can’t switch it off.'],['No hot-water bottle on top','Combining them risks burns and wire damage.']],why:[]},
+zh:{t:'电热毯与取暖器',s:'冬天的火灾常常始于折叠的电热毯、离被褥太近的取暖器，以及室内的无烟道燃气取暖器。',b:'电热毯卷起来收纳、每年冬天检查；取暖器离可燃物一米；插墙上插座；避免使用无烟道燃气取暖器。',
+std:[['GB 4706.8','电热毯安全标准','标签'],['GB 4706.23','室内加热器安全标准','标签'],['3C / RCM','中国 / 新西兰强制标志','标签'],['倾倒断电开关','取暖器倒下自动断电','产品参数'],['定时关机','避免整夜加热','产品参数']],
+hid:[['折叠会折断电热丝','电热毯要卷起来收纳，每年冬天检查有没有焦痕。',1],['一米原则','取暖器离窗帘、被褥、衣物至少一米。',1],['插墙上插座，不插插线板','取暖器电流大，劣质插线板会过热。'],['无烟道燃气取暖器','会在室内释放一氧化碳、二氧化氮和水汽。',1],['哪些人不宜用电热毯','婴儿、对热不敏感的人（如糖尿病神经病变）以及无法自己关掉的人。'],['别和热水袋一起用','容易烫伤，也会损伤电热丝。']],why:[]},
+src:[['Fire and Emergency New Zealand: Heaters and electric blankets','新西兰消防与应急：取暖器和电热毯','https://www.fireandemergency.nz'],['GB 4706.8, Safety of electric blankets','GB 4706.8《电热毯、电热垫及类似柔性发热器具的特殊要求》','']]}
+
+];
+
+const LOG=[['2026-12-15','v5: find by situation (11 situations), by thing (Things A–Z, 117 things) and a global search palette (⌘K or /)','第五版：按场景找（11 个场景）、按物品找（物品索引，117 样东西）和全局搜索（⌘K 或 /）'],['2026-12-15','v4: ocean-depth redesign: full-bleed iceberg scene, depth gauge, glass cards; bright design kept at /classic/','第四版：深海主题重设计——整幅冰山场景、深度计、玻璃卡片；明亮版保留在 /classic/'],['2026-12-15','v3: renamed Below the Surface; bright redesign; new Pets field; 7 new topics','第三版：更名“水面之下”；明亮风格重设计；新增宠物领域和 7 个主题'],['2026-12-15','v2: categories, standards index, page transitions; English default','第二版：按领域组织、标准索引、页面过渡；默认英文'],['2026-12-15','v1: six explainers, bilingual','第一版：6 篇双语科普']];
+
+/* ================= render ================= */
+const $=id=>document.getElementById(id);
+const view=$('view');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let L='en';
+try{const s=localStorage.getItem('bts-lang');if(s==='zh'||s==='en')L=s}catch(e){}
+const catOf=id=>CATS.find(c=>c.id===id);
+const inCat=c=>TP.filter(t=>t.c===c);
+const allStd=()=>TP.reduce((n,t)=>n+t[L].std.length,0);
+const mins=t=>{const x=t[L];const s=[x.t,x.s,x.b,...x.std.flat(),...x.hid.flat(),...x.why.flat()].join(' ');return Math.max(2,Math.round(L==='zh'?s.length/400:s.split(/\s+/).length/220))};
+const stagger=el=>{[...el.children].forEach((c,i)=>c.style.setProperty('--i',Math.min(i,14)))};
+
+const waveSvg=()=>{let d='M0 8';for(let x=0;x<2400;x+=100)d+=' q25 -5 50 0 q25 5 50 0';return `<svg viewBox="0 0 2400 16" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="#fff" stroke-width="2.4"/><path d="${d}" transform="translate(0 4)" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/></svg>`};
+const causSvg=()=>{let p='';let s=7;const r=()=>(s=(s*9301+49297)%233280)/233280;for(let y=14;y<260;y+=22){let d=`M0 ${y}`;for(let x=0;x<2400;x+=80){const a=(r()-.5)*18;d+=` q40 ${a.toFixed(1)} 80 0`}p+=`<path d="${d}" fill="none" stroke="#fff" stroke-width="${(1+r()*1.4).toFixed(2)}" stroke-opacity="${(.25+r()*.5).toFixed(2)}"/>`}return `<svg viewBox="0 0 2400 260" preserveAspectRatio="none" aria-hidden="true">${p}</svg>`};
+
+function berg(){
+ const b=T[L].berg;
+ return `<div class="berg" role="img" aria-label="${esc(b.see+': '+b.seeT+'. '+b.wl+': '+b.u.join(', '))}">
+ <svg viewBox="0 0 600 520" aria-hidden="true">
+  <defs>
+   <linearGradient id="gIce" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#cfe6ee" stop-opacity=".55"/></linearGradient>
+   <linearGradient id="gTip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1f8fb"/></linearGradient>
+  </defs>
+  <g class="ice">
+   <path d="M226 170 L372 170 L452 232 L492 318 L468 418 L392 490 L282 504 L178 452 L118 352 L140 250 Z" fill="url(#gIce)"/>
+   <path d="M372 170 L452 232 L492 318 L468 418 L392 490 L344 500 L374 380 L362 250 Z" fill="#8fc2d4" opacity=".38"/>
+   <path d="M226 170 L140 250 L118 352 L178 452" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.5"/>
+   <path d="M300 40 L340 90 L374 170 L224 170 L262 94 Z" fill="url(#gTip)" stroke="#b9d6e1" stroke-width="1.4" stroke-linejoin="round"/>
+   <path d="M300 40 L340 90 L374 170 L320 170 L306 104 Z" fill="#c9e0e9"/>
+   <path d="M224 170 L262 94 L300 40" fill="none" stroke="#fff" stroke-width="2"/>
+   <ellipse cx="298" cy="176" rx="96" ry="5" fill="#fff" opacity=".7"/>
+  </g>
+ </svg>
+ <div class="bl tp"><b>${esc(b.see)}</b>${esc(b.seeT)}</div>
+ <div class="bl under"><small>${esc(b.wl)}</small>${b.u.map(u=>`<span>${esc(u)}</span>`).join('')}</div>
+</div>`;
+}
+
+function snow(el){
+ if(reduced||!el)return;let h='';for(let i=0;i<22;i++){const l=Math.random()*100,s=2+Math.random()*3,du=16+Math.random()*22,de=-Math.random()*du,dx=(Math.random()-.5)*60;h+=`<i style="left:${l}%;width:${s}px;height:${s}px;animation-duration:${du}s;animation-delay:${de}s;--dx:${dx}px"></i>`}el.innerHTML=h;
+}
+
+function home(){
+ const d=T[L],fresh=TP.filter(t=>t.v===3);
+ view.innerHTML=`<section class="scene" id="scene">
+  <div class="above" id="above"><div class="wrap"><div class="txt"><p class="kicker">${esc(d.kick)}</p><h1>${esc(d.h1)}</h1><p class="lede">${esc(d.lede)}</p></div></div></div>
+  <div class="below"><div class="wrap"><div class="txt">
+   <div class="stats" id="stats">${[[CATS.length,''],[TP.length,''],[allStd(),'r']].map((s,i)=>`<div><b class="${s[1]}" data-n="${s[0]}">${s[0]}</b><span>${esc(d.st[i])}</span></div>`).join('')}</div>
+   <div class="cta"><a class="btn" href="#find">${esc(d.browse)} <span aria-hidden="true">↓</span></a><a class="btn ghost" href="#standards">${esc(d.stdIdx)}</a></div></div></div></div>
+  <div class="rays"></div><div class="caus">${causSvg()}</div><div class="wl">${waveSvg()}</div>
+  ${berg()}
+ </section>
+ <section class="band zf" id="find"><div class="rays" style="opacity:.5"></div><div class="wrap"><div class="head"><h2>${esc(d.findH)}</h2><p>${esc(d.findP)}</p></div><button type="button" class="spill glass" data-open-search>${icon('search')}<span>${esc(d.sPh)}</span><kbd>⌘K</kbd></button><div class="find st" id="findg">${d.find.map(f=>`<a class="ftile glass" href="${f[3]}">${tile(f[0],'','sm')}<b>${esc(f[1])}</b><span>${esc(f[2])}</span></a>`).join('')}</div></div></section>
+ <section class="band z1" id="fields"><div class="rays" style="opacity:.6"></div><div class="wrap"><div class="head"><h2>${esc(d.fieldsH)}</h2><p>${esc(d.fieldsP)}</p></div>
+  <div class="cats st" id="cats">${CATS.map(c=>{const ts=inCat(c.id);return `<a class="cat glass" href="#${c.id}"><div class="row1">${tile(c.id,'ic-'+c.id)}<span class="n">${ts.length} ${esc(d.topics)}</span></div><h3 style="view-transition-name:ct-${c.id}">${esc(c[L][0])}</h3><p>${esc(c[L][1])}</p><ul class="eg">${ts.slice(0,3).map(t=>`<li>${esc(t[L].t)}<small>${esc((t[L].hid.find(h=>h[2])||t[L].hid[0])[0])}</small></li>`).join('')}</ul><span class="go">${esc(d.explore)} <span aria-hidden="true">→</span></span></a>`}).join('')}</div></div></section>
+ <section class="band z1b" id="sit"><div class="wrap"><div class="head"><h2>${esc(d.sitH)}</h2><p>${esc(d.sitP)}</p></div><div class="scards st" id="hsc">${SC.map(scCard).join('')}</div></div></section>
+ <section class="band z2"><div class="wrap"><div class="head"><h2>${esc(d.newH)}</h2></div>
+  <div class="newg st" id="fresh">${fresh.map(t=>`<a class="nw glass" href="#${t.id}"><span class="f">${tile(t.c,'','sm')}${esc(catOf(t.c)[L][0])}</span><h3>${esc(t[L].t)}</h3><p>${esc(t[L].s)}</p></a>`).join('')}</div></div></section>
+ <section class="band z3"><div class="snow" id="snow"></div><div class="wrap two"><div><h2>${esc(d.methH)}</h2><ul class="method">${d.meth.map(m=>`<li class="dglass"><b>${esc(m[0])}</b><span>${esc(m[1])}</span></li>`).join('')}</ul></div>
+  <div><h2>${esc(d.logH)}</h2><ul class="log">${LOG.map(r=>`<li><time>${r[0]}</time><span>${esc(L==='zh'?r[2]:r[1])}</span></li>`).join('')}</ul></div></div></section>`;
+ stagger($('cats'));stagger($('fresh'));stagger($('findg'));stagger($('hsc'));snow($('snow'));
+ const sc=$('scene'),ab=$('above');const setWl=()=>sc.style.setProperty('--wl',ab.offsetHeight+'px');setWl();new ResizeObserver(setWl).observe(ab);
+ if(!reduced)document.querySelectorAll('#stats b').forEach(b=>{const n=+b.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1100);b.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+ document.title=L==='zh'?'水面之下 Below the Surface':'Below the Surface';
+}
+
+const tail='<div class="tail" aria-hidden="true"></div>';
+
+function category(c){
+ const d=T[L],ts=inCat(c.id);
+ view.innerHTML=`<section class="band zs"><div class="wrap"><nav class="crumbs"><a href="#">${esc(d.home)}</a><span>/</span><span>${esc(c[L][0])}</span></nav>
+  <div class="chead">${tile(c.id,'ic-'+c.id,'lg')}<div><h1 style="view-transition-name:ct-${c.id}">${esc(c[L][0])}</h1><p class="lede">${esc(c[L][1])}</p></div></div></div></section>
+ <section class="band zr"><div class="rays" style="opacity:.7"></div><div class="wrap"><div class="tlist st" id="tl">${ts.map(t=>{const x=t[L];return `<a class="trow glass" href="#${t.id}"><div><h3 style="view-transition-name:tt-${t.id}">${esc(x.t)}</h3><p>${esc(x.s)}</p><div class="meta"><b>${x.hid.filter(h=>h[2]).length}</b> ${esc(d.over)} · ${esc(d.min.replace('{m}',mins(t)))}</div></div><div class="ticker">${x.std.slice(0,4).map(s=>`<span class="chip">${esc(s[0])}</span>`).join('')}</div><span class="arrow" aria-hidden="true">→</span></a>`}).join('')}</div></div></section>${tail}`;
+ stagger($('tl'));
+ document.title=c[L][0]+' · '+d.brand;
+}
+
+function topic(t){
+ const d=T[L],x=t[L],c=catOf(t.c),sib=inCat(t.c),i=sib.indexOf(t);
+ const p=sib[i-1],n=sib[i+1];
+ view.innerHTML=`<section class="band zs" style="padding-bottom:28px"><div class="wrap"><nav class="crumbs"><a href="#">${esc(d.home)}</a><span>/</span><a href="#${c.id}">${esc(c[L][0])}</a></nav>
+  <h1 style="view-transition-name:tt-${t.id};max-width:22ch">${esc(x.t)}</h1><p class="lede">${esc(x.s)}</p>
+  <div class="ameta"><span>${esc(d.upd)} <b>${t.d}</b></span><span>${esc(d.min.replace('{m}',mins(t)))}</span><span>${esc(d.nstd.replace('{n}',x.std.length))}</span><span>${esc(d.nhid.replace('{n}',x.hid.length))}</span></div></div></section>
+ <section class="band zr" style="padding-top:12px"><div class="rays" style="opacity:.6"></div><div class="wrap art"><div class="sheet">
+  <div class="concl" style="margin-top:0"><b>${esc(d.concl)}</b><p>${esc(x.b)}</p></div>
+  <div class="st" id="tb">
+   <section class="sec"><h2>${esc(d.stdH)}</h2><div class="card tablewrap"><table class="stack"><thead><tr>${d.th.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${x.std.map(r=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>
+   ${t.fig?`<section class="sec">${FIG[t.fig](L)}</section>`:''}
+   <section class="sec"><h2>${esc(d.hidH)}</h2><ul class="hid">${x.hid.map(h=>`<li class="${h[2]?'hot':''}"><div><b>${esc(h[0])}</b><span>${md(h[1])}</span></div></li>`).join('')}</ul></section>
+   ${x.why.length?`<section class="sec why"><h2>${esc(d.whyH)}</h2>${x.why.map(w=>`<h3>${esc(w[0])}</h3><p>${md(w[1])}</p>`).join('')}</section>`:''}
+   <section class="sec src"><b>${esc(d.srcH)}</b><ol>${t.src.map(s=>{const nm=L==='zh'?s[1]:s[0];return `<li>${s[2]?`<a href="${s[2]}">${esc(nm)}</a>`:esc(nm)}</li>`}).join('')}</ol></section>
+  </div>
+  <nav class="pn">${p?`<a href="#${p.id}"><span>← ${esc(d.prev)}</span>${esc(p[L].t)}</a>`:'<span></span>'}${n?`<a href="#${n.id}"><span>${esc(d.next)} →</span>${esc(n[L].t)}</a>`:''}</nav>
+ </div>
+ <aside class="side glass"><h3>${tile(c.id,'ic-'+c.id,'sm')}${esc(d.inCat)}</h3><nav>${sib.map(o=>`<a href="#${o.id}"${o===t?' aria-current="page"':''}>${esc(o[L].t)}</a>`).join('')}</nav></aside>
+ </div></section>${tail}`;
+ stagger($('tb'));
+ document.title=x.t+' · '+d.brand;
+}
+
+function standards(){
+ const d=T[L];
+ view.innerHTML=`<section class="band zs"><div class="wrap"><nav class="crumbs"><a href="#">${esc(d.home)}</a><span>/</span><span>${esc(d.idxH)}</span></nav><h1>${esc(d.idxH)}</h1><p class="lede">${esc(d.idxP)}</p><div class="sbar" style="margin-top:28px"><input type="search" id="sq" placeholder="${esc(d.search)}" aria-label="${esc(d.search)}" autocomplete="off"></div></div></section>
+ <section class="band zr" style="padding-top:8px"><div class="wrap"><div id="sres"></div><p class="mute" id="snone" hidden>${esc(d.none)}</p></div></section>${tail}`;
+ const draw=()=>{const q=$('sq').value.trim().toLowerCase();let hit=0;
+  $('sres').innerHTML=CATS.map(c=>{const rows=inCat(c.id).flatMap(t=>t[L].std.map(s=>[s,t])).filter(([s,t])=>!q||(s.join(' ')+' '+t[L].t).toLowerCase().includes(q));hit+=rows.length;if(!rows.length)return '';
+   return `<div class="sgroup"><h3>${tile(c.id,'','sm')}${esc(c[L][0])}</h3><div class="card tablewrap"><table class="stack"><thead><tr>${d.th.slice(0,2).map(h=>`<th>${esc(h)}</th>`).join('')}<th>${esc(d.topicCol)}</th></tr></thead><tbody>${rows.map(([s,t])=>`<tr><td>${esc(s[0])}</td><td>${esc(s[1])}</td><td><a href="#${t.id}">${esc(t[L].t)}</a></td></tr>`).join('')}</tbody></table></div></div>`}).join('');
+  $('snone').hidden=hit>0};
+ $('sq').addEventListener('input',draw);draw();
+ document.title=d.idxH+' · '+d.brand;
+}
+
+/* depth gauge: maps scroll progress to ocean depth */
+const GZ={en:['Sunlight zone','Twilight zone','Midnight zone'],zh:['透光层','弱光层','无光层']};
+let gq=false;
+function gauge(){
+ gq=false;const mk=$('mk'),gv=$('gv');if(!mk)return;
+ const max=Math.max(1,document.documentElement.scrollHeight-innerHeight),p=Math.min(1,Math.max(0,scrollY/max));
+ const dep=Math.round(4000*p**1.7);
+ mk.style.top=(p*100)+'%';$('gauge').classList.toggle('on',scrollY>innerHeight*.45||!!location.hash.slice(1)&&!$('scene'));
+ gv.innerHTML=`${dep.toLocaleString('en')} m<small>${esc(GZ[L][dep<200?0:dep<1000?1:2])}</small>`;
+}
+addEventListener('scroll',()=>{if(!gq){gq=true;requestAnimationFrame(gauge)}},{passive:true});
+addEventListener('resize',()=>requestAnimationFrame(gauge));
+
+/* ================= things (keywords per topic) ================= */
+const KW={
+'rice-metals':{en:['Rice','Brown rice','Baby rice cereal','Rice cakes'],zh:['大米','糙米','婴儿米粉','米饼']},
+'produce':{en:['Spinach','Lettuce','Apples','Potatoes','Pickles','Organic vegetables'],zh:['菠菜','生菜','苹果','土豆','腌菜','有机蔬菜']},
+'aflatoxin':{en:['Peanuts','Peanut oil','Nuts','Corn','Wooden chopping board','Chopsticks'],zh:['花生','花生油','坚果','玉米','竹木砧板','筷子']},
+'fish-mercury':{en:['Tuna','Swordfish','Salmon','Shellfish','Sashimi'],zh:['金枪鱼','剑鱼','三文鱼','贝类','生鱼片']},
+'honey-tea':{en:['Honey','Mānuka honey','Pu-erh tea','Tea leaves'],zh:['蜂蜜','麦卢卡蜂蜜','普洱茶','茶叶']},
+'meat-eggs':{en:['Eggs','Pork','Chicken','Liver','Offal','Frozen meat'],zh:['鸡蛋','猪肉','鸡肉','猪肝','内脏','冻肉']},
+'eczema-creams':{en:['Eczema cream','Baby rash cream','Antibacterial cream'],zh:['湿疹膏','宝宝湿疹霜','抑菌膏']},
+'baby-gear':{en:['Baby bottle','Infant formula','Button battery','Car seat','Toys','Drawstrings'],zh:['奶瓶','婴儿奶粉','纽扣电池','安全座椅','玩具','抽绳']},
+'cosmetics':{en:['Whitening cream','Face mask (sheet)','Hair dye','Anti-hair-loss shampoo'],zh:['美白霜','面膜','染发剂','防脱洗发水']},
+'sunscreen':{en:['Sunscreen','UV clothing','SPF makeup'],zh:['防晒霜','防晒衣','带 SPF 的粉底']},
+'toothpaste':{en:['Toothpaste','Kids’ toothpaste','Whitening toothpaste'],zh:['牙膏','儿童牙膏','美白牙膏']},
+'repellents':{en:['Mosquito repellent','DEET','Picaridin','Mosquito wristband'],zh:['驱蚊液','避蚊胺','派卡瑞丁','驱蚊手环']},
+'plastics-heat':{en:['Microwave container','Takeaway box','Cling film','Plastic water bottle'],zh:['微波饭盒','外卖盒','保鲜膜','塑料水瓶']},
+'cookware':{en:['Non-stick pan','Melamine bowl','Ceramic bowl','Stainless steel pot','Aluminium pot'],zh:['不粘锅','密胺碗','陶瓷碗','不锈钢锅','铝锅']},
+'furniture':{en:['Wardrobe','Flooring','Particle board','Formaldehyde'],zh:['衣柜','地板','人造板','甲醛']},
+'textiles':{en:['New clothes','Bedding','Non-iron shirt','Baby clothes'],zh:['新衣服','床品','免烫衬衫','婴儿衣服']},
+'power':{en:['Power bank','Power strip','E-bike battery','Phone charger'],zh:['充电宝','插线板','电动车电池','充电器']},
+'water-purifiers':{en:['Water filter','Reverse osmosis','Filter cartridge'],zh:['净水器','反渗透','滤芯']},
+'air-purifiers':{en:['Air purifier','HEPA filter','Ionizer'],zh:['空气净化器','HEPA 滤网','负离子']},
+'heaters':{en:['Electric blanket','Space heater','Gas heater'],zh:['电热毯','取暖器','燃气取暖器']},
+'nasal-rinse':{en:['Nasal rinse','Saline','Neti pot'],zh:['洗鼻盐','生理盐水','洗鼻壶']},
+'eyewear':{en:['Contact lenses','Coloured lenses','Lens solution','Sunglasses','Blue-light glasses'],zh:['隐形眼镜','美瞳','护理液','太阳镜','防蓝光眼镜']},
+'masks':{en:['Face mask','KN95','N95','Surgical mask'],zh:['口罩','KN95','N95','医用外科口罩']},
+'label-codes':{en:['Approval number','Health food','Disinfectant products'],zh:['批准文号','保健食品','消字号产品']},
+'medicines':{en:['Cold medicine','Paracetamol','Imported medicine','OTC medicine'],zh:['感冒药','对乙酰氨基酚','代购药','非处方药']},
+'herbal-supplements':{en:['Herbal medicine','Slimming pills','Supplements','St John’s wort'],zh:['中药材','减肥药','保健品','圣约翰草']},
+'kids-fever':{en:['Ibuprofen drops','Paracetamol syrup','Children’s fever medicine','Aspirin'],zh:['布洛芬滴剂','对乙酰氨基酚混悬液','儿童退烧药','阿司匹林']},
+'pet-food':{en:['Dog food','Cat food','Pet treats','Xylitol','Lilies','Grapes'],zh:['狗粮','猫粮','宠物零食','木糖醇','百合','葡萄']}
+};
+
+/* ================= situations ================= */
+const SC=[
+{id:'new-home',ic:'house',t:['furniture','textiles','air-purifiers','water-purifiers','plastics-heat','cookware','heaters','power'],en:['Moving into a new home','Renovation, furniture and the air you’ll breathe for years.'],zh:['搬进新家','装修、家具，以及你要呼吸好几年的空气。']},
+{id:'new-baby',ic:'baby',t:['baby-gear','eczema-creams','kids-fever','rice-metals','toothpaste','textiles','honey-tea','plastics-heat'],en:['A new baby','Feeding, skin, fever and the things that go in small mouths.'],zh:['家里有了宝宝','喂养、皮肤、发烧，以及会被放进小嘴里的东西。']},
+{id:'pregnancy',ic:'care',t:['fish-mercury','meat-eggs','herbal-supplements','medicines','cosmetics','furniture'],en:['Pregnancy','What crosses to the baby: mercury, raw eggs, herbs and medicines.'],zh:['怀孕期间','会影响到胎儿的：汞、生鸡蛋、草药和药物。']},
+{id:'kitchen',ic:'food',t:['rice-metals','produce','aflatoxin','meat-eggs','fish-mercury','plastics-heat','cookware','water-purifiers'],en:['Cooking at home','From the rice pot to the containers you reheat in.'],zh:['在家做饭','从煮饭的方法到加热用的饭盒。']},
+{id:'travel',ic:'elec',t:['power','sunscreen','repellents','masks','eyewear','medicines','nasal-rinse'],en:['Travel & flights','Power banks at the gate, sun and mosquitoes on arrival.'],zh:['出行与坐飞机','登机时的充电宝，到了目的地的阳光和蚊子。']},
+{id:'winter',ic:'elec',t:['heaters','air-purifiers','masks','nasal-rinse','medicines','kids-fever'],en:['Winter','Heaters, blankets, closed windows and cold season.'],zh:['冬天','取暖器、电热毯、紧闭的门窗和感冒季。']},
+{id:'summer',ic:'care',t:['sunscreen','repellents','eyewear','fish-mercury','produce'],en:['Summer outdoors','Sun, mosquitoes, glare and seafood season.'],zh:['夏天户外','阳光、蚊子、强光和吃海鲜的季节。']},
+{id:'unwell',ic:'drug',t:['medicines','kids-fever','nasal-rinse','masks','herbal-supplements','label-codes'],en:['Feeling unwell','Doubled ingredients, children’s doses and what counts as a drug.'],zh:['生病不舒服','重复成分、儿童剂量，以及什么才算药。']},
+{id:'daily-care',ic:'care',t:['toothpaste','cosmetics','sunscreen','nasal-rinse','eyewear'],en:['Daily routine','The bathroom shelf: toothpaste, skincare, lenses and rinses.'],zh:['日常洗漱护理','浴室架子上的牙膏、护肤品、隐形眼镜和洗鼻。']},
+{id:'older-parents',ic:'med',t:['medicines','herbal-supplements','heaters','meat-eggs','masks','label-codes'],en:['Caring for older parents','Medicines that overlap, “health” products and winter safety.'],zh:['照顾长辈','重叠的药物、“保健”产品和冬季安全。']},
+{id:'pets-home',ic:'pets',t:['pet-food','meat-eggs','heaters'],en:['Living with pets','Complete diets, toxic foods and raw-feeding hygiene.'],zh:['家有宠物','全价粮、有毒的食物和生食卫生。']}
+];
+const scOf=id=>SC.find(s=>s.id===id);
+const tpOf=id=>TP.find(t=>t.id===id);
+
+/* ================= situations views ================= */
+function situations(){
+ const d=T[L];
+ view.innerHTML=`<section class="band zs"><div class="wrap"><nav class="crumbs"><a href="#">${esc(d.home)}</a><span>/</span><span>${esc(d.sitH)}</span></nav><h1>${esc(d.sitH)}</h1><p class="lede">${esc(d.sitP)}</p></div></section>
+ <section class="band zr" style="padding-top:8px"><div class="rays" style="opacity:.6"></div><div class="wrap"><div class="scards st" id="scg">${SC.map(scCard).join('')}</div></div></section>${tail}`;
+ stagger($('scg'));
+ document.title=d.sitH+' · '+d.brand;
+}
+function scCard(s){
+ const d=T[L];
+ return `<a class="scard glass" href="#${s.id}"><div class="row1">${tile(s.ic,'','sm')}<span class="n">${s.t.length} ${esc(d.topics)}</span></div><h3 style="view-transition-name:sc-${s.id}">${esc(s[L][0])}</h3><p>${esc(s[L][1])}</p><ul class="eg">${s.t.slice(0,3).map(id=>`<li>${esc(tpOf(id)[L].t)}</li>`).join('')}</ul><span class="go">${esc(d.sitOpen)} <span aria-hidden="true">→</span></span></a>`;
+}
+function scene(s){
+ const d=T[L],ts=s.t.map(tpOf);
+ view.innerHTML=`<section class="band zs"><div class="wrap"><nav class="crumbs"><a href="#">${esc(d.home)}</a><span>/</span><a href="#situations">${esc(d.sitH)}</a></nav>
+  <div class="chead">${tile(s.ic,'','lg')}<div><h1 style="view-transition-name:sc-${s.id}">${esc(s[L][0])}</h1><p class="lede">${esc(s[L][1])}</p></div></div></div></section>
+ <section class="band zr"><div class="rays" style="opacity:.7"></div><div class="wrap"><div class="tlist st" id="tl">${ts.map(t=>{const x=t[L];return `<a class="trow glass" href="#${t.id}"><div><span class="fld">${esc(catOf(t.c)[L][0])}</span><h3 style="view-transition-name:tt-${t.id}">${esc(x.t)}</h3><p>${esc(x.s)}</p><div class="meta"><b>${x.hid.filter(h=>h[2]).length}</b> ${esc(d.over)} · ${esc(d.min.replace('{m}',mins(t)))}</div></div><div class="ticker">${x.std.slice(0,4).map(st=>`<span class="chip">${esc(st[0])}</span>`).join('')}</div><span class="arrow" aria-hidden="true">→</span></a>`}).join('')}</div></div></section>${tail}`;
+ stagger($('tl'));
+ document.title=s[L][0]+' · '+d.brand;
+}
+
+/* ================= things A–Z ================= */
+const PY='阿八嚓哒妸发旮哈讥咔垃痳拏噢妑七呥扨它穵夕丫帀',PYL='ABCDEFGHJKLMNOPQRSTWXYZ';
+let zhColl=null;try{zhColl=new Intl.Collator('zh-Hans-CN-u-co-pinyin')}catch(e){}
+function initial(w){
+ const c=w.trim()[0]||'#';
+ if(/[a-z]/i.test(c))return c.normalize('NFD')[0].toUpperCase();
+ if(/[0-9]/.test(c))return '#';
+ if(L==='zh'&&zhColl){let k=-1;for(let i=0;i<PY.length;i++)if(zhColl.compare(c,PY[i])>=0)k=i;return k<0?'#':PYL[k]}
+ return '#';
+}
+function allThings(){
+ const coll=L==='zh'&&zhColl?zhColl:new Intl.Collator('en');
+ return TP.flatMap(t=>(KW[t.id]?.[L]||[]).map(k=>({k,t}))).sort((a,b)=>coll.compare(a.k,b.k));
+}
+function things(){
+ const d=T[L];
+ view.innerHTML=`<section class="band zs"><div class="wrap"><nav class="crumbs"><a href="#">${esc(d.home)}</a><span>/</span><span>${esc(d.thgH)}</span></nav><h1>${esc(d.thgH)}</h1><p class="lede">${esc(d.thgP)}</p><div class="sbar" style="margin-top:28px"><input type="search" id="tq" placeholder="${esc(d.thgF)}" aria-label="${esc(d.thgF)}" autocomplete="off"></div><nav class="azn" id="azn" aria-label="A–Z"></nav></div></section>
+ <section class="band zr" style="padding-top:8px"><div class="wrap"><div id="tres"></div><p class="mute" id="tnone" hidden>${esc(d.noRes)}</p></div></section>${tail}`;
+ const all=allThings();
+ const draw=()=>{const q=$('tq').value.trim().toLowerCase();const list=all.filter(x=>!q||(x.k+' '+x.t[L].t).toLowerCase().includes(q));const groups={};list.forEach(x=>{const g=initial(x.k);(groups[g]=groups[g]||[]).push(x)});const keys=Object.keys(groups).sort((a,b)=>a==='#'?1:b==='#'?-1:a.localeCompare(b));
+  $('azn').innerHTML=keys.map(k=>`<a href="#things" data-az="${k}">${k}</a>`).join('');
+  $('tres').innerHTML=keys.map(k=>`<div class="azg" id="az-${k}"><h3>${k}</h3><div class="things">${groups[k].map(x=>`<a class="thing glass" href="#${x.t.id}"><b>${esc(x.k)}</b><span>${esc(x.t[L].t)}</span></a>`).join('')}</div></div>`).join('');
+  $('tnone').hidden=list.length>0};
+ $('tq').addEventListener('input',draw);
+ $('azn').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const el=$('az-'+a.dataset.az);if(el)el.scrollIntoView({behavior:reduced?'auto':'smooth'})});
+ draw();
+ document.title=d.thgH+' · '+d.brand;
+}
+
+/* ================= search palette ================= */
+function buildIdx(){
+ const r=[];
+ TP.forEach(t=>{const fld=catOf(t.c)[L][0];
+  r.push({g:'topic',l:t[L].t,s:fld,h:t.id,k:t[L].t+' '+t[L].s});
+  (KW[t.id]?.[L]||[]).forEach(k=>r.push({g:'thing',l:k,s:t[L].t,h:t.id,k:k}));
+  t[L].std.forEach(s=>r.push({g:'std',l:s[0],s:s[1],h:t.id,k:s[0]+' '+s[1]}))});
+ SC.forEach(s=>r.push({g:'scene',l:s[L][0],s:s[L][1],h:s.id,k:s[L][0]+' '+s[L][1]}));
+ CATS.forEach(c=>r.push({g:'field',l:c[L][0],s:c[L][1],h:c.id,k:c[L][0]+' '+c[L][1]}));
+ return r;
+}
+const GORD=['thing','scene','topic','field','std'];
+let pIdx=[],pAct=0,pLast=null;
+function pDraw(){
+ const d=T[L],q=$('pq').value.trim().toLowerCase();
+ let hits;
+ if(!q)hits=[...pIdx.filter(x=>x.g==='scene').slice(0,5),...pIdx.filter(x=>x.g==='thing').filter((x,i)=>i%5===0).slice(0,6)];
+ else hits=pIdx.map(x=>{const l=x.l.toLowerCase();const sc=l.startsWith(q)?0:l.includes(q)?1:x.k.toLowerCase().includes(q)?2:9;return [sc,x]}).filter(a=>a[0]<9).sort((a,b)=>a[0]-b[0]).map(a=>a[1]);
+ const seen=new Set();hits=hits.filter(x=>{const key=x.g+x.l+x.h;if(seen.has(key))return false;seen.add(key);return true});
+ const by={};hits.forEach(x=>{(by[x.g]=by[x.g]||[]).push(x)});
+ let n=0;const html=GORD.filter(g=>by[g]).map(g=>`<div class="pg"><b>${esc(d['g_'+g])}</b>${by[g].slice(0,g==='std'?4:6).map(x=>`<a class="pr" role="option" href="#${x.h}" data-n="${n++}"><span class="pl">${esc(x.l)}</span><span class="ps">${esc(x.s)}</span></a>`).join('')}</div>`).join('');
+ $('pres').innerHTML=html||`<p class="pnone">${esc(d.noRes)}</p>`;
+ pAct=0;pMark();
+}
+function pMark(){const it=[...document.querySelectorAll('#pres .pr')];it.forEach((a,i)=>a.setAttribute('aria-selected',i===pAct));const a=it[pAct];if(a)a.scrollIntoView({block:'nearest'})}
+function pOpen(){pLast=document.activeElement;pIdx=buildIdx();$('pq').placeholder=T[L].sPh;$('phint').textContent=T[L].hint;$('pal').hidden=false;document.body.style.overflow='hidden';$('pq').value='';pDraw();$('pq').focus()}
+function pClose(){$('pal').hidden=true;document.body.style.overflow='';if(pLast&&pLast.focus)pLast.focus()}
+$('sbtn').addEventListener('click',pOpen);
+$('pal').addEventListener('click',e=>{if(e.target.id==='pal')pClose();if(e.target.closest('.pr'))pClose()});
+$('pq').addEventListener('input',pDraw);
+$('pq').addEventListener('keydown',e=>{const it=document.querySelectorAll('#pres .pr');
+ if(e.key==='ArrowDown'){e.preventDefault();pAct=Math.min(it.length-1,pAct+1);pMark()}
+ else if(e.key==='ArrowUp'){e.preventDefault();pAct=Math.max(0,pAct-1);pMark()}
+ else if(e.key==='Enter'){e.preventDefault();const a=it[pAct];if(a){pClose();location.hash=a.getAttribute('href').slice(1)}}
+ else if(e.key==='Escape'){e.preventDefault();pClose()}});
+addEventListener('keydown',e=>{if($('pal').hidden===false)return;const tag=(e.target.tagName||'').toLowerCase();if(((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')||(e.key==='/'&&tag!=='input'&&tag!=='textarea')){e.preventDefault();pOpen()}});
+document.addEventListener('click',e=>{if(e.target.closest('[data-open-search]')){e.preventDefault();pOpen()}});
+
+function chrome(){
+ const d=T[L];
+ document.documentElement.lang=L==='zh'?'zh-CN':'en';
+ document.querySelectorAll('[data-i]').forEach(el=>{const v=d[el.dataset.i];if(typeof v==='string')el.textContent=v});
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+}
+
+function render(keep){
+ const h=decodeURIComponent(location.hash.slice(1));
+ const t=TP.find(o=>o.id===h),c=catOf(h),sc=scOf(h),pages=['standards','situations','things'];
+ chrome();
+ $('prog').classList.toggle('on',!!t);
+ $('n-home').toggleAttribute('aria-current',!t&&!c&&!sc&&!pages.includes(h));
+ $('n-sit').toggleAttribute('aria-current',h==='situations'||!!sc);
+ $('n-thg').toggleAttribute('aria-current',h==='things');
+ $('n-std').toggleAttribute('aria-current',h==='standards');
+ if(t)topic(t);else if(c)category(c);else if(sc)scene(sc);else if(h==='standards')standards();else if(h==='situations')situations();else if(h==='things')things();else{home();if(h&&$(h))$(h).scrollIntoView();return}
+ if(!keep)window.scrollTo(0,0);
+}
+function go(keep){
+ const f=()=>{render(keep===true);requestAnimationFrame(gauge)};
+ if(document.startViewTransition&&!reduced)document.startViewTransition(f);else f();
+}
+
+addEventListener('hashchange',()=>go());
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.l===L)return;L=b.dataset.l;try{localStorage.setItem('bts-lang',L)}catch(err){}go(true)});
+render();gauge();
+}
+</script>
+</body>
+</html>

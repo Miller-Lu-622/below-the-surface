@@ -372,6 +372,89 @@ kbd{font-family:var(--mono);font-size:12.5px;padding:3px 9px;border-radius:8px;b
 .palfoot{padding:11px 20px;border-top:1px solid var(--line);font-size:13px;color:var(--mute);background:var(--paper)}
 .tail{height:clamp(90px,12vw,170px);background:linear-gradient(180deg,#8fc2d4 0%,var(--reef) 35%,#0b2333 100%)}
 .above .wrap,.below .wrap{position:relative;z-index:4}
+
+/* ===== v6: invisible ink. Bright paper surface, UV darkroom underneath ===== */
+:root{--bg:#ffffff;--paper:#f4f4f7;--ink:#0e0d14;--mute:#5a5868;--line:#e5e3ec;--grid:#efeef4;
+--acc:#4a2fd4;--accs:#efecff;--hot:#e8472b;--hots:#fff0eb;
+--uv:#140c30;--uv2:#22165a;--glow:#ece6ff;--redact:#18142a;
+--ice:#f7f7fa;--foam:#f4f4f7;--shoal:#cdc5f7;--reef:#4a2fd4;--deep:#140c30;--abyss:#0b0718}
+html{background:#0b0718}
+.zs{background:linear-gradient(180deg,#ffffff 0%,var(--paper) 100%)}
+.zr,.z1,.z2{background:var(--paper)}
+.zf,.z1b{background:#fff}
+.z3{background:radial-gradient(800px 420px at 72% 0%,#2b1a74 0,rgba(43,26,116,0) 70%),var(--uv);color:#ece8ff}
+.z3 h2{color:#fff}.z3 .head p,.z3 .mute{color:#b9b0e0}
+.tail{height:clamp(60px,8vw,110px);background:linear-gradient(180deg,var(--paper),var(--uv))}
+footer{background:var(--uv);color:#a59cd0}
+footer a{color:#e4dcff}
+.rays,.gauge,.caus,.wl{display:none!important}
+.snow i{background:rgba(214,202,255,.55)}
+.glass{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid var(--line);box-shadow:var(--sh)}
+.cat:hover,.trow:hover,.scard:hover,.ftile:hover{background:#fff}
+.tile{background:var(--accs);border-color:#e3ddff;color:var(--acc)}
+.prog{background:linear-gradient(90deg,var(--acc),var(--hot))}
+.top{background:rgba(255,255,255,.86);border-bottom-color:var(--line)}
+.concl{background:radial-gradient(520px 220px at 92% 0%,#2f1d80 0,rgba(47,29,128,0) 70%),var(--uv)}
+.concl b{color:#c7b6ff}
+.method span{color:#b9b0e0}.log li{color:#ece8ff}.log time{color:#a59cd0}
+.azg h3{color:var(--uv)}
+.bar .tr i.s{background:#d3cbff}
+.sbar input{border-color:var(--line);background:#fff}
+.kicker::before{background:var(--acc)}
+.hid li{background:#fff;border:1px solid var(--line)}
+.hid li.hot{background:var(--hots);border-color:#ffd9cf}
+
+/* redaction: text sits under an ink bar until uncovered */
+.rd{background-image:linear-gradient(var(--redact),var(--redact));background-repeat:no-repeat;background-position:100% 0;background-size:100% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;color:transparent!important;border-radius:2px;transition:background-size .9s var(--ease),color .35s .45s}
+.rd b{display:inline;color:inherit}
+.seen .rd,.rd.seen{background-size:0% 100%;color:inherit!important}
+.hid .seen .rd,.hid li.seen .rd{color:var(--mute)!important}
+.eg .seen small.rd,.cat.seen .eg small.rd{color:var(--hot)!important}
+.rv{cursor:pointer;transition:box-shadow .3s}
+.rv:not(.seen):hover{box-shadow:var(--sh2)}
+.rv:not(.seen) b::after{content:" ●";color:var(--acc);font-size:12px;vertical-align:2px}
+.sechd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;margin-bottom:16px}
+.sechd h2{font-size:clamp(28px,3vw,36px)}
+.rvall{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:14px;font-weight:600;color:var(--acc)}
+.rvall:hover{border-color:var(--acc)}
+
+/* UV torch hero */
+.uvh{background:radial-gradient(760px 460px at 86% 8%,#efeaff 0,rgba(239,234,255,0) 70%),radial-gradient(520px 360px at -6% 100%,#fff1ec 0,rgba(255,241,236,0) 70%),#fff}
+.uvh .heroG{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(28px,4vw,64px);align-items:center}
+@media(max-width:960px){.uvh .heroG{grid-template-columns:minmax(0,1fr)}}
+.uvh h1{font-size:clamp(42px,5.6vw,62px)}
+.lamp{position:relative;padding:22px 22px 16px;border-radius:28px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh2)}
+.lhd{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 4px 12px;font-size:13px;font-weight:600;color:var(--mute)}
+.lhd svg{height:26px;width:auto;color:var(--ink)}
+.layers{position:relative;border-radius:16px;overflow:hidden;touch-action:pan-y;cursor:crosshair;--x:50%;--y:30%;--rx:68%;--ry:clamp(64px,7.5vw,92px)}
+.lrw{height:clamp(70px,7.4vw,84px);display:flex;flex-direction:column;justify-content:center;padding:0 14px;border-top:1px dashed var(--line)}
+.lrw:first-child{border-top:0}
+.surf .lrw b{font-size:clamp(19px,2vw,24px);font-weight:700;letter-spacing:-.01em;line-height:1.15}
+.surf .lrw small{font-size:13px;color:var(--mute);margin-top:2px}
+.uvl{position:absolute;inset:0;background:radial-gradient(circle at var(--x) var(--y),var(--uv2) 0,var(--uv) 70%);-webkit-mask-image:radial-gradient(ellipse var(--rx) var(--ry) at var(--x) var(--y),#000 62%,transparent 100%);mask-image:radial-gradient(ellipse var(--rx) var(--ry) at var(--x) var(--y),#000 62%,transparent 100%)}
+.uvl .lrw{border-top-color:rgba(236,230,255,.16)}
+.uvl .lrw b{font-size:clamp(14px,1.35vw,16px);font-weight:600;line-height:1.4;color:var(--glow);text-shadow:0 0 14px rgba(150,120,255,.8),0 0 2px rgba(236,230,255,.6)}
+.uvl .lrw small{font-size:13px;color:#a99cf0;margin-top:2px}
+.beam{position:absolute;left:var(--x);top:var(--y);width:120%;height:calc(var(--ry)*1.5);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 1px rgba(140,110,255,.35),0 0 70px 14px rgba(120,90,255,.18);pointer-events:none}
+.lamp.all .uvl{-webkit-mask-image:none;mask-image:none}
+.lamp.all .beam{display:none}
+.lft{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding:0 4px;font-size:13.5px;color:var(--mute)}
+.lft button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:600;color:var(--acc);font-size:14px}
+.stats b.v{color:var(--acc)}
+
+/* discover */
+.dbtn{color:var(--acc);border-color:#ddd5ff}
+@media(max-width:560px){.dbtn{display:none}}
+.dbox{max-width:620px}
+.dbody{padding:30px 30px 24px;overflow-y:auto}
+.dmeta{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--mute);font-weight:500}
+.dkick{margin-top:18px;font-size:13.5px;font-weight:600;color:var(--hot)}
+.dlead{margin-top:6px;font-size:clamp(28px,3.4vw,38px)}
+.dtext{margin-top:14px;font-size:17px;line-height:1.7}
+.dfoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px}
+.dact{display:flex;gap:10px;flex-wrap:wrap}
+.dact .btn{min-height:46px;padding:0 20px}
+.dcount b{color:var(--acc)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -383,15 +466,17 @@ kbd{font-family:var(--mono);font-size:12.5px;padding:3px 9px;border-radius:8px;b
    <span data-i="brand">Below the Surface</span>
   </a>
   <nav class="navl" aria-label="Site"><a href="#" id="n-home" data-i="navA">Fields</a><a href="#situations" id="n-sit" data-i="navS">Situations</a><a href="#things" id="n-thg" data-i="navT">Things A–Z</a><a href="#standards" id="n-std" data-i="navB">Standards</a></nav>
+  <button type="button" class="sbtn dbtn" id="dbtn" data-discover aria-label="Discover"><span class="ic"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span data-i="discover">Discover</span></button>
   <button type="button" class="sbtn" id="sbtn" aria-label="Search"><span class="ic"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><span data-i="sTxt">Search</span><kbd>⌘K</kbd></button>
   <div class="lang" role="group" aria-label="Language"><button type="button" id="l-en" data-l="en" aria-pressed="true">EN</button><button type="button" id="l-zh" data-l="zh" aria-pressed="false">中</button></div>
  </div>
 </header>
 <div class="prog" id="prog"></div>
 <div class="pal" id="pal" hidden role="dialog" aria-modal="true" aria-label="Search"><div class="palbox"><div class="palin"><span class="ic"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><input id="pq" type="search" autocomplete="off" aria-label="Search" aria-controls="pres"><kbd>Esc</kbd></div><div class="palres" id="pres" role="listbox"></div><div class="palfoot" id="phint"></div></div></div>
+<div class="pal" id="disc" hidden role="dialog" aria-modal="true" aria-label="Discover"><div class="palbox dbox"><div class="dbody" id="dbody" aria-live="polite"></div><div class="palfoot dfoot"><span class="dcount" id="dcount"></span><span class="dact"><button type="button" class="btn ghost" id="dnext">Another one</button><a class="btn" id="dgo" href="#">Read the topic</a></span></div></div></div>
 <div class="gauge" id="gauge" aria-hidden="true"><div class="col"><div class="mk" id="mk"><span class="val" id="gv">0 m</span></div></div></div>
 <main id="view"><section class="band"><div class="wrap"><h1>Below the Surface</h1><p class="lede">The information every industry knows and rarely puts up front.</p></div></section></main>
-<footer><div class="wrap"><span data-i="disc">For general education; not a substitute for a doctor, pharmacist or testing lab. Standards change; the latest official text prevails.</span><span><span data-i="foot">Designed and built by Miller-Lu-622</span> · <a href="https://github.com/Miller-Lu-622/below-the-surface">GitHub</a> · <a href="classic/" data-i="classic">Classic design</a></span></div></footer>
+<footer><div class="wrap"><span data-i="disc">For general education; not a substitute for a doctor, pharmacist or testing lab. Standards change; the latest official text prevails.</span><span><span data-i="foot">Designed and built by Miller-Lu-622</span> · <a href="https://github.com/Miller-Lu-622/below-the-surface">GitHub</a> · <a href="ocean/">Ocean design</a> · <a href="classic/" data-i="classic">Classic design</a></span></div></footer>
 
 <script>
 {
@@ -409,7 +494,7 @@ logH:'Changelog',home:'Home',upd:'Updated',min:'{m} min read',nstd:'{n} standard
 stdH:'Standards & marks',hidH:'Below the surface',whyH:'How it works',srcH:'Sources',th:['Mark or standard','What it means','Verify at'],
 inCat:'More in this field',prev:'Previous',next:'Next',over:'most overlooked',
 idxH:'Standards index',idxP:'Every mark, code and standard on this site, grouped by field. Search by number or keyword.',search:'Search standards, e.g. 3C, GB 4806, UV400, CADR',none:'No match. Try another number or word.',
-topicCol:'Topic',disc:'For general education; not a substitute for a doctor, pharmacist or testing lab. Standards change; the latest official text prevails.',foot:'Designed and built by Miller-Lu-622',classic:'Classic design'},
+topicCol:'Topic',disc:'For general education; not a substitute for a doctor, pharmacist or testing lab. Standards change; the latest official text prevails.',foot:'Designed and built by Miller-Lu-622',classic:'Classic design',kick:'Shine a light on it',h1:'Everything has fine print. Most of it is invisible.',lede:'Move the light across the label. Under every claim sits something the industry knows and rarely says: the real approval tier, the real standard, the hazard under the obvious one.',st:['fields','topics','hidden points','uncovered by you'],browse:'Find your own way',packHead:'Back of pack · claims',lampAria:'A product label of marketing claims; under a UV light each claim reveals the hidden fact beneath it.',lampHint:'Move your cursor to shine the UV light',lampTap:'Tap the label to move the light',revealAll:'Reveal all',hideAll:'Back to the torch',discover:'Discover',discBtn:'Show me something I didn’t know',another:'Another one',readTopic:'Read the topic',uncov:'{n} of {m} hidden points uncovered',dKick:'Below the surface',claims:[['100% natural','Gentle, plant-based formula'],['Food grade','Safe for all food contact'],['Antibacterial · heals fast','Soothes rashes in one use'],['Formaldehyde-free','Eco board, healthy home'],['SPF 50+','All-day protection'],['Dissolve in warm water','Rinse twice daily']],truths:[['Natural isn’t a safety standard: slimming and herbal products are the most often spiked','Pharmacy & supplements'],['“Food grade” alone means little: look for GB 4806 and the number in the triangle','Home & materials'],['A disinfectant code (卫消证字) can’t legally treat anything; fast results can mean hidden steroids','Children & parenting'],['There’s no “formaldehyde-free” grade: ask for ENF and the test report','Home & materials'],['SPF is measured at 2 mg/cm²; a thin layer gives a fraction of it','Beauty & personal care'],['Warm tap water can carry a brain-eating amoeba: boil first, then cool','Medical devices']]},
 zh:{brand:'水面之下',navA:'领域',navB:'标准',navS:'场景',navT:'物品索引',sTxt:'搜索',sPh:'搜索一样东西、一个场景或一条标准…',hint:'↑ ↓ 选择 · 回车打开 · Esc 关闭',findH:'换个方式找',findP:'可以从领域、生活里的某个场景、一样具体的东西，或者它上面印着的编号开始。',find:[['grid','按领域','从食品到宠物的八个领域','#fields'],['compass','按场景','搬家、有了宝宝、冬天、出行…','#situations'],['tag','按物品','大米、充电宝、隐形眼镜、蜂蜜…','#things'],['seal','按标准','3C、GB 4806、UV400、CADR…','#standards']],sitH:'场景',sitP:'从你生活里正在发生的事开始，每个场景汇集了与它相关的主题。',sitOpen:'查看主题',thgH:'物品索引',thgP:'本站涉及的所有东西，按字母排列。点一样东西，直接跳到讲它的主题。',thgF:'筛选物品，例如 大米、电池、隐形眼镜',noRes:'没有找到，换个更简单的词试试。',g_thing:'物品',g_scene:'场景',g_topic:'主题',g_field:'领域',g_std:'标准',kick:'各行各业的隐藏信息',
 h1:'每个行业都知道、却很少明说的事',
 lede:'每个领域都有自己的“小字”：东西要符合的标准、标签背后的审批级别、显而易见的风险下面藏着的那一个。这里是一份关于水面之下的领域指南。',
@@ -422,7 +507,7 @@ logH:'更新记录',home:'首页',upd:'更新',min:'阅读约 {m} 分钟',nstd:'
 stdH:'标准与标识',hidH:'水面之下',whyH:'原理',srcH:'来源',th:['标志或标准','代表什么','去哪核对'],
 inCat:'同领域主题',prev:'上一篇',next:'下一篇',over:'条最易忽略',
 idxH:'标准索引',idxP:'本站提到的所有标志、编号和标准，按领域排列。可以按编号或关键词搜索。',search:'搜索标准，例如 3C、GB 4806、UV400、CADR',none:'没有匹配的条目，换个编号或关键词试试。',
-topicCol:'主题',disc:'科普整理，不替代医生、药师或检测机构的意见；标准会更新，以官方最新发布为准。',foot:'设计与制作：Miller-Lu-622',classic:'经典版'}
+topicCol:'主题',disc:'科普整理，不替代医生、药师或检测机构的意见；标准会更新，以官方最新发布为准。',foot:'设计与制作：Miller-Lu-622',classic:'经典版',kick:'拿灯照一照',h1:'每样东西都有小字，大多数是看不见的。',lede:'把光移到标签上。每一句宣传语下面，都藏着行业知道却很少明说的事：真正的审批级别、真正的标准，以及显而易见的风险下面的那一个。',st:['个领域','个主题','条隐藏信息','你已揭开'],browse:'按自己的方式找',packHead:'包装背面 · 宣传语',lampAria:'一张印着宣传语的商品标签，在紫外光下，每句宣传语下面都会显出隐藏的事实。',lampHint:'移动鼠标，用紫外灯照一照',lampTap:'点一下标签，移动光照的位置',revealAll:'全部显出来',hideAll:'回到手电模式',discover:'随机揭秘',discBtn:'告诉我一件我不知道的事',another:'再来一条',readTopic:'看完整主题',uncov:'已揭开 {n} / {m} 条隐藏信息',dKick:'水面之下',claims:[['100% 纯天然','温和植物配方'],['食品级','可接触所有食物'],['抑菌 · 一抹就好','一次就能舒缓红疹'],['无醛添加','环保板材，健康家居'],['SPF 50+','全天候防护'],['溶于温水','每日冲洗两次']],truths:[['“天然”不是安全标准：减肥类和草本类产品最常被非法添加','医药与保健'],['只写“食品级”意义不大：要看 GB 4806 和底部三角里的数字','家居与材料'],['消字号（卫消证字）依法不能治病；见效太快可能藏着激素','母婴育儿'],['并没有“无醛”这个等级：要问 ENF 等级和检测报告','家居与材料'],['SPF 按 2 mg/cm² 测得；薄薄一层只有一小部分效果','美妆个护'],['温热的自来水可能有“食脑虫”：先烧开，再放凉','医疗器械']]}
 };
 
 /* ================= fields ================= */
@@ -753,7 +838,7 @@ src:[['Fire and Emergency New Zealand: Heaters and electric blankets','新西兰
 
 ];
 
-const LOG=[['2026-12-15','v5: find by situation (11 situations), by thing (Things A–Z, 117 things) and a global search palette (⌘K or /)','第五版：按场景找（11 个场景）、按物品找（物品索引，117 样东西）和全局搜索（⌘K 或 /）'],['2026-12-15','v4: ocean-depth redesign: full-bleed iceberg scene, depth gauge, glass cards; bright design kept at /classic/','第四版：深海主题重设计——整幅冰山场景、深度计、玻璃卡片；明亮版保留在 /classic/'],['2026-12-15','v3: renamed Below the Surface; bright redesign; new Pets field; 7 new topics','第三版：更名“水面之下”；明亮风格重设计；新增宠物领域和 7 个主题'],['2026-12-15','v2: categories, standards index, page transitions; English default','第二版：按领域组织、标准索引、页面过渡；默认英文'],['2026-12-15','v1: six explainers, bilingual','第一版：6 篇双语科普']];
+const LOG=[['2026-12-15','v6: invisible-ink redesign: UV-torch label hero, redacted hidden points that uncover as you read, Discover button and an uncovered counter; ocean design kept at /ocean/','第六版：隐形墨水重设计——紫外灯照标签的首屏、读到才揭开的涂黑隐藏信息、随机揭秘和已揭开计数；深海版保留在 /ocean/'],['2026-12-15','v5: find by situation (11 situations), by thing (Things A–Z, 117 things) and a global search palette (⌘K or /)','第五版：按场景找（11 个场景）、按物品找（物品索引，117 样东西）和全局搜索（⌘K 或 /）'],['2026-12-15','v4: ocean-depth redesign: full-bleed iceberg scene, depth gauge, glass cards; bright design kept at /classic/','第四版：深海主题重设计——整幅冰山场景、深度计、玻璃卡片；明亮版保留在 /classic/'],['2026-12-15','v3: renamed Below the Surface; bright redesign; new Pets field; 7 new topics','第三版：更名“水面之下”；明亮风格重设计；新增宠物领域和 7 个主题'],['2026-12-15','v2: categories, standards index, page transitions; English default','第二版：按领域组织、标准索引、页面过渡；默认英文'],['2026-12-15','v1: six explainers, bilingual','第一版：6 篇双语科普']];
 
 /* ================= render ================= */
 const $=id=>document.getElementById(id);
@@ -767,59 +852,93 @@ const allStd=()=>TP.reduce((n,t)=>n+t[L].std.length,0);
 const mins=t=>{const x=t[L];const s=[x.t,x.s,x.b,...x.std.flat(),...x.hid.flat(),...x.why.flat()].join(' ');return Math.max(2,Math.round(L==='zh'?s.length/400:s.split(/\s+/).length/220))};
 const stagger=el=>{[...el.children].forEach((c,i)=>c.style.setProperty('--i',Math.min(i,14)))};
 
-const waveSvg=()=>{let d='M0 8';for(let x=0;x<2400;x+=100)d+=' q25 -5 50 0 q25 5 50 0';return `<svg viewBox="0 0 2400 16" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="#fff" stroke-width="2.4"/><path d="${d}" transform="translate(0 4)" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/></svg>`};
-const causSvg=()=>{let p='';let s=7;const r=()=>(s=(s*9301+49297)%233280)/233280;for(let y=14;y<260;y+=22){let d=`M0 ${y}`;for(let x=0;x<2400;x+=80){const a=(r()-.5)*18;d+=` q40 ${a.toFixed(1)} 80 0`}p+=`<path d="${d}" fill="none" stroke="#fff" stroke-width="${(1+r()*1.4).toFixed(2)}" stroke-opacity="${(.25+r()*.5).toFixed(2)}"/>`}return `<svg viewBox="0 0 2400 260" preserveAspectRatio="none" aria-hidden="true">${p}</svg>`};
-
-function berg(){
- const b=T[L].berg;
- return `<div class="berg" role="img" aria-label="${esc(b.see+': '+b.seeT+'. '+b.wl+': '+b.u.join(', '))}">
- <svg viewBox="0 0 600 520" aria-hidden="true">
-  <defs>
-   <linearGradient id="gIce" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#cfe6ee" stop-opacity=".55"/></linearGradient>
-   <linearGradient id="gTip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1f8fb"/></linearGradient>
-  </defs>
-  <g class="ice">
-   <path d="M226 170 L372 170 L452 232 L492 318 L468 418 L392 490 L282 504 L178 452 L118 352 L140 250 Z" fill="url(#gIce)"/>
-   <path d="M372 170 L452 232 L492 318 L468 418 L392 490 L344 500 L374 380 L362 250 Z" fill="#8fc2d4" opacity=".38"/>
-   <path d="M226 170 L140 250 L118 352 L178 452" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.5"/>
-   <path d="M300 40 L340 90 L374 170 L224 170 L262 94 Z" fill="url(#gTip)" stroke="#b9d6e1" stroke-width="1.4" stroke-linejoin="round"/>
-   <path d="M300 40 L340 90 L374 170 L320 170 L306 104 Z" fill="#c9e0e9"/>
-   <path d="M224 170 L262 94 L300 40" fill="none" stroke="#fff" stroke-width="2"/>
-   <ellipse cx="298" cy="176" rx="96" ry="5" fill="#fff" opacity=".7"/>
-  </g>
- </svg>
- <div class="bl tp"><b>${esc(b.see)}</b>${esc(b.seeT)}</div>
- <div class="bl under"><small>${esc(b.wl)}</small>${b.u.map(u=>`<span>${esc(u)}</span>`).join('')}</div>
-</div>`;
-}
-
 function snow(el){
  if(reduced||!el)return;let h='';for(let i=0;i<22;i++){const l=Math.random()*100,s=2+Math.random()*3,du=16+Math.random()*22,de=-Math.random()*du,dx=(Math.random()-.5)*60;h+=`<i style="left:${l}%;width:${s}px;height:${s}px;animation-duration:${du}s;animation-delay:${de}s;--dx:${dx}px"></i>`}el.innerHTML=h;
 }
 
+/* ===== uncovered points (kept in this browser only) ===== */
+const SKEY='bts-seen';let SEEN=new Set();
+try{SEEN=new Set(JSON.parse(localStorage.getItem(SKEY)||'[]'))}catch(e){}
+const totalHid=()=>TP.reduce((n,t)=>n+t[L].hid.length,0);
+function markSeen(k){if(!k||SEEN.has(k))return;SEEN.add(k);try{localStorage.setItem(SKEY,JSON.stringify([...SEEN]))}catch(e){}document.querySelectorAll('[data-seen-count]').forEach(el=>el.textContent=SEEN.size)}
+function reveal(el){if(el.classList.contains('seen'))return;el.classList.add('seen');markSeen(el.dataset.k)}
+function armReveal(root,sel){
+ if(!root)return;const els=[...root.querySelectorAll(sel)];
+ if(reduced||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('seen'));return}
+ els.filter(e=>e.tagName!=='A').forEach(e=>{e.addEventListener('click',()=>reveal(e));e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();reveal(e)}})});
+ const io=new IntersectionObserver(es=>{let n=0;es.forEach(en=>{if(en.isIntersecting){io.unobserve(en.target);const el=en.target;setTimeout(()=>reveal(el),350+n++*260)}})},{threshold:.6});
+ els.forEach(e=>io.observe(e));
+}
+
+/* ===== UV torch label ===== */
+const BAR='<svg viewBox="0 0 64 26" aria-hidden="true"><path d="M2 2v22M5 2v22M9 2v22M11 2v22M15 2v22M19 2v22M21 2v22M26 2v22M28 2v22M31 2v22M35 2v22M39 2v22M41 2v22M45 2v22M48 2v22M52 2v22M55 2v22M57 2v22M62 2v22" stroke="currentColor" stroke-width="1.6"/></svg>';
+function lamp(){
+ const d=T[L];
+ return `<figure class="lamp" id="lamp" style="margin:0">
+  <div class="lhd"><span>${esc(d.packHead)}</span>${BAR}</div>
+  <div class="layers" id="layers" role="img" aria-label="${esc(d.lampAria)}">
+   <div class="surf">${d.claims.map(c=>`<div class="lrw"><b>${esc(c[0])}</b><small>${esc(c[1])}</small></div>`).join('')}</div>
+   <div class="uvl" aria-hidden="true">${d.truths.map(c=>`<div class="lrw"><b>${esc(c[0])}</b><small>${esc(c[1])}</small></div>`).join('')}</div>
+   <div class="beam" aria-hidden="true"></div>
+  </div>
+  <figcaption class="lft"><span id="lhint">${esc(matchMedia('(hover: hover)').matches?d.lampHint:d.lampTap)}</span><button type="button" id="lall">${esc(d.revealAll)}</button></figcaption>
+ </figure>`;
+}
+function armLamp(){
+ const lp=$('lamp'),ly=$('layers');if(!ly)return;
+ let x=.5,y=.3,tx=.5,ty=.3,last=0,t0=performance.now();
+ const set=()=>{ly.style.setProperty('--x',(x*100).toFixed(2)+'%');ly.style.setProperty('--y',(y*100).toFixed(2)+'%')};
+ const aim=e=>{const r=ly.getBoundingClientRect();tx=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));ty=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));last=performance.now();if(reduced){x=tx;y=ty;set()}};
+ ly.addEventListener('pointermove',aim);ly.addEventListener('pointerdown',aim);
+ $('lall').addEventListener('click',()=>{const on=lp.classList.toggle('all');$('lall').textContent=on?T[L].hideAll:T[L].revealAll});
+ set();if(reduced)return;
+ const loop=t=>{if(!ly.isConnected)return;
+  if(t-last>2600){const k=(t-t0)/1000;tx=.5+.1*Math.sin(k*.5);ty=.5+.44*Math.sin(k*.45)}
+  x+=(tx-x)*.12;y+=(ty-y)*.12;set();requestAnimationFrame(loop)};
+ requestAnimationFrame(loop);
+}
+
 function home(){
  const d=T[L],fresh=TP.filter(t=>t.v===3);
- view.innerHTML=`<section class="scene" id="scene">
-  <div class="above" id="above"><div class="wrap"><div class="txt"><p class="kicker">${esc(d.kick)}</p><h1>${esc(d.h1)}</h1><p class="lede">${esc(d.lede)}</p></div></div></div>
-  <div class="below"><div class="wrap"><div class="txt">
-   <div class="stats" id="stats">${[[CATS.length,''],[TP.length,''],[allStd(),'r']].map((s,i)=>`<div><b class="${s[1]}" data-n="${s[0]}">${s[0]}</b><span>${esc(d.st[i])}</span></div>`).join('')}</div>
-   <div class="cta"><a class="btn" href="#find">${esc(d.browse)} <span aria-hidden="true">↓</span></a><a class="btn ghost" href="#standards">${esc(d.stdIdx)}</a></div></div></div></div>
-  <div class="rays"></div><div class="caus">${causSvg()}</div><div class="wl">${waveSvg()}</div>
-  ${berg()}
- </section>
- <section class="band zf" id="find"><div class="rays" style="opacity:.5"></div><div class="wrap"><div class="head"><h2>${esc(d.findH)}</h2><p>${esc(d.findP)}</p></div><button type="button" class="spill glass" data-open-search>${icon('search')}<span>${esc(d.sPh)}</span><kbd>⌘K</kbd></button><div class="find st" id="findg">${d.find.map(f=>`<a class="ftile glass" href="${f[3]}">${tile(f[0],'','sm')}<b>${esc(f[1])}</b><span>${esc(f[2])}</span></a>`).join('')}</div></div></section>
- <section class="band z1" id="fields"><div class="rays" style="opacity:.6"></div><div class="wrap"><div class="head"><h2>${esc(d.fieldsH)}</h2><p>${esc(d.fieldsP)}</p></div>
-  <div class="cats st" id="cats">${CATS.map(c=>{const ts=inCat(c.id);return `<a class="cat glass" href="#${c.id}"><div class="row1">${tile(c.id,'ic-'+c.id)}<span class="n">${ts.length} ${esc(d.topics)}</span></div><h3 style="view-transition-name:ct-${c.id}">${esc(c[L][0])}</h3><p>${esc(c[L][1])}</p><ul class="eg">${ts.slice(0,3).map(t=>`<li>${esc(t[L].t)}<small>${esc((t[L].hid.find(h=>h[2])||t[L].hid[0])[0])}</small></li>`).join('')}</ul><span class="go">${esc(d.explore)} <span aria-hidden="true">→</span></span></a>`}).join('')}</div></div></section>
+ view.innerHTML=`<section class="band uvh"><div class="wrap heroG">
+  <div><p class="kicker">${esc(d.kick)}</p><h1>${esc(d.h1)}</h1><p class="lede">${esc(d.lede)}</p>
+   <div class="stats" id="stats">${[[CATS.length,'',d.st[0]],[TP.length,'',d.st[1]],[totalHid(),'r',d.st[2]]].map(s=>`<div><b class="${s[1]}" data-n="${s[0]}">${s[0]}</b><span>${esc(s[2])}</span></div>`).join('')}<div><b class="v" data-seen-count>${SEEN.size}</b><span>${esc(d.st[3])}</span></div></div>
+   <div class="cta"><button type="button" class="btn" data-discover>${esc(d.discBtn)} <span aria-hidden="true">→</span></button><a class="btn ghost" href="#find">${esc(d.browse)}</a></div></div>
+  <div>${lamp()}</div></div></section>
+ <section class="band zf" id="find"><div class="wrap"><div class="head"><h2>${esc(d.findH)}</h2><p>${esc(d.findP)}</p></div><button type="button" class="spill glass" data-open-search>${icon('search')}<span>${esc(d.sPh)}</span><kbd>⌘K</kbd></button><div class="find st" id="findg">${d.find.map(f=>`<a class="ftile glass" href="${f[3]}">${tile(f[0],'','sm')}<b>${esc(f[1])}</b><span>${esc(f[2])}</span></a>`).join('')}</div></div></section>
+ <section class="band z1" id="fields"><div class="wrap"><div class="head"><h2>${esc(d.fieldsH)}</h2><p>${esc(d.fieldsP)}</p></div>
+  <div class="cats st" id="cats">${CATS.map(c=>{const ts=inCat(c.id);return `<a class="cat glass" href="#${c.id}"><div class="row1">${tile(c.id,'ic-'+c.id)}<span class="n">${ts.length} ${esc(d.topics)}</span></div><h3 style="view-transition-name:ct-${c.id}">${esc(c[L][0])}</h3><p>${esc(c[L][1])}</p><ul class="eg">${ts.slice(0,3).map(t=>`<li>${esc(t[L].t)}<small class="rd">${esc((t[L].hid.find(h=>h[2])||t[L].hid[0])[0])}</small></li>`).join('')}</ul><span class="go">${esc(d.explore)} <span aria-hidden="true">→</span></span></a>`}).join('')}</div></div></section>
  <section class="band z1b" id="sit"><div class="wrap"><div class="head"><h2>${esc(d.sitH)}</h2><p>${esc(d.sitP)}</p></div><div class="scards st" id="hsc">${SC.map(scCard).join('')}</div></div></section>
  <section class="band z2"><div class="wrap"><div class="head"><h2>${esc(d.newH)}</h2></div>
   <div class="newg st" id="fresh">${fresh.map(t=>`<a class="nw glass" href="#${t.id}"><span class="f">${tile(t.c,'','sm')}${esc(catOf(t.c)[L][0])}</span><h3>${esc(t[L].t)}</h3><p>${esc(t[L].s)}</p></a>`).join('')}</div></div></section>
  <section class="band z3"><div class="snow" id="snow"></div><div class="wrap two"><div><h2>${esc(d.methH)}</h2><ul class="method">${d.meth.map(m=>`<li class="dglass"><b>${esc(m[0])}</b><span>${esc(m[1])}</span></li>`).join('')}</ul></div>
   <div><h2>${esc(d.logH)}</h2><ul class="log">${LOG.map(r=>`<li><time>${r[0]}</time><span>${esc(L==='zh'?r[2]:r[1])}</span></li>`).join('')}</ul></div></div></section>`;
  stagger($('cats'));stagger($('fresh'));stagger($('findg'));stagger($('hsc'));snow($('snow'));
- const sc=$('scene'),ab=$('above');const setWl=()=>sc.style.setProperty('--wl',ab.offsetHeight+'px');setWl();new ResizeObserver(setWl).observe(ab);
- if(!reduced)document.querySelectorAll('#stats b').forEach(b=>{const n=+b.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1100);b.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+ armLamp();armReveal($('fields'),'.cat');
+ if(!reduced)document.querySelectorAll('#stats b[data-n]').forEach(b=>{const n=+b.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1100);b.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
  document.title=L==='zh'?'水面之下 Below the Surface':'Below the Surface';
 }
+
+/* ===== discover: one hidden point at a time ===== */
+let dCur=null;
+function dPick(){
+ const pool=TP.flatMap(t=>t[L].hid.map((h,i)=>({t,i,h,k:t.id+':'+i})));
+ let c=pool.filter(x=>x.h[2]&&!SEEN.has(x.k));if(!c.length)c=pool.filter(x=>!SEEN.has(x.k));if(!c.length)c=pool;
+ c=c.filter(x=>!dCur||x.k!==dCur.k);return c[Math.floor(Math.random()*c.length)]||pool[0];
+}
+function dShow(){
+ const d=T[L],x=dPick();dCur=x;const b=$('dbody');b.classList.remove('seen');
+ b.innerHTML=`<p class="dmeta">${tile(x.t.c,'','sm')}<span>${esc(catOf(x.t.c)[L][0])} · ${esc(x.t[L].t)}</span></p><p class="dkick">${esc(d.dKick)}</p><h3 class="dlead">${esc(x.h[0])}</h3><p class="dtext"><span class="rd">${md(x.h[1])}</span></p>`;
+ $('dgo').href='#'+x.t.id;$('dgo').textContent=d.readTopic+' →';$('dnext').textContent=d.another;
+ setTimeout(()=>{b.classList.add('seen');markSeen(x.k);dCount()},reduced?0:420);dCount();
+}
+function dCount(){const d=T[L];$('dcount').innerHTML=esc(d.uncov).replace('{n}',`<b>${SEEN.size}</b>`).replace('{m}',totalHid())}
+function dOpen(){pLast=document.activeElement;$('disc').hidden=false;document.body.style.overflow='hidden';dShow();$('dnext').focus()}
+function dClose(){$('disc').hidden=true;document.body.style.overflow='';if(pLast&&pLast.focus)pLast.focus()}
+document.addEventListener('click',e=>{if(e.target.closest('[data-discover]')){e.preventDefault();dOpen()}});
+$('disc').addEventListener('click',e=>{if(e.target.id==='disc')dClose();if(e.target.closest('#dgo'))dClose()});
+$('dnext').addEventListener('click',dShow);
+addEventListener('keydown',e=>{if(!$('disc').hidden&&e.key==='Escape'){e.preventDefault();dClose()}});
 
 const tail='<div class="tail" aria-hidden="true"></div>';
 
@@ -843,7 +962,7 @@ function topic(t){
   <div class="st" id="tb">
    <section class="sec"><h2>${esc(d.stdH)}</h2><div class="card tablewrap"><table class="stack"><thead><tr>${d.th.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${x.std.map(r=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>
    ${t.fig?`<section class="sec">${FIG[t.fig](L)}</section>`:''}
-   <section class="sec"><h2>${esc(d.hidH)}</h2><ul class="hid">${x.hid.map(h=>`<li class="${h[2]?'hot':''}"><div><b>${esc(h[0])}</b><span>${md(h[1])}</span></div></li>`).join('')}</ul></section>
+   <section class="sec"><div class="sechd"><h2>${esc(d.hidH)}</h2><button type="button" class="rvall" id="rvall">${esc(d.revealAll)}</button></div><ul class="hid" id="hidl">${x.hid.map((h,i)=>`<li class="${h[2]?'hot ':''}rv" data-k="${t.id}:${i}" tabindex="0"><div><b>${esc(h[0])}</b><span class="rd">${md(h[1])}</span></div></li>`).join('')}</ul></section>
    ${x.why.length?`<section class="sec why"><h2>${esc(d.whyH)}</h2>${x.why.map(w=>`<h3>${esc(w[0])}</h3><p>${md(w[1])}</p>`).join('')}</section>`:''}
    <section class="sec src"><b>${esc(d.srcH)}</b><ol>${t.src.map(s=>{const nm=L==='zh'?s[1]:s[0];return `<li>${s[2]?`<a href="${s[2]}">${esc(nm)}</a>`:esc(nm)}</li>`}).join('')}</ol></section>
   </div>
@@ -851,7 +970,7 @@ function topic(t){
  </div>
  <aside class="side glass"><h3>${tile(c.id,'ic-'+c.id,'sm')}${esc(d.inCat)}</h3><nav>${sib.map(o=>`<a href="#${o.id}"${o===t?' aria-current="page"':''}>${esc(o[L].t)}</a>`).join('')}</nav></aside>
  </div></section>${tail}`;
- stagger($('tb'));
+ stagger($('tb'));armReveal($('hidl'),'.rv');$('rvall').addEventListener('click',()=>$('hidl').querySelectorAll('.rv').forEach(reveal));
  document.title=x.t+' · '+d.brand;
 }
 
