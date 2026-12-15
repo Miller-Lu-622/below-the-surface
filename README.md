@@ -1,17 +1,17 @@
-# The Fine Print · 小字
+# Below the Surface · 水面之下
 
-The hidden precautions and the standards to look for in everyday products. English by default, with a Chinese switch.
+What every industry knows and rarely says: the standards and marks behind everyday things, approval tiers, unseen contaminants, mechanisms and usage traps. English by default, with a Chinese switch.
 
-日常用品里隐藏的注意事项和要认准的标准。默认英文，可切换中文。
+每个行业都知道、却很少明说的事：背后的标准与标识、审批级别、看不见的污染物、原理和使用陷阱。默认英文，可切换中文。
 
 ## Structure
 
-- **Home**: seven product categories, each with example topics
-- **Category**: its topics, with the key standards as chips
-- **Topic**: bottom line → standards to look for (mark, meaning, where to verify) → figure → hidden precautions → why → sources
+- **Home**: illustrated iceberg hero, eight fields with example topics, recently added topics
+- **Field**: its topics, with the key standards as chips
+- **Topic**: in one line → standards & marks (mark, meaning, where to verify) → figure → below the surface (hidden points) → how it works → sources
 - **Standards index**: every mark, code and standard on the site, searchable
 
-Categories: Food · Baby & kids · Personal care · Home & kitchen · Electrical · Medical supplies · Medicines & supplements (21 topics).
+Fields: Food & farming · Children & parenting · Beauty & personal care · Home & materials · Electrical & energy · Medical devices · Pharmacy & supplements · Pets (28 topics).
 
 ## Build
 
@@ -20,7 +20,7 @@ One dependency-free `index.html`: vanilla HTML, CSS and JavaScript.
 - Hash routing (`#food`, `#rice-metals`, `#standards`)
 - View Transitions API with shared-element morphs between category cards, headers and topic titles; falls back to instant swaps
 - Scroll-driven reading progress bar (`animation-timeline: scroll()`), staggered entrances, animated figure bars
-- Light and dark themes via `light-dark()`, `prefers-reduced-motion` respected
+- Bright premium design: Instrument Serif + Inter, soft layered shadows, frosted top bar; `prefers-reduced-motion` respected
 - Content lives in data arrays: `CATS` (categories), `TP` (topics), `FIG` (figures), `T` (UI strings)
 
 Adding a topic: append an object to `TP` with `en` and `zh` blocks, then a line in `LOG`.
