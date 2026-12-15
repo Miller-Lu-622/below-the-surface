@@ -1,0 +1,45 @@
+# Architecture notes
+
+## Boundaries
+
+The site has three kinds of data with different owners, change rates and consistency needs. Each kind gets its own service.
+
+| Data | Owner | Store | Writes | Reads |
+|---|---|---|---|---|
+| Fields, topics, situations | content | MongoDB `bts_content` | rare, by editors | constant, cacheable |
+| Search index | search | process memory | derived only | every keystroke |
+| Reading progress | progress | MongoDB `bts_progress` | frequent, tiny, per visitor | per visitor + aggregates |
+
+Services never read another service's database. Search gets content through the content API's `/snapshot`. The gateway composes content and progress over HTTP.
+
+## Decisions
+
+**1. A gateway as the single public origin.** The browser sees one origin (`/api`), so CORS is configured in one place and cookies are never needed. Rate limits, request ids and API docs also live in one place. The gateway also hosts **backend-for-frontend** endpoints (`/discover`, `/insights/top`) so the UI makes one call instead of orchestrating two services.
+
+**2. Events for derived data; HTTP for queries.** Content writes publish `content.topic.upserted`, `content.topic.deleted` and `content.reseeded` on NATS.
+- The search service reacts by rebuilding its index: it debounces bursts of events, fetches the snapshot with `If-None-Match`, and swaps the index atomically.
+- The gateway drops its hidden-point cache.
+
+This is eventual consistency: a search can lag a write by a few hundred milliseconds. That's acceptable for this content. Missed events, for example a restart or the bus being down, are covered by a cheap conditional poll every 5 minutes.
+
+**3. Search keeps no database.** The whole corpus is about 1,000 documents per language, so an in-memory MiniSearch index answers in about 1 ms and rebuilds in milliseconds. Persisting it would add a failure mode without benefit. If the corpus grows, this service is the seam to swap in MongoDB Atlas Search or OpenSearch without touching anything else.
+
+**4. Shared, isomorphic domain code.** zod schemas, read-model functions (`catalog`, `thingsOf`, `standardsOf`, `pickDiscover`) and the search engine live in `packages/shared`.
+- The content service's MongoDB aggregations are tested for equality against these reference functions.
+- The static build runs them in the browser, so GitHub Pages serves a working site with no backend.
+
+**5. Resilience at the gateway.** Calls the gateway composes have timeouts, one retry with backoff, and a per-upstream circuit breaker (closed → open → half-open). Progress is non-essential for `/discover`: if it fails, the response carries `degraded: ["progress"]` instead of an error. Proxied requests to a dead service return a clean `502` JSON body.
+
+**6. Progress without accounts.**
+- The browser generates a random UUID, and nothing personal is stored. `localStorage` is the source of truth on the device. New keys are batched to the server about every 1.2 s and on `pagehide`.
+- On load, local and server sets are merged both ways.
+- Writes use `$addToSet`, so retries are harmless.
+- A TTL index expires visitors after a year of inactivity, and `DELETE /visitors/:id` forgets one immediately.
+
+**7. Caching.** The content version is a hash of each collection's count and latest `updatedAt`. It serves as a strong ETag on `/catalog` and `/snapshot`, so revalidation costs a `304`. TanStack Query caches on the client.
+
+## Operating
+
+- Every service exposes `/healthz` (process alive) and `/readyz` (dependencies ready: MongoDB connected, or the index built). Compose health checks gate start-up order. `/api/health` aggregates them for humans.
+- Logs are structured JSON (pino) with the `x-request-id` the gateway assigns, so one request can be followed across services.
+- `SIGTERM` stops accepting connections, drains, closes MongoDB and NATS, then exits. A 10 s watchdog forces the exit if draining hangs.

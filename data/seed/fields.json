@@ -1,0 +1,98 @@
+[
+ {
+  "_id": "food",
+  "order": 0,
+  "en": {
+   "title": "Food & farming",
+   "description": "What soil, storage and the food chain leave behind."
+  },
+  "zh": {
+   "title": "食品与农业",
+   "description": "土壤、储存和食物链留下的东西。"
+  }
+ },
+ {
+  "_id": "baby",
+  "order": 1,
+  "en": {
+   "title": "Children & parenting",
+   "description": "Smaller bodies, stricter limits, and creams that hide drugs."
+  },
+  "zh": {
+   "title": "母婴育儿",
+   "description": "身体小、限量严，还有藏着药的药膏。"
+  }
+ },
+ {
+  "_id": "care",
+  "order": 2,
+  "en": {
+   "title": "Beauty & personal care",
+   "description": "Claims that need approval, and actives that need a number."
+  },
+  "zh": {
+   "title": "美妆个护",
+   "description": "需要审批的功效，和需要看数字的成分。"
+  }
+ },
+ {
+  "_id": "house",
+  "order": 3,
+  "en": {
+   "title": "Home & materials",
+   "description": "What touches your food, and what your furniture breathes out."
+  },
+  "zh": {
+   "title": "家居与材料",
+   "description": "接触食物的材料，和家具释放出来的东西。"
+  }
+ },
+ {
+  "_id": "elec",
+  "order": 4,
+  "en": {
+   "title": "Electrical & energy",
+   "description": "Mandatory safety marks, test ratings, and the habits that start fires."
+  },
+  "zh": {
+   "title": "电器与能源",
+   "description": "强制安全标志、测试指标，以及引发火灾的习惯。"
+  }
+ },
+ {
+  "_id": "med",
+  "order": 5,
+  "en": {
+   "title": "Medical devices",
+   "description": "Everyday items that are legally medical devices."
+  },
+  "zh": {
+   "title": "医疗器械",
+   "description": "法律上属于医疗器械的日常用品。"
+  }
+ },
+ {
+  "_id": "drug",
+  "order": 6,
+  "en": {
+   "title": "Pharmacy & supplements",
+   "description": "What counts as a drug, how doses really work, and what gets spiked."
+  },
+  "zh": {
+   "title": "医药与保健",
+   "description": "什么才算药、剂量怎么算，以及哪些会被非法添加。"
+  }
+ },
+ {
+  "_id": "pets",
+  "order": 7,
+  "en": {
+   "title": "Pets",
+   "description": "Label claims that decide whether a diet is complete, and foods that poison."
+  },
+  "zh": {
+   "title": "宠物",
+   "description": "决定一种食物能否当主粮的标签，和会让宠物中毒的食物。"
+  }
+ }
+]

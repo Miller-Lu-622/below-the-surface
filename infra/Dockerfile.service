@@ -1,0 +1,38 @@
+# syntax=docker/dockerfile:1.7
+# One image recipe for every Node service: docker build --build-arg SERVICE=content -f infra/Dockerfile.service .
+ARG NODE=node:22-alpine
+
+FROM ${NODE} AS deps
+WORKDIR /repo
+COPY package.json package-lock.json ./
+COPY packages/shared/package.json packages/shared/
+COPY services/content/package.json services/content/
+COPY services/search/package.json services/search/
+COPY services/progress/package.json services/progress/
+COPY services/gateway/package.json services/gateway/
+COPY apps/web/package.json apps/web/
+RUN npm ci --no-audit --no-fund --ignore-scripts
+
+FROM deps AS build
+ARG SERVICE
+COPY tsconfig.base.json ./
+COPY packages packages
+COPY services/${SERVICE} services/${SERVICE}
+RUN npm run build -w services/${SERVICE}
+
+FROM deps AS prod-deps
+ARG SERVICE
+RUN npm ci --omit=dev --no-audit --no-fund --ignore-scripts -w services/${SERVICE}
+
+FROM ${NODE}
+ARG SERVICE
+ENV NODE_ENV=production
+WORKDIR /app
+COPY --from=prod-deps /repo/node_modules ./node_modules
+COPY --from=build /repo/services/${SERVICE}/dist ./dist
+COPY data/seed ./seed
+ENV SEED_DIR=/app/seed
+USER node
+EXPOSE 4000
+HEALTHCHECK --interval=10s --timeout=3s --start-period=10s CMD wget -qO- http://127.0.0.1:${PORT:-4000}/healthz || exit 1
+CMD ["node", "dist/index.js"]

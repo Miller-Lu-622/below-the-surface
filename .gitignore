@@ -1,1 +1,9 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+apps/web/public/data/
+*.log
 .DS_Store

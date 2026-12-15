@@ -1,0 +1,38 @@
+{
+  "name": "below-the-surface",
+  "private": true,
+  "type": "module",
+  "description": "Hidden information, field by field: a MERN + microservices reference project.",
+  "workspaces": [
+    "packages/*",
+    "services/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n content,search,progress,gateway,web -c magenta,cyan,yellow,green,blue \"npm:dev -w services/content\" \"npm:dev -w services/search\" \"npm:dev -w services/progress\" \"npm:dev -w services/gateway\" \"npm:dev -w apps/web\"",
+    "dev:static": "npm run export:static && npm run dev -w apps/web",
+    "seed": "npm run seed -w services/content",
+    "export:static": "tsx scripts/export-static.ts",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "vitest run",
+    "build": "npm run build --workspaces --if-present",
+    "build:pages": "npm run export:static && npm run build:pages -w apps/web"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.15.0",
+    "@types/supertest": "^6.0.3",
+    "@types/swagger-ui-express": "^4.1.8",
+    "concurrently": "^9.1.0",
+    "mongodb": "^6.16.0",
+    "supertest": "^7.1.0",
+    "tsup": "^8.5.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.2.0"
+  }
+}

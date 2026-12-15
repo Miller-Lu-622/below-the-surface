@@ -1,0 +1,38 @@
+/* React-era additions: architecture page, insights list, focus and loading states */
+.archcard{padding:clamp(14px,3vw,28px);overflow-x:auto}
+.archsvg{display:block;width:100%;min-width:640px;height:auto;font-family:var(--sans)}
+.archsvg .nd rect{fill:#fff;stroke:var(--line);stroke-width:1.5}
+.archsvg .web rect{fill:var(--accs);stroke:#d6ceff}
+.archsvg .gw rect{fill:var(--uv);stroke:var(--uv)}
+.archsvg .gw .t1{fill:#fff}.archsvg .gw .t2{fill:#b9b0e0}
+.archsvg .db rect{fill:var(--paper)}
+.archsvg .bus rect{fill:var(--hots);stroke:#ffd9cf;stroke-width:1.5}
+.archsvg .t1{font-size:16px;font-weight:600;fill:var(--ink)}
+.archsvg .t2{font-size:12.5px;fill:var(--mute)}
+.archsvg .t3{font-size:12px;fill:var(--hot);font-weight:600}
+.archsvg .ln path{fill:none;stroke:#b8b3c9;stroke-width:1.6}
+.archsvg .ln.ev path{stroke:var(--hot);stroke-dasharray:5 5;animation:dash 1.2s linear infinite}
+.archsvg marker path{fill:#b8b3c9}
+@keyframes dash{to{stroke-dashoffset:-20}}
+.svcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;margin-top:22px}
+.svc{padding:22px 24px;border-radius:var(--r)}
+.svc header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.svc h3{font-size:24px}
+:lang(zh) .svc h3{font-size:19px}
+.svc .store{font-family:var(--mono);font-size:12.5px;color:var(--acc);margin:6px 0 10px}
+.svc p{color:var(--mute);font-size:15px}
+.svc ul{margin:12px 0 0;padding-left:18px;font-size:14.5px;line-height:1.6}
+.dot{font-family:var(--mono);font-size:12px;padding:4px 10px;border-radius:999px;background:var(--paper);color:var(--mute);white-space:nowrap}
+.dot::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#b8b3c9;margin-right:6px;vertical-align:1px}
+.dot.up{background:#e9f8ef;color:#17703f}.dot.up::before{background:#22a35a}
+.dot.down{background:var(--hots);color:var(--hot)}.dot.down::before{background:var(--hot)}
+.modebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:22px;padding:14px 18px;border-radius:16px;background:var(--paper);border:1px solid var(--line);font-size:14.5px;color:var(--mute)}
+.modebar b{color:var(--ink)}
+.modebar.on{background:#e9f8ef;border-color:#c9ecd6}
+.modebar .pill{font-family:var(--mono);font-size:12px}
+.flow{padding-left:22px;line-height:1.75}
+.flow li{margin:6px 0}
+pre.code{background:var(--uv);color:#ece8ff;padding:18px 20px;border-radius:16px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.7}
+.toplist{counter-reset:none}
+.toplist a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}

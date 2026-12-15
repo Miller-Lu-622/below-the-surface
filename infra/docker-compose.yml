@@ -1,0 +1,62 @@
+# Full stack: docker compose -f infra/docker-compose.yml up --build   →  http://localhost:8080
+name: below-the-surface
+
+x-service: &service
+  build: { context: .., dockerfile: infra/Dockerfile.service }
+  restart: unless-stopped
+  environment: &env
+    NATS_URL: nats://nats:4222
+    MONGO_URL: mongodb://mongo:27017
+    LOG_LEVEL: info
+    JWT_SECRET: ${JWT_SECRET:-local-only-secret-change-me-0123456789}
+
+services:
+  mongo:
+    image: mongo:7
+    volumes: [mongo-data:/data/db]
+    healthcheck: { test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"], interval: 5s, retries: 20 }
+
+  nats:
+    image: nats:2.10-alpine
+    command: ["-m", "8222"]
+    healthcheck: { test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8222/healthz"], interval: 5s, retries: 20 }
+
+  seed:
+    <<: *service
+    build: { context: .., dockerfile: infra/Dockerfile.service, args: { SERVICE: content } }
+    command: ["node", "dist/seed.js"]
+    restart: "no"
+    healthcheck: { disable: true }
+    depends_on: { mongo: { condition: service_healthy }, nats: { condition: service_healthy } }
+
+  content:
+    <<: *service
+    build: { context: .., dockerfile: infra/Dockerfile.service, args: { SERVICE: content } }
+    environment: { <<: *env, PORT: 4001 }
+    depends_on: { mongo: { condition: service_healthy }, nats: { condition: service_healthy }, seed: { condition: service_completed_successfully } }
+
+  search:
+    <<: *service
+    build: { context: .., dockerfile: infra/Dockerfile.service, args: { SERVICE: search } }
+    environment: { <<: *env, PORT: 4002, CONTENT_URL: http://content:4001 }
+    depends_on: { nats: { condition: service_healthy }, content: { condition: service_healthy } }
+
+  progress:
+    <<: *service
+    build: { context: .., dockerfile: infra/Dockerfile.service, args: { SERVICE: progress } }
+    environment: { <<: *env, PORT: 4003 }
+    depends_on: { mongo: { condition: service_healthy } }
+
+  gateway:
+    <<: *service
+    build: { context: .., dockerfile: infra/Dockerfile.service, args: { SERVICE: gateway } }
+    environment: { <<: *env, PORT: 4000, CONTENT_URL: http://content:4001, SEARCH_URL: http://search:4002, PROGRESS_URL: http://progress:4003 }
+    depends_on: { content: { condition: service_healthy }, search: { condition: service_healthy }, progress: { condition: service_healthy } }
+
+  web:
+    build: { context: .., dockerfile: infra/Dockerfile.web }
+    ports: ["8080:80"]
+    depends_on: { gateway: { condition: service_healthy } }
+
+volumes:
+  mongo-data:

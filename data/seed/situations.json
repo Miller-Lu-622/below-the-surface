@@ -1,0 +1,235 @@
+[
+ {
+  "_id": "new-home",
+  "order": 0,
+  "icon": "house",
+  "topics": [
+   "furniture",
+   "textiles",
+   "air-purifiers",
+   "water-purifiers",
+   "plastics-heat",
+   "cookware",
+   "heaters",
+   "power"
+  ],
+  "en": {
+   "title": "Moving into a new home",
+   "description": "Renovation, furniture and the air you’ll breathe for years."
+  },
+  "zh": {
+   "title": "搬进新家",
+   "description": "装修、家具，以及你要呼吸好几年的空气。"
+  }
+ },
+ {
+  "_id": "new-baby",
+  "order": 1,
+  "icon": "baby",
+  "topics": [
+   "baby-gear",
+   "eczema-creams",
+   "kids-fever",
+   "rice-metals",
+   "toothpaste",
+   "textiles",
+   "honey-tea",
+   "plastics-heat"
+  ],
+  "en": {
+   "title": "A new baby",
+   "description": "Feeding, skin, fever and the things that go in small mouths."
+  },
+  "zh": {
+   "title": "家里有了宝宝",
+   "description": "喂养、皮肤、发烧，以及会被放进小嘴里的东西。"
+  }
+ },
+ {
+  "_id": "pregnancy",
+  "order": 2,
+  "icon": "care",
+  "topics": [
+   "fish-mercury",
+   "meat-eggs",
+   "herbal-supplements",
+   "medicines",
+   "cosmetics",
+   "furniture"
+  ],
+  "en": {
+   "title": "Pregnancy",
+   "description": "What crosses to the baby: mercury, raw eggs, herbs and medicines."
+  },
+  "zh": {
+   "title": "怀孕期间",
+   "description": "会影响到胎儿的：汞、生鸡蛋、草药和药物。"
+  }
+ },
+ {
+  "_id": "kitchen",
+  "order": 3,
+  "icon": "food",
+  "topics": [
+   "rice-metals",
+   "produce",
+   "aflatoxin",
+   "meat-eggs",
+   "fish-mercury",
+   "plastics-heat",
+   "cookware",
+   "water-purifiers"
+  ],
+  "en": {
+   "title": "Cooking at home",
+   "description": "From the rice pot to the containers you reheat in."
+  },
+  "zh": {
+   "title": "在家做饭",
+   "description": "从煮饭的方法到加热用的饭盒。"
+  }
+ },
+ {
+  "_id": "travel",
+  "order": 4,
+  "icon": "elec",
+  "topics": [
+   "power",
+   "sunscreen",
+   "repellents",
+   "masks",
+   "eyewear",
+   "medicines",
+   "nasal-rinse"
+  ],
+  "en": {
+   "title": "Travel & flights",
+   "description": "Power banks at the gate, sun and mosquitoes on arrival."
+  },
+  "zh": {
+   "title": "出行与坐飞机",
+   "description": "登机时的充电宝，到了目的地的阳光和蚊子。"
+  }
+ },
+ {
+  "_id": "winter",
+  "order": 5,
+  "icon": "elec",
+  "topics": [
+   "heaters",
+   "air-purifiers",
+   "masks",
+   "nasal-rinse",
+   "medicines",
+   "kids-fever"
+  ],
+  "en": {
+   "title": "Winter",
+   "description": "Heaters, blankets, closed windows and cold season."
+  },
+  "zh": {
+   "title": "冬天",
+   "description": "取暖器、电热毯、紧闭的门窗和感冒季。"
+  }
+ },
+ {
+  "_id": "summer",
+  "order": 6,
+  "icon": "care",
+  "topics": [
+   "sunscreen",
+   "repellents",
+   "eyewear",
+   "fish-mercury",
+   "produce"
+  ],
+  "en": {
+   "title": "Summer outdoors",
+   "description": "Sun, mosquitoes, glare and seafood season."
+  },
+  "zh": {
+   "title": "夏天户外",
+   "description": "阳光、蚊子、强光和吃海鲜的季节。"
+  }
+ },
+ {
+  "_id": "unwell",
+  "order": 7,
+  "icon": "drug",
+  "topics": [
+   "medicines",
+   "kids-fever",
+   "nasal-rinse",
+   "masks",
+   "herbal-supplements",
+   "label-codes"
+  ],
+  "en": {
+   "title": "Feeling unwell",
+   "description": "Doubled ingredients, children’s doses and what counts as a drug."
+  },
+  "zh": {
+   "title": "生病不舒服",
+   "description": "重复成分、儿童剂量，以及什么才算药。"
+  }
+ },
+ {
+  "_id": "daily-care",
+  "order": 8,
+  "icon": "care",
+  "topics": [
+   "toothpaste",
+   "cosmetics",
+   "sunscreen",
+   "nasal-rinse",
+   "eyewear"
+  ],
+  "en": {
+   "title": "Daily routine",
+   "description": "The bathroom shelf: toothpaste, skincare, lenses and rinses."
+  },
+  "zh": {
+   "title": "日常洗漱护理",
+   "description": "浴室架子上的牙膏、护肤品、隐形眼镜和洗鼻。"
+  }
+ },
+ {
+  "_id": "older-parents",
+  "order": 9,
+  "icon": "med",
+  "topics": [
+   "medicines",
+   "herbal-supplements",
+   "heaters",
+   "meat-eggs",
+   "masks",
+   "label-codes"
+  ],
+  "en": {
+   "title": "Caring for older parents",
+   "description": "Medicines that overlap, “health” products and winter safety."
+  },
+  "zh": {
+   "title": "照顾长辈",
+   "description": "重叠的药物、“保健”产品和冬季安全。"
+  }
+ },
+ {
+  "_id": "pets-home",
+  "order": 10,
+  "icon": "pets",
+  "topics": [
+   "pet-food",
+   "meat-eggs",
+   "heaters"
+  ],
+  "en": {
+   "title": "Living with pets",
+   "description": "Complete diets, toxic foods and raw-feeding hygiene."
+  },
+  "zh": {
+   "title": "家有宠物",
+   "description": "全价粮、有毒的食物和生食卫生。"
+  }
+ }
+]

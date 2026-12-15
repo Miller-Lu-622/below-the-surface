@@ -1,0 +1,70 @@
+import { Fragment, useEffect, type CSSProperties, type ReactNode, type Ref } from 'react';
+import { Link, type LinkProps } from 'react-router';
+import icons from '../icons.json';
+import { useT } from '../i18n';
+
+const IC = icons as Record<string, string>;
+
+/** Internal link that animates the route change with the View Transitions API. */
+export const L = ({ ref, ...p }: LinkProps & { ref?: Ref<HTMLAnchorElement> }) => <Link viewTransition ref={ref} {...p} />;
+
+export const vt = (name?: string): CSSProperties | undefined => (name ? { viewTransitionName: name } : undefined);
+
+export function Icon({ name, vtName }: { name: string; vtName?: string }) {
+  return (
+    <span className="ic" style={vt(vtName)}>
+      <svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: IC[name] ?? '' }} />
+    </span>
+  );
+}
+
+export function Tile({ name, size, vtName }: { name: string; size?: 'sm' | 'lg'; vtName?: string }) {
+  return <span className={`tile${size ? ` ${size}` : ''}`}><Icon name={name} vtName={vtName} /></span>;
+}
+
+/** `**bold**` is the only markup the content uses. */
+export function Md({ text }: { text: string }) {
+  return <>{text.split(/\*\*(.+?)\*\*/g).map((part, i) => (i % 2 ? <b key={i}>{part}</b> : <Fragment key={i}>{part}</Fragment>))}</>;
+}
+
+/** Index for the staggered entrance animation (.st > *). */
+export const st = (i: number) => ({ '--i': Math.min(i, 14) }) as CSSProperties;
+
+export function Crumbs({ trail }: { trail: [string, string?][] }) {
+  const t = useT();
+  return (
+    <nav className="crumbs" aria-label="Breadcrumb">
+      <L to="/">{t.home}</L>
+      {trail.map(([label, to], i) => (
+        <Fragment key={i}><span>/</span>{to ? <L to={to}>{label}</L> : <span>{label}</span>}</Fragment>
+      ))}
+    </nav>
+  );
+}
+
+export function useTitle(title?: string) {
+  const t = useT();
+  useEffect(() => { document.title = title ? `${title} · ${t.brand}` : t.brand; }, [title, t.brand]);
+}
+
+export const Tail = () => <div className="tail" aria-hidden="true" />;
+
+export function Band({ className = '', children, ...rest }: { className?: string; children: ReactNode; id?: string; style?: CSSProperties }) {
+  return <section className={`band ${className}`} {...rest}><div className="wrap">{children}</div></section>;
+}
+
+export function Loading() {
+  return <Band className="zs"><p className="mute" aria-live="polite">…</p></Band>;
+}
+
+export function Problem({ error }: { error: unknown }) {
+  const t = useT();
+  const status = (error as { status?: number })?.status;
+  return (
+    <Band className="zs">
+      <h1>{status === 404 ? '404' : ':('}</h1>
+      <p className="lede">{status === 404 ? t.none : String((error as Error)?.message ?? error)}</p>
+      <p><L className="btn" to="/">{t.home}</L></p>
+    </Band>
+  );
+}
