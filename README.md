@@ -1,22 +1,28 @@
-# 小字 · The Fine Print
+# The Fine Print · 小字
 
-日常用品里被忽略的隐藏信息科普：每篇讲清一件容易被忽略的事，给出结论、一张图、原理、该怎么做和官方来源。中英双语。
+The hidden precautions and the standards to look for in everyday products. English by default, with a Chinese switch.
 
-Bilingual (Chinese / English) explainers on what everyday products don't tell you up front: conclusion first, one technical figure, the mechanism, concrete steps and official sources.
+日常用品里隐藏的注意事项和要认准的标准。默认英文，可切换中文。
 
-## Articles
+## Structure
 
-- 洗鼻用的水 / Water for nasal rinsing
-- 大米里的镉和无机砷 / Cadmium and arsenic in rice
-- 包装字号与监管级别 / What Chinese label codes mean
-- 黄曲霉毒素 / Aflatoxin
-- 鱼越大，汞越多 / Mercury in fish
-- 塑料编号与加热 / Which plastics can be heated
+- **Home**: seven product categories, each with example topics
+- **Category**: its topics, with the key standards as chips
+- **Topic**: bottom line → standards to look for (mark, meaning, where to verify) → figure → hidden precautions → why → sources
+- **Standards index**: every mark, code and standard on the site, searchable
+
+Categories: Food · Baby & kids · Personal care · Home & kitchen · Electrical · Medical supplies · Medicines & supplements (21 topics).
 
 ## Build
 
-A single dependency-free `index.html`: vanilla HTML, CSS and JavaScript, hash routing, language switch remembered in `localStorage`, light and dark themes, figures drawn in HTML/CSS/SVG. Articles live in the `A` array; figures in `FIG`.
+One dependency-free `index.html`: vanilla HTML, CSS and JavaScript.
 
-Open `index.html` in a browser, or serve the folder with any static host.
+- Hash routing (`#food`, `#rice-metals`, `#standards`)
+- View Transitions API with shared-element morphs between category cards, headers and topic titles; falls back to instant swaps
+- Scroll-driven reading progress bar (`animation-timeline: scroll()`), staggered entrances, animated figure bars
+- Light and dark themes via `light-dark()`, `prefers-reduced-motion` respected
+- Content lives in data arrays: `CATS` (categories), `TP` (topics), `FIG` (figures), `T` (UI strings)
 
-> 科普整理，不替代医生、药师或检测机构的意见。For general education only.
+Adding a topic: append an object to `TP` with `en` and `zh` blocks, then a line in `LOG`.
+
+> For general education only; not a substitute for professional advice. 科普整理，不替代专业意见。
