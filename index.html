@@ -53,8 +53,10 @@ button,input{font:inherit;color:inherit}
 
 /* depth zones: each band continues the previous colour */
 .z0{background:linear-gradient(180deg,#ffffff 0%,var(--ice) 100%)}
-.z1{background:linear-gradient(180deg,var(--foam) 0%,#b8dce8 100%)}
-.z2{background:linear-gradient(180deg,#b8dce8 0%,var(--reef) 100%)}
+.zf{background:linear-gradient(180deg,var(--foam) 0%,#c6e3ec 100%)}
+.z1{background:linear-gradient(180deg,#c6e3ec 0%,#b8dce8 100%)}
+.z1b{background:linear-gradient(180deg,#b8dce8 0%,#a3d0df 100%)}
+.z2{background:linear-gradient(180deg,#a3d0df 0%,var(--reef) 100%)}
 .z3{background:linear-gradient(180deg,var(--reef) 0%,var(--deep) 55%,#0b2333 100%);color:#e8f3f7}
 .z3 h2{color:#fff}.z3 .head p,.z3 .mute{color:#a9c6d3}
 .zs{background:linear-gradient(180deg,#ffffff 0%,var(--ice) 70%,var(--foam) 100%)}
@@ -77,7 +79,7 @@ button,input{font:inherit;color:inherit}
 .lang{display:flex;padding:3px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.8);flex:none}
 .lang button{min-width:46px;min-height:38px;border:0;border-radius:999px;background:none;cursor:pointer;font-weight:600;font-size:14px;color:var(--mute)}
 .lang button[aria-pressed=true]{background:var(--ink);color:#fff}
-@media(max-width:660px){.navl{display:none}}
+@media(max-width:1020px){.navl{display:none}}
 .prog{position:fixed;top:64px;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--shoal),var(--acc),var(--hot));transform-origin:0 50%;transform:scaleX(0);z-index:11;pointer-events:none}
 @supports (animation-timeline:scroll()){.prog.on{animation:prog linear both;animation-timeline:scroll(root)}}
 @keyframes prog{to{transform:scaleX(1)}}
@@ -316,6 +318,58 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}.snow{display:none}}
 @media(min-width:1180px){.band,.top,.above,.below,footer{padding-right:max(5vw,132px)}.berg{right:max(5vw,132px)}}
 .gauge{opacity:0;transition:opacity .5s}.gauge.on{opacity:1}
+
+.find{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px;margin-top:18px}
+.ftile{display:flex;flex-direction:column;gap:6px;padding:22px;border-radius:var(--r);text-decoration:none;color:var(--ink);transition:transform .45s var(--ease),box-shadow .45s var(--ease),background .3s}
+.ftile:hover{transform:translateY(-5px);box-shadow:var(--sh2);background:rgba(255,255,255,.95)}
+.ftile b{font-family:var(--serif);font-weight:400;font-size:27px;line-height:1.1;margin-top:8px}
+:lang(zh) .ftile b{font-weight:600;font-size:20px}
+.ftile span{color:var(--mute);font-size:14.5px}
+.spill{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:0 16px 0 24px;border-radius:999px;cursor:pointer;text-align:start;font-size:16.5px;color:var(--mute);transition:box-shadow .3s}
+.spill:hover{box-shadow:var(--sh2)}
+.spill .ic{width:22px;height:22px;color:var(--acc);flex:none}
+.spill>span:not(.ic){flex:1}
+kbd{font-family:var(--mono);font-size:12.5px;padding:3px 9px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--mute);flex:none}
+.sbtn{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 8px 0 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.8);cursor:pointer;color:var(--mute);font-size:14px;flex:none}
+.sbtn .ic{width:18px;height:18px}
+.sbtn:hover{color:var(--ink);border-color:#b9d6e1}
+@media(max-width:560px){.sbtn span:not(.ic),.sbtn kbd{display:none}.sbtn{padding:0 13px}}
+@media(max-width:480px){.top .wrap{gap:10px}.brand{font-size:19px;gap:8px}:lang(zh) .brand{font-size:18px}.brand svg{width:26px;height:26px}.lang button{min-width:42px}}
+.scards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px}
+.scard{display:flex;flex-direction:column;gap:10px;padding:24px 24px 20px;border-radius:var(--r);text-decoration:none;color:var(--ink);transition:transform .45s var(--ease),box-shadow .45s var(--ease),background .3s}
+.scard:hover{transform:translateY(-5px);box-shadow:var(--sh2);background:rgba(255,255,255,.95)}
+.scard:hover .go{gap:12px}
+.scard h3{font-size:27px}
+:lang(zh) .scard h3{font-size:21px}
+.scard p{color:var(--mute);font-size:15px}
+.scard .n{font-family:var(--mono);font-size:13px;color:var(--mute)}
+.fld{display:inline-block;font-size:13px;font-weight:600;color:var(--acc);margin-bottom:6px}
+.azn{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.azn a{display:grid;place-items:center;min-width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.8);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600;font-family:var(--mono);font-size:14px;transition:background .2s,color .2s}
+.azn a:hover{background:var(--ink);color:#fff}
+.azg{margin-top:36px;scroll-margin-top:90px}
+.azg h3{font-size:38px;margin-bottom:12px;color:var(--deep)}
+.things{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.thing{display:flex;flex-direction:column;padding:14px 18px;border-radius:14px;text-decoration:none;color:var(--ink);transition:transform .3s var(--ease),box-shadow .3s}
+.thing:hover{transform:translateY(-2px);box-shadow:var(--sh2)}
+.thing b{font-weight:600;font-size:16px}
+.thing span{font-size:13.5px;color:var(--mute);line-height:1.4;margin-top:2px}
+.pal{position:fixed;inset:0;z-index:50;background:rgba(7,19,28,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;justify-content:center;align-items:flex-start;padding:min(12vh,120px) 16px 16px;animation:fade .2s ease both}
+.palbox{width:min(680px,100%);max-height:min(74vh,640px);display:flex;flex-direction:column;background:#fff;border-radius:24px;box-shadow:0 40px 80px -30px rgba(7,19,28,.6);overflow:hidden;animation:pop .35s var(--ease) both}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{opacity:0;transform:translateY(-10px) scale(.98)}}
+.palin{display:flex;align-items:center;gap:12px;padding:0 16px 0 20px;border-bottom:1px solid var(--line)}
+.palin .ic{width:22px;height:22px;color:var(--acc);flex:none}
+.palin input{flex:1;min-height:64px;border:0;outline:0;font-size:18px;background:none}
+.palin input:focus-visible{outline:none}
+.palres{overflow-y:auto;padding:6px 10px 12px}
+.pg>b{display:block;font-size:13px;color:var(--mute);font-weight:600;padding:12px 12px 6px}
+.pr{display:flex;flex-direction:column;padding:10px 12px;border-radius:12px;text-decoration:none;color:var(--ink)}
+.pr[aria-selected=true],.pr:hover{background:var(--accs)}
+.pl{font-weight:600}
+.ps{font-size:13.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pnone{padding:24px 12px;color:var(--mute)}
+.palfoot{padding:11px 20px;border-top:1px solid var(--line);font-size:13px;color:var(--mute);background:var(--paper)}
 .tail{height:clamp(90px,12vw,170px);background:linear-gradient(180deg,#8fc2d4 0%,var(--reef) 35%,#0b2333 100%)}
 .above .wrap,.below .wrap{position:relative;z-index:4}
 </style>
@@ -328,11 +382,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="#0b1a26"/><path d="M9 13l4-5 3 3 2-2 3 4z" fill="#fff"/><path d="M5 14.5h20" stroke="#9fcfdf" stroke-width="1.4"/><path d="M8.5 15.5l3.5 8 6 1.5 4-6.5-1-3z" fill="#4f8fab"/></svg>
    <span data-i="brand">Below the Surface</span>
   </a>
-  <nav class="navl" aria-label="Site"><a href="#" id="n-home" data-i="navA">Fields</a><a href="#standards" id="n-std" data-i="navB">Standards index</a></nav>
+  <nav class="navl" aria-label="Site"><a href="#" id="n-home" data-i="navA">Fields</a><a href="#situations" id="n-sit" data-i="navS">Situations</a><a href="#things" id="n-thg" data-i="navT">Things A–Z</a><a href="#standards" id="n-std" data-i="navB">Standards</a></nav>
+  <button type="button" class="sbtn" id="sbtn" aria-label="Search"><span class="ic"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><span data-i="sTxt">Search</span><kbd>⌘K</kbd></button>
   <div class="lang" role="group" aria-label="Language"><button type="button" id="l-en" data-l="en" aria-pressed="true">EN</button><button type="button" id="l-zh" data-l="zh" aria-pressed="false">中</button></div>
  </div>
 </header>
 <div class="prog" id="prog"></div>
+<div class="pal" id="pal" hidden role="dialog" aria-modal="true" aria-label="Search"><div class="palbox"><div class="palin"><span class="ic"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><input id="pq" type="search" autocomplete="off" aria-label="Search" aria-controls="pres"><kbd>Esc</kbd></div><div class="palres" id="pres" role="listbox"></div><div class="palfoot" id="phint"></div></div></div>
 <div class="gauge" id="gauge" aria-hidden="true"><div class="col"><div class="mk" id="mk"><span class="val" id="gv">0 m</span></div></div></div>
 <main id="view"><section class="band"><div class="wrap"><h1>Below the Surface</h1><p class="lede">The information every industry knows and rarely puts up front.</p></div></section></main>
 <footer><div class="wrap"><span data-i="disc">For general education; not a substitute for a doctor, pharmacist or testing lab. Standards change; the latest official text prevails.</span><span><span data-i="foot">Designed and built by Miller-Lu-622</span> · <a href="https://github.com/Miller-Lu-622/below-the-surface">GitHub</a> · <a href="classic/" data-i="classic">Classic design</a></span></div></footer>
@@ -341,7 +397,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 {
 /* ================= UI strings ================= */
 const T={
-en:{brand:'Below the Surface',navA:'Fields',navB:'Standards index',kick:'Hidden information, field by field',
+en:{brand:'Below the Surface',navA:'Fields',navB:'Standards',navS:'Situations',navT:'Things A–Z',sTxt:'Search',sPh:'Search a thing, a situation or a standard…',hint:'↑ ↓ to move · Enter to open · Esc to close',findH:'Find it your way',findP:'Start from a field, a moment in your life, a single thing, or the number printed on it.',find:[['grid','By field','Eight fields, from food to pets','#fields'],['compass','By situation','Moving house, a new baby, winter, travel…','#situations'],['tag','By thing','Rice, power banks, contact lenses, honey…','#things'],['seal','By standard','3C, GB 4806, UV400, CADR…','#standards']],sitH:'Situations',sitP:'Start from what’s happening in your life. Each situation gathers the topics that matter for it.',sitOpen:'See topics',thgH:'Things A–Z',thgP:'Every thing covered on this site, from albacore to xylitol. Pick one to jump to the topic that covers it.',thgF:'Filter things, e.g. rice, battery, lenses',noRes:'Nothing found. Try a simpler word.',g_thing:'Things',g_scene:'Situations',g_topic:'Topics',g_field:'Fields',g_std:'Standards',kick:'Hidden information, field by field',
 h1:'What every industry knows, and rarely says',
 lede:'Every field has its fine print: the standards things are held to, the approval tier behind a label, the hazard sitting under the obvious one. This is a field guide to what lies below the surface.',
 st:['fields','topics','standards & marks'],browse:'Explore the fields',stdIdx:'Standards index',
@@ -354,7 +410,7 @@ stdH:'Standards & marks',hidH:'Below the surface',whyH:'How it works',srcH:'Sour
 inCat:'More in this field',prev:'Previous',next:'Next',over:'most overlooked',
 idxH:'Standards index',idxP:'Every mark, code and standard on this site, grouped by field. Search by number or keyword.',search:'Search standards, e.g. 3C, GB 4806, UV400, CADR',none:'No match. Try another number or word.',
 topicCol:'Topic',disc:'For general education; not a substitute for a doctor, pharmacist or testing lab. Standards change; the latest official text prevails.',foot:'Designed and built by Miller-Lu-622',classic:'Classic design'},
-zh:{brand:'水面之下',navA:'领域',navB:'标准索引',kick:'各行各业的隐藏信息',
+zh:{brand:'水面之下',navA:'领域',navB:'标准',navS:'场景',navT:'物品索引',sTxt:'搜索',sPh:'搜索一样东西、一个场景或一条标准…',hint:'↑ ↓ 选择 · 回车打开 · Esc 关闭',findH:'换个方式找',findP:'可以从领域、生活里的某个场景、一样具体的东西，或者它上面印着的编号开始。',find:[['grid','按领域','从食品到宠物的八个领域','#fields'],['compass','按场景','搬家、有了宝宝、冬天、出行…','#situations'],['tag','按物品','大米、充电宝、隐形眼镜、蜂蜜…','#things'],['seal','按标准','3C、GB 4806、UV400、CADR…','#standards']],sitH:'场景',sitP:'从你生活里正在发生的事开始，每个场景汇集了与它相关的主题。',sitOpen:'查看主题',thgH:'物品索引',thgP:'本站涉及的所有东西，按字母排列。点一样东西，直接跳到讲它的主题。',thgF:'筛选物品，例如 大米、电池、隐形眼镜',noRes:'没有找到，换个更简单的词试试。',g_thing:'物品',g_scene:'场景',g_topic:'主题',g_field:'领域',g_std:'标准',kick:'各行各业的隐藏信息',
 h1:'每个行业都知道、却很少明说的事',
 lede:'每个领域都有自己的“小字”：东西要符合的标准、标签背后的审批级别、显而易见的风险下面藏着的那一个。这里是一份关于水面之下的领域指南。',
 st:['个领域','个主题','条标准与标识'],browse:'进入各个领域',stdIdx:'标准索引',
@@ -371,6 +427,11 @@ topicCol:'主题',disc:'科普整理，不替代医生、药师或检测机构�
 
 /* ================= fields ================= */
 const IC={
+grid:'<rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/>',
+compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+tag:'<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/>',
+seal:'<circle cx="12" cy="10" r="6"/><path d="M9 15l-1.5 6L12 19l4.5 2L15 15"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
 food:'<path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 7.5c0-2 2-2 2-4.5M13 7.5c0-2 2-2 2-4.5"/>',
 baby:'<path d="M9 2h6M10 2v3L8 8v12a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V8l-2-3V2"/><path d="M8 12h8M8 16h8"/>',
 care:'<path d="M12 3c3 4.5 6 7.5 6 11.5a6 6 0 0 1-12 0C6 10.5 9 7.5 12 3z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/>',
@@ -692,7 +753,7 @@ src:[['Fire and Emergency New Zealand: Heaters and electric blankets','新西兰
 
 ];
 
-const LOG=[['2026-12-15','v4: ocean-depth redesign: full-bleed iceberg scene, depth gauge, glass cards; bright design kept at /classic/','第四版：深海主题重设计——整幅冰山场景、深度计、玻璃卡片；明亮版保留在 /classic/'],['2026-12-15','v3: renamed Below the Surface; bright redesign; new Pets field; 7 new topics','第三版：更名“水面之下”；明亮风格重设计；新增宠物领域和 7 个主题'],['2026-12-15','v2: categories, standards index, page transitions; English default','第二版：按领域组织、标准索引、页面过渡；默认英文'],['2026-12-15','v1: six explainers, bilingual','第一版：6 篇双语科普']];
+const LOG=[['2026-12-15','v5: find by situation (11 situations), by thing (Things A–Z, 117 things) and a global search palette (⌘K or /)','第五版：按场景找（11 个场景）、按物品找（物品索引，117 样东西）和全局搜索（⌘K 或 /）'],['2026-12-15','v4: ocean-depth redesign: full-bleed iceberg scene, depth gauge, glass cards; bright design kept at /classic/','第四版：深海主题重设计——整幅冰山场景、深度计、玻璃卡片；明亮版保留在 /classic/'],['2026-12-15','v3: renamed Below the Surface; bright redesign; new Pets field; 7 new topics','第三版：更名“水面之下”；明亮风格重设计；新增宠物领域和 7 个主题'],['2026-12-15','v2: categories, standards index, page transitions; English default','第二版：按领域组织、标准索引、页面过渡；默认英文'],['2026-12-15','v1: six explainers, bilingual','第一版：6 篇双语科普']];
 
 /* ================= render ================= */
 const $=id=>document.getElementById(id);
@@ -742,17 +803,19 @@ function home(){
   <div class="above" id="above"><div class="wrap"><div class="txt"><p class="kicker">${esc(d.kick)}</p><h1>${esc(d.h1)}</h1><p class="lede">${esc(d.lede)}</p></div></div></div>
   <div class="below"><div class="wrap"><div class="txt">
    <div class="stats" id="stats">${[[CATS.length,''],[TP.length,''],[allStd(),'r']].map((s,i)=>`<div><b class="${s[1]}" data-n="${s[0]}">${s[0]}</b><span>${esc(d.st[i])}</span></div>`).join('')}</div>
-   <div class="cta"><a class="btn" href="#fields">${esc(d.browse)} <span aria-hidden="true">↓</span></a><a class="btn ghost" href="#standards">${esc(d.stdIdx)}</a></div></div></div></div>
+   <div class="cta"><a class="btn" href="#find">${esc(d.browse)} <span aria-hidden="true">↓</span></a><a class="btn ghost" href="#standards">${esc(d.stdIdx)}</a></div></div></div></div>
   <div class="rays"></div><div class="caus">${causSvg()}</div><div class="wl">${waveSvg()}</div>
   ${berg()}
  </section>
+ <section class="band zf" id="find"><div class="rays" style="opacity:.5"></div><div class="wrap"><div class="head"><h2>${esc(d.findH)}</h2><p>${esc(d.findP)}</p></div><button type="button" class="spill glass" data-open-search>${icon('search')}<span>${esc(d.sPh)}</span><kbd>⌘K</kbd></button><div class="find st" id="findg">${d.find.map(f=>`<a class="ftile glass" href="${f[3]}">${tile(f[0],'','sm')}<b>${esc(f[1])}</b><span>${esc(f[2])}</span></a>`).join('')}</div></div></section>
  <section class="band z1" id="fields"><div class="rays" style="opacity:.6"></div><div class="wrap"><div class="head"><h2>${esc(d.fieldsH)}</h2><p>${esc(d.fieldsP)}</p></div>
   <div class="cats st" id="cats">${CATS.map(c=>{const ts=inCat(c.id);return `<a class="cat glass" href="#${c.id}"><div class="row1">${tile(c.id,'ic-'+c.id)}<span class="n">${ts.length} ${esc(d.topics)}</span></div><h3 style="view-transition-name:ct-${c.id}">${esc(c[L][0])}</h3><p>${esc(c[L][1])}</p><ul class="eg">${ts.slice(0,3).map(t=>`<li>${esc(t[L].t)}<small>${esc((t[L].hid.find(h=>h[2])||t[L].hid[0])[0])}</small></li>`).join('')}</ul><span class="go">${esc(d.explore)} <span aria-hidden="true">→</span></span></a>`}).join('')}</div></div></section>
+ <section class="band z1b" id="sit"><div class="wrap"><div class="head"><h2>${esc(d.sitH)}</h2><p>${esc(d.sitP)}</p></div><div class="scards st" id="hsc">${SC.map(scCard).join('')}</div></div></section>
  <section class="band z2"><div class="wrap"><div class="head"><h2>${esc(d.newH)}</h2></div>
   <div class="newg st" id="fresh">${fresh.map(t=>`<a class="nw glass" href="#${t.id}"><span class="f">${tile(t.c,'','sm')}${esc(catOf(t.c)[L][0])}</span><h3>${esc(t[L].t)}</h3><p>${esc(t[L].s)}</p></a>`).join('')}</div></div></section>
  <section class="band z3"><div class="snow" id="snow"></div><div class="wrap two"><div><h2>${esc(d.methH)}</h2><ul class="method">${d.meth.map(m=>`<li class="dglass"><b>${esc(m[0])}</b><span>${esc(m[1])}</span></li>`).join('')}</ul></div>
   <div><h2>${esc(d.logH)}</h2><ul class="log">${LOG.map(r=>`<li><time>${r[0]}</time><span>${esc(L==='zh'?r[2]:r[1])}</span></li>`).join('')}</ul></div></div></section>`;
- stagger($('cats'));stagger($('fresh'));snow($('snow'));
+ stagger($('cats'));stagger($('fresh'));stagger($('findg'));stagger($('hsc'));snow($('snow'));
  const sc=$('scene'),ab=$('above');const setWl=()=>sc.style.setProperty('--wl',ab.offsetHeight+'px');setWl();new ResizeObserver(setWl).observe(ab);
  if(!reduced)document.querySelectorAll('#stats b').forEach(b=>{const n=+b.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1100);b.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
  document.title=L==='zh'?'水面之下 Below the Surface':'Below the Surface';
@@ -817,6 +880,143 @@ function gauge(){
 addEventListener('scroll',()=>{if(!gq){gq=true;requestAnimationFrame(gauge)}},{passive:true});
 addEventListener('resize',()=>requestAnimationFrame(gauge));
 
+/* ================= things (keywords per topic) ================= */
+const KW={
+'rice-metals':{en:['Rice','Brown rice','Baby rice cereal','Rice cakes'],zh:['大米','糙米','婴儿米粉','米饼']},
+'produce':{en:['Spinach','Lettuce','Apples','Potatoes','Pickles','Organic vegetables'],zh:['菠菜','生菜','苹果','土豆','腌菜','有机蔬菜']},
+'aflatoxin':{en:['Peanuts','Peanut oil','Nuts','Corn','Wooden chopping board','Chopsticks'],zh:['花生','花生油','坚果','玉米','竹木砧板','筷子']},
+'fish-mercury':{en:['Tuna','Swordfish','Salmon','Shellfish','Sashimi'],zh:['金枪鱼','剑鱼','三文鱼','贝类','生鱼片']},
+'honey-tea':{en:['Honey','Mānuka honey','Pu-erh tea','Tea leaves'],zh:['蜂蜜','麦卢卡蜂蜜','普洱茶','茶叶']},
+'meat-eggs':{en:['Eggs','Pork','Chicken','Liver','Offal','Frozen meat'],zh:['鸡蛋','猪肉','鸡肉','猪肝','内脏','冻肉']},
+'eczema-creams':{en:['Eczema cream','Baby rash cream','Antibacterial cream'],zh:['湿疹膏','宝宝湿疹霜','抑菌膏']},
+'baby-gear':{en:['Baby bottle','Infant formula','Button battery','Car seat','Toys','Drawstrings'],zh:['奶瓶','婴儿奶粉','纽扣电池','安全座椅','玩具','抽绳']},
+'cosmetics':{en:['Whitening cream','Face mask (sheet)','Hair dye','Anti-hair-loss shampoo'],zh:['美白霜','面膜','染发剂','防脱洗发水']},
+'sunscreen':{en:['Sunscreen','UV clothing','SPF makeup'],zh:['防晒霜','防晒衣','带 SPF 的粉底']},
+'toothpaste':{en:['Toothpaste','Kids’ toothpaste','Whitening toothpaste'],zh:['牙膏','儿童牙膏','美白牙膏']},
+'repellents':{en:['Mosquito repellent','DEET','Picaridin','Mosquito wristband'],zh:['驱蚊液','避蚊胺','派卡瑞丁','驱蚊手环']},
+'plastics-heat':{en:['Microwave container','Takeaway box','Cling film','Plastic water bottle'],zh:['微波饭盒','外卖盒','保鲜膜','塑料水瓶']},
+'cookware':{en:['Non-stick pan','Melamine bowl','Ceramic bowl','Stainless steel pot','Aluminium pot'],zh:['不粘锅','密胺碗','陶瓷碗','不锈钢锅','铝锅']},
+'furniture':{en:['Wardrobe','Flooring','Particle board','Formaldehyde'],zh:['衣柜','地板','人造板','甲醛']},
+'textiles':{en:['New clothes','Bedding','Non-iron shirt','Baby clothes'],zh:['新衣服','床品','免烫衬衫','婴儿衣服']},
+'power':{en:['Power bank','Power strip','E-bike battery','Phone charger'],zh:['充电宝','插线板','电动车电池','充电器']},
+'water-purifiers':{en:['Water filter','Reverse osmosis','Filter cartridge'],zh:['净水器','反渗透','滤芯']},
+'air-purifiers':{en:['Air purifier','HEPA filter','Ionizer'],zh:['空气净化器','HEPA 滤网','负离子']},
+'heaters':{en:['Electric blanket','Space heater','Gas heater'],zh:['电热毯','取暖器','燃气取暖器']},
+'nasal-rinse':{en:['Nasal rinse','Saline','Neti pot'],zh:['洗鼻盐','生理盐水','洗鼻壶']},
+'eyewear':{en:['Contact lenses','Coloured lenses','Lens solution','Sunglasses','Blue-light glasses'],zh:['隐形眼镜','美瞳','护理液','太阳镜','防蓝光眼镜']},
+'masks':{en:['Face mask','KN95','N95','Surgical mask'],zh:['口罩','KN95','N95','医用外科口罩']},
+'label-codes':{en:['Approval number','Health food','Disinfectant products'],zh:['批准文号','保健食品','消字号产品']},
+'medicines':{en:['Cold medicine','Paracetamol','Imported medicine','OTC medicine'],zh:['感冒药','对乙酰氨基酚','代购药','非处方药']},
+'herbal-supplements':{en:['Herbal medicine','Slimming pills','Supplements','St John’s wort'],zh:['中药材','减肥药','保健品','圣约翰草']},
+'kids-fever':{en:['Ibuprofen drops','Paracetamol syrup','Children’s fever medicine','Aspirin'],zh:['布洛芬滴剂','对乙酰氨基酚混悬液','儿童退烧药','阿司匹林']},
+'pet-food':{en:['Dog food','Cat food','Pet treats','Xylitol','Lilies','Grapes'],zh:['狗粮','猫粮','宠物零食','木糖醇','百合','葡萄']}
+};
+
+/* ================= situations ================= */
+const SC=[
+{id:'new-home',ic:'house',t:['furniture','textiles','air-purifiers','water-purifiers','plastics-heat','cookware','heaters','power'],en:['Moving into a new home','Renovation, furniture and the air you’ll breathe for years.'],zh:['搬进新家','装修、家具，以及你要呼吸好几年的空气。']},
+{id:'new-baby',ic:'baby',t:['baby-gear','eczema-creams','kids-fever','rice-metals','toothpaste','textiles','honey-tea','plastics-heat'],en:['A new baby','Feeding, skin, fever and the things that go in small mouths.'],zh:['家里有了宝宝','喂养、皮肤、发烧，以及会被放进小嘴里的东西。']},
+{id:'pregnancy',ic:'care',t:['fish-mercury','meat-eggs','herbal-supplements','medicines','cosmetics','furniture'],en:['Pregnancy','What crosses to the baby: mercury, raw eggs, herbs and medicines.'],zh:['怀孕期间','会影响到胎儿的：汞、生鸡蛋、草药和药物。']},
+{id:'kitchen',ic:'food',t:['rice-metals','produce','aflatoxin','meat-eggs','fish-mercury','plastics-heat','cookware','water-purifiers'],en:['Cooking at home','From the rice pot to the containers you reheat in.'],zh:['在家做饭','从煮饭的方法到加热用的饭盒。']},
+{id:'travel',ic:'elec',t:['power','sunscreen','repellents','masks','eyewear','medicines','nasal-rinse'],en:['Travel & flights','Power banks at the gate, sun and mosquitoes on arrival.'],zh:['出行与坐飞机','登机时的充电宝，到了目的地的阳光和蚊子。']},
+{id:'winter',ic:'elec',t:['heaters','air-purifiers','masks','nasal-rinse','medicines','kids-fever'],en:['Winter','Heaters, blankets, closed windows and cold season.'],zh:['冬天','取暖器、电热毯、紧闭的门窗和感冒季。']},
+{id:'summer',ic:'care',t:['sunscreen','repellents','eyewear','fish-mercury','produce'],en:['Summer outdoors','Sun, mosquitoes, glare and seafood season.'],zh:['夏天户外','阳光、蚊子、强光和吃海鲜的季节。']},
+{id:'unwell',ic:'drug',t:['medicines','kids-fever','nasal-rinse','masks','herbal-supplements','label-codes'],en:['Feeling unwell','Doubled ingredients, children’s doses and what counts as a drug.'],zh:['生病不舒服','重复成分、儿童剂量，以及什么才算药。']},
+{id:'daily-care',ic:'care',t:['toothpaste','cosmetics','sunscreen','nasal-rinse','eyewear'],en:['Daily routine','The bathroom shelf: toothpaste, skincare, lenses and rinses.'],zh:['日常洗漱护理','浴室架子上的牙膏、护肤品、隐形眼镜和洗鼻。']},
+{id:'older-parents',ic:'med',t:['medicines','herbal-supplements','heaters','meat-eggs','masks','label-codes'],en:['Caring for older parents','Medicines that overlap, “health” products and winter safety.'],zh:['照顾长辈','重叠的药物、“保健”产品和冬季安全。']},
+{id:'pets-home',ic:'pets',t:['pet-food','meat-eggs','heaters'],en:['Living with pets','Complete diets, toxic foods and raw-feeding hygiene.'],zh:['家有宠物','全价粮、有毒的食物和生食卫生。']}
+];
+const scOf=id=>SC.find(s=>s.id===id);
+const tpOf=id=>TP.find(t=>t.id===id);
+
+/* ================= situations views ================= */
+function situations(){
+ const d=T[L];
+ view.innerHTML=`<section class="band zs"><div class="wrap"><nav class="crumbs"><a href="#">${esc(d.home)}</a><span>/</span><span>${esc(d.sitH)}</span></nav><h1>${esc(d.sitH)}</h1><p class="lede">${esc(d.sitP)}</p></div></section>
+ <section class="band zr" style="padding-top:8px"><div class="rays" style="opacity:.6"></div><div class="wrap"><div class="scards st" id="scg">${SC.map(scCard).join('')}</div></div></section>${tail}`;
+ stagger($('scg'));
+ document.title=d.sitH+' · '+d.brand;
+}
+function scCard(s){
+ const d=T[L];
+ return `<a class="scard glass" href="#${s.id}"><div class="row1">${tile(s.ic,'','sm')}<span class="n">${s.t.length} ${esc(d.topics)}</span></div><h3 style="view-transition-name:sc-${s.id}">${esc(s[L][0])}</h3><p>${esc(s[L][1])}</p><ul class="eg">${s.t.slice(0,3).map(id=>`<li>${esc(tpOf(id)[L].t)}</li>`).join('')}</ul><span class="go">${esc(d.sitOpen)} <span aria-hidden="true">→</span></span></a>`;
+}
+function scene(s){
+ const d=T[L],ts=s.t.map(tpOf);
+ view.innerHTML=`<section class="band zs"><div class="wrap"><nav class="crumbs"><a href="#">${esc(d.home)}</a><span>/</span><a href="#situations">${esc(d.sitH)}</a></nav>
+  <div class="chead">${tile(s.ic,'','lg')}<div><h1 style="view-transition-name:sc-${s.id}">${esc(s[L][0])}</h1><p class="lede">${esc(s[L][1])}</p></div></div></div></section>
+ <section class="band zr"><div class="rays" style="opacity:.7"></div><div class="wrap"><div class="tlist st" id="tl">${ts.map(t=>{const x=t[L];return `<a class="trow glass" href="#${t.id}"><div><span class="fld">${esc(catOf(t.c)[L][0])}</span><h3 style="view-transition-name:tt-${t.id}">${esc(x.t)}</h3><p>${esc(x.s)}</p><div class="meta"><b>${x.hid.filter(h=>h[2]).length}</b> ${esc(d.over)} · ${esc(d.min.replace('{m}',mins(t)))}</div></div><div class="ticker">${x.std.slice(0,4).map(st=>`<span class="chip">${esc(st[0])}</span>`).join('')}</div><span class="arrow" aria-hidden="true">→</span></a>`}).join('')}</div></div></section>${tail}`;
+ stagger($('tl'));
+ document.title=s[L][0]+' · '+d.brand;
+}
+
+/* ================= things A–Z ================= */
+const PY='阿八嚓哒妸发旮哈讥咔垃痳拏噢妑七呥扨它穵夕丫帀',PYL='ABCDEFGHJKLMNOPQRSTWXYZ';
+let zhColl=null;try{zhColl=new Intl.Collator('zh-Hans-CN-u-co-pinyin')}catch(e){}
+function initial(w){
+ const c=w.trim()[0]||'#';
+ if(/[a-z]/i.test(c))return c.normalize('NFD')[0].toUpperCase();
+ if(/[0-9]/.test(c))return '#';
+ if(L==='zh'&&zhColl){let k=-1;for(let i=0;i<PY.length;i++)if(zhColl.compare(c,PY[i])>=0)k=i;return k<0?'#':PYL[k]}
+ return '#';
+}
+function allThings(){
+ const coll=L==='zh'&&zhColl?zhColl:new Intl.Collator('en');
+ return TP.flatMap(t=>(KW[t.id]?.[L]||[]).map(k=>({k,t}))).sort((a,b)=>coll.compare(a.k,b.k));
+}
+function things(){
+ const d=T[L];
+ view.innerHTML=`<section class="band zs"><div class="wrap"><nav class="crumbs"><a href="#">${esc(d.home)}</a><span>/</span><span>${esc(d.thgH)}</span></nav><h1>${esc(d.thgH)}</h1><p class="lede">${esc(d.thgP)}</p><div class="sbar" style="margin-top:28px"><input type="search" id="tq" placeholder="${esc(d.thgF)}" aria-label="${esc(d.thgF)}" autocomplete="off"></div><nav class="azn" id="azn" aria-label="A–Z"></nav></div></section>
+ <section class="band zr" style="padding-top:8px"><div class="wrap"><div id="tres"></div><p class="mute" id="tnone" hidden>${esc(d.noRes)}</p></div></section>${tail}`;
+ const all=allThings();
+ const draw=()=>{const q=$('tq').value.trim().toLowerCase();const list=all.filter(x=>!q||(x.k+' '+x.t[L].t).toLowerCase().includes(q));const groups={};list.forEach(x=>{const g=initial(x.k);(groups[g]=groups[g]||[]).push(x)});const keys=Object.keys(groups).sort((a,b)=>a==='#'?1:b==='#'?-1:a.localeCompare(b));
+  $('azn').innerHTML=keys.map(k=>`<a href="#things" data-az="${k}">${k}</a>`).join('');
+  $('tres').innerHTML=keys.map(k=>`<div class="azg" id="az-${k}"><h3>${k}</h3><div class="things">${groups[k].map(x=>`<a class="thing glass" href="#${x.t.id}"><b>${esc(x.k)}</b><span>${esc(x.t[L].t)}</span></a>`).join('')}</div></div>`).join('');
+  $('tnone').hidden=list.length>0};
+ $('tq').addEventListener('input',draw);
+ $('azn').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const el=$('az-'+a.dataset.az);if(el)el.scrollIntoView({behavior:reduced?'auto':'smooth'})});
+ draw();
+ document.title=d.thgH+' · '+d.brand;
+}
+
+/* ================= search palette ================= */
+function buildIdx(){
+ const r=[];
+ TP.forEach(t=>{const fld=catOf(t.c)[L][0];
+  r.push({g:'topic',l:t[L].t,s:fld,h:t.id,k:t[L].t+' '+t[L].s});
+  (KW[t.id]?.[L]||[]).forEach(k=>r.push({g:'thing',l:k,s:t[L].t,h:t.id,k:k}));
+  t[L].std.forEach(s=>r.push({g:'std',l:s[0],s:s[1],h:t.id,k:s[0]+' '+s[1]}))});
+ SC.forEach(s=>r.push({g:'scene',l:s[L][0],s:s[L][1],h:s.id,k:s[L][0]+' '+s[L][1]}));
+ CATS.forEach(c=>r.push({g:'field',l:c[L][0],s:c[L][1],h:c.id,k:c[L][0]+' '+c[L][1]}));
+ return r;
+}
+const GORD=['thing','scene','topic','field','std'];
+let pIdx=[],pAct=0,pLast=null;
+function pDraw(){
+ const d=T[L],q=$('pq').value.trim().toLowerCase();
+ let hits;
+ if(!q)hits=[...pIdx.filter(x=>x.g==='scene').slice(0,5),...pIdx.filter(x=>x.g==='thing').filter((x,i)=>i%5===0).slice(0,6)];
+ else hits=pIdx.map(x=>{const l=x.l.toLowerCase();const sc=l.startsWith(q)?0:l.includes(q)?1:x.k.toLowerCase().includes(q)?2:9;return [sc,x]}).filter(a=>a[0]<9).sort((a,b)=>a[0]-b[0]).map(a=>a[1]);
+ const seen=new Set();hits=hits.filter(x=>{const key=x.g+x.l+x.h;if(seen.has(key))return false;seen.add(key);return true});
+ const by={};hits.forEach(x=>{(by[x.g]=by[x.g]||[]).push(x)});
+ let n=0;const html=GORD.filter(g=>by[g]).map(g=>`<div class="pg"><b>${esc(d['g_'+g])}</b>${by[g].slice(0,g==='std'?4:6).map(x=>`<a class="pr" role="option" href="#${x.h}" data-n="${n++}"><span class="pl">${esc(x.l)}</span><span class="ps">${esc(x.s)}</span></a>`).join('')}</div>`).join('');
+ $('pres').innerHTML=html||`<p class="pnone">${esc(d.noRes)}</p>`;
+ pAct=0;pMark();
+}
+function pMark(){const it=[...document.querySelectorAll('#pres .pr')];it.forEach((a,i)=>a.setAttribute('aria-selected',i===pAct));const a=it[pAct];if(a)a.scrollIntoView({block:'nearest'})}
+function pOpen(){pLast=document.activeElement;pIdx=buildIdx();$('pq').placeholder=T[L].sPh;$('phint').textContent=T[L].hint;$('pal').hidden=false;document.body.style.overflow='hidden';$('pq').value='';pDraw();$('pq').focus()}
+function pClose(){$('pal').hidden=true;document.body.style.overflow='';if(pLast&&pLast.focus)pLast.focus()}
+$('sbtn').addEventListener('click',pOpen);
+$('pal').addEventListener('click',e=>{if(e.target.id==='pal')pClose();if(e.target.closest('.pr'))pClose()});
+$('pq').addEventListener('input',pDraw);
+$('pq').addEventListener('keydown',e=>{const it=document.querySelectorAll('#pres .pr');
+ if(e.key==='ArrowDown'){e.preventDefault();pAct=Math.min(it.length-1,pAct+1);pMark()}
+ else if(e.key==='ArrowUp'){e.preventDefault();pAct=Math.max(0,pAct-1);pMark()}
+ else if(e.key==='Enter'){e.preventDefault();const a=it[pAct];if(a){pClose();location.hash=a.getAttribute('href').slice(1)}}
+ else if(e.key==='Escape'){e.preventDefault();pClose()}});
+addEventListener('keydown',e=>{if($('pal').hidden===false)return;const tag=(e.target.tagName||'').toLowerCase();if(((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')||(e.key==='/'&&tag!=='input'&&tag!=='textarea')){e.preventDefault();pOpen()}});
+document.addEventListener('click',e=>{if(e.target.closest('[data-open-search]')){e.preventDefault();pOpen()}});
+
 function chrome(){
  const d=T[L];
  document.documentElement.lang=L==='zh'?'zh-CN':'en';
@@ -826,12 +1026,14 @@ function chrome(){
 
 function render(keep){
  const h=decodeURIComponent(location.hash.slice(1));
- const t=TP.find(o=>o.id===h),c=catOf(h);
+ const t=TP.find(o=>o.id===h),c=catOf(h),sc=scOf(h),pages=['standards','situations','things'];
  chrome();
  $('prog').classList.toggle('on',!!t);
- $('n-home').toggleAttribute('aria-current',!t&&!c&&h!=='standards');
+ $('n-home').toggleAttribute('aria-current',!t&&!c&&!sc&&!pages.includes(h));
+ $('n-sit').toggleAttribute('aria-current',h==='situations'||!!sc);
+ $('n-thg').toggleAttribute('aria-current',h==='things');
  $('n-std').toggleAttribute('aria-current',h==='standards');
- if(t)topic(t);else if(c)category(c);else if(h==='standards')standards();else{home();if(h&&$(h))$(h).scrollIntoView();return}
+ if(t)topic(t);else if(c)category(c);else if(sc)scene(sc);else if(h==='standards')standards();else if(h==='situations')situations();else if(h==='things')things();else{home();if(h&&$(h))$(h).scrollIntoView();return}
  if(!keep)window.scrollTo(0,0);
 }
 function go(keep){
