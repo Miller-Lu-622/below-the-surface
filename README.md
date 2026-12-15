@@ -24,7 +24,8 @@ One dependency-free `index.html`: vanilla HTML, CSS and JavaScript.
 - Hash routing (`#food`, `#rice-metals`, `#standards`)
 - View Transitions API with shared-element morphs between category cards, headers and topic titles; falls back to instant swaps
 - Scroll-driven reading progress bar (`animation-timeline: scroll()`), staggered entrances, animated figure bars
-- Bright premium design: Instrument Serif + Inter, soft layered shadows, frosted top bar; `prefers-reduced-motion` respected
+- Ocean-depth design: a full-bleed iceberg scene with animated waterline and caustics, bands that darken from surface to abyss, glass cards, and a depth gauge that maps scroll to 0–4,000 m; `prefers-reduced-motion` respected
+- The previous bright design is kept at [`/classic/`](https://miller-lu-622.github.io/below-the-surface/classic/) (git tag `v3-bright`)
 - Content lives in data arrays: `CATS` (categories), `TP` (topics), `FIG` (figures), `T` (UI strings)
 
 Adding a topic: append an object to `TP` with `en` and `zh` blocks, then a line in `LOG`.
