@@ -11,3 +11,4 @@ apps/web/public/data/
 .lighthouseci/
 test-results/
 playwright-report/
+playwright-report-live/

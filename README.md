@@ -125,6 +125,7 @@ npm test          # Vitest + Supertest; starts a throwaway mongod if MONGO_URL i
 npm run typecheck
 npm run build:pages && npm run e2e   # Playwright + axe on the Pages build, desktop and mobile
 npm run lighthouse                   # Lighthouse CI on the same build
+docker compose -f infra/docker-compose.yml up --build -d --wait && npm run test:live   # the live stack
 ```
 
 The tests cover:
@@ -138,12 +139,14 @@ The tests cover:
 - **Revisions:** the seeded baseline, who/when/why on every save, 412 on a stale `If-Match`, only one of two simultaneous saves winning, no-op saves, restore as a new revision, reseeds recorded, tokens from an untrusted key refused.
 - **Label scanning:** normalisation of OCR output, cue matching and ranking against the real seed, highlight merging.
 - **End to end (Playwright, against the Pages build as served):** prerendered HTML and metadata, reading with JavaScript off, hydration with zero console errors, language switching, old hash links, 404s, in-browser Chinese search, evidence links, progress across pages, no sideways overflow on mobile, real OCR of a rendered label photo (with a check that nothing leaves the site), the web app manifest, and offline use through the service worker.
+- **Live stack (Playwright, against `docker compose`):** a wrong password refused, an admin creating an editor, the editor's save reaching the public topic page and search (over NATS), a second editor's stale save refused with the name of whoever saved first, and the note in the history.
 - **Accessibility:** axe-core WCAG 2.1 AA on every page type in both languages; no serious or critical violations allowed.
 - **Lighthouse CI** (median of 3, mobile): accessibility ≥ 95, SEO ≥ 95, best practices ≥ 90 are enforced. Current medians: performance 93–95, accessibility 98–100, best practices 100, SEO 100.
 
-GitHub Actions run four jobs:
+GitHub Actions run these jobs:
 - Typecheck, tests (against a MongoDB service container) and build.
 - End-to-end: Pages build, Playwright, axe and Lighthouse CI, with reports kept as artifacts.
+- Live stack: the whole `docker compose` stack started and checked healthy (events on NATS), then the live Playwright tests; service logs are kept if it fails.
 - Docker image builds for every service.
 - A Pages deploy of the static build, which ships only if its browser tests pass.
 

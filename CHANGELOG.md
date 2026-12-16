@@ -2,6 +2,14 @@
 
 Development history of Below the Surface. Newest first. (Kept out of the site itself.)
 
+## v13.2 · 2026-12-16
+
+- CI runs the whole Docker stack: a new `live` job starts `docker compose` (MongoDB, NATS, 5 services, nginx), checks every service is healthy and on NATS, and runs the live Playwright tests (`npm run test:live`, `playwright.live.config.ts`). Service logs and the report are kept when it fails. The Mac no longer needs Docker to check the live mode.
+
+## v13.1 · 2026-12-16
+
+- Fixed: hovering the bottom edge of a card that lifts on hover made it flicker every frame. A Playwright test now samples the lift on five card types.
+
 ## v13 · 2026-12-16
 
 - **Content admin** at `/admin`, a structured, bilingual topic editor:
@@ -13,7 +21,7 @@ Development history of Below the Surface. Newest first. (Kept out of the site it
 - **Revisions** in the content service: every save records who, when, why and what changed. `If-Match` refuses stale saves (412), and a unique index lets only one of two racing saves win (409). Restore writes an old version as a new revision, and reseeds are recorded.
 - **Sandbox** on GitHub Pages: the same editor and rules, with changes kept in the browser.
 - Gateway: `/api/identity`, 10 login attempts a minute per address, identity in `/api/health`; OpenAPI updated. Compose, CI images, Prometheus and the tracing overlay include identity.
-- Tests: 8 identity tests, 8 revision tests, 10 admin E2E tests (sandbox, desktop and mobile, axe), and a live-stack E2E test (`LIVE_URL=… npx playwright test e2e/admin.live.spec.ts`).
+- Tests: 8 identity tests, 8 revision tests, 10 admin E2E tests (sandbox, desktop and mobile, axe), and a live-stack E2E test (`npm run test:live`).
 
 ## v12 · 2026-12-16
 

@@ -1,9 +1,9 @@
 import { expect, test, type Browser } from '@playwright/test';
 
 // Live mode, against the full Docker stack (gateway, identity, content, search, progress, MongoDB, NATS):
-//   docker compose -f infra/docker-compose.yml up --build -d
-//   LIVE_URL=http://localhost:8080/ npx playwright test e2e/admin.live.spec.ts --project=desktop
-// Skipped unless LIVE_URL is set. Uses the local first-start admin from docker-compose.yml.
+//   docker compose -f infra/docker-compose.yml up --build -d --wait
+//   npm run test:live          (playwright.live.config.ts; CI runs this in the "live" job)
+// Skipped unless LIVE_URL is set, so the static-build suite leaves it out. Uses the local first-start admin from docker-compose.yml.
 const LIVE = process.env.LIVE_URL;
 const ADMIN = { email: process.env.ADMIN_EMAIL ?? 'admin@example.com', password: process.env.ADMIN_PASSWORD ?? 'local-admin-password' };
 test.skip(!LIVE, 'needs LIVE_URL (the docker compose stack)');

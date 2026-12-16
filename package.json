@@ -21,7 +21,8 @@
     "build": "npm run build --workspaces --if-present",
     "build:pages": "npm run export:static && npm run build:pages -w apps/web",
     "e2e": "playwright test",
-    "lighthouse": "lhci autorun"
+    "lighthouse": "lhci autorun",
+    "test:live": "playwright test -c playwright.live.config.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

@@ -49,6 +49,38 @@ jobs:
             .lighthouseci/
           retention-days: 14
 
+  live:
+    # the whole Docker stack in live mode, as docker compose runs it: sign-in, roles, edits reaching
+    # the public site and search over NATS, conflicting saves refused, history
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --ignore-scripts
+      - name: Start the stack
+        run: docker compose -f infra/docker-compose.yml up --build -d --wait --wait-timeout 300
+      - name: Every service is up, events go over NATS
+        run: |
+          curl -sf localhost:8080/api/health | tee health.json
+          node -e "const h=require('./health.json'); const down=Object.entries(h.services).filter(([,s])=>s.status!=='up'); if(h.status!=='ok'||h.bus!=='nats'||down.length){console.error('unhealthy', down); process.exit(1)}"
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:live
+      - name: Service logs
+        if: failure()
+        run: docker compose -f infra/docker-compose.yml logs --no-color --timestamps > compose.log; tail -200 compose.log
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: live-reports
+          path: |
+            playwright-report-live/
+            compose.log
+          retention-days: 14
+      - if: always()
+        run: docker compose -f infra/docker-compose.yml down -v
+
   images:
     runs-on: ubuntu-latest
     needs: test
