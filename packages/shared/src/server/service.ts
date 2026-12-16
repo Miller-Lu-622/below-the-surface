@@ -5,6 +5,7 @@ import helmet from 'helmet';
 import { pino, type Logger } from 'pino';
 import { pinoHttp } from 'pino-http';
 import { ZodError } from 'zod';
+import { currentTraceId, metricsHandler, observeRequests, shutdownTelemetry } from './telemetry';
 
 export class HttpError extends Error {
   constructor(public status: number, message: string, public details?: unknown) {
@@ -19,6 +20,8 @@ export function createLogger(service: string): Logger {
     level: process.env.LOG_LEVEL ?? (process.env.NODE_ENV === 'test' ? 'silent' : 'info'),
     base: { service },
     redact: ['req.headers.authorization', 'req.headers.cookie'],
+    // every log line written inside a trace carries its id, so logs and traces join up
+    mixin: () => { const id = currentTraceId(); return id ? { trace_id: id } : {}; },
   });
 }
 
@@ -45,13 +48,16 @@ export function createApp({ name, log = createLogger(name), json = true }: Servi
   app.locals.log = log;
   app.use(helmet({ contentSecurityPolicy: false, crossOriginResourcePolicy: { policy: 'cross-origin' } }));
   app.use(requestId);
+  app.use(observeRequests);
   app.use(pinoHttp({
     logger: log,
     genReqId: (req) => req.headers['x-request-id'] as string,
+    customProps: (_req, res) => { const id = res.getHeader('x-trace-id'); return id ? { trace_id: id } : {}; },
     autoLogging: { ignore: (req) => req.url === '/healthz' || req.url === '/readyz' },
   }));
   if (json) app.use(express.json({ limit: '256kb' }));
   app.get('/healthz', (_req, res) => { res.json({ status: 'ok', service: name, uptime: Math.round(process.uptime()) }); });
+  app.get('/metrics', metricsHandler); // Prometheus; not routed publicly (nginx only forwards /api)
   return app;
 }
 
@@ -86,7 +92,7 @@ export function start(app: Express, port: number, cleanup: () => Promise<void> =
     log.info({ signal }, 'shutting down');
     const force = setTimeout(() => process.exit(1), 10_000).unref();
     server.close(async () => {
-      try { await cleanup(); } finally { clearTimeout(force); process.exit(0); }
+      try { await cleanup(); await shutdownTelemetry(); } finally { clearTimeout(force); process.exit(0); }
     });
   };
   process.on('SIGTERM', () => shutdown('SIGTERM'));

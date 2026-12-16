@@ -20,13 +20,15 @@ export function buildApp({ repo, bus, jwtSecret, ready = () => true }: { repo: R
   };
 
   r.get('/snapshot', async (req, res) => {
-    if ((await etag(req, res)) === null) return;
-    res.json(await repo.snapshot());
+    const v = await etag(req, res);
+    if (v === null) return;
+    res.json(await repo.snapshot(v)); // reuse the version just computed for the ETag
   });
 
   r.get('/catalog', async (req, res) => {
-    if ((await etag(req, res)) === null) return;
-    res.json(catalog(await repo.snapshot()));
+    const v = await etag(req, res);
+    if (v === null) return;
+    res.json(catalog(await repo.snapshot(v)));
   });
 
   r.get('/fields/:id', async (req, res) => {

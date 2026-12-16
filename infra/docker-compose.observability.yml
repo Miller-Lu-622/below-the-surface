@@ -1,0 +1,35 @@
+# Observability overlay: traces (Jaeger), metrics (Prometheus) and dashboards (Grafana).
+#   docker compose -f infra/docker-compose.yml -f infra/docker-compose.observability.yml up --build
+# Jaeger UI http://localhost:16686 · Prometheus http://localhost:9090 · Grafana http://localhost:3000
+x-otel: &otel
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
+
+services:
+  content: { environment: *otel }
+  search: { environment: *otel }
+  progress: { environment: *otel }
+  gateway: { environment: *otel }
+
+  jaeger:
+    image: jaegertracing/jaeger:2.23.0   # all-in-one: OTLP receiver on 4318, UI on 16686, in-memory storage
+    ports: ["16686:16686"]
+
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=2d"]
+    volumes: ["./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    ports: ["9090:9090"]
+
+  grafana:
+    image: grafana/grafana:13.3.3
+    environment:
+      # local, single-user: no login form, anonymous admin. Do not expose this port publicly.
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/services.json
+    volumes:
+      - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["3000:3000"]
+    depends_on: [prometheus, jaeger]

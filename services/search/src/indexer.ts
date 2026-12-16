@@ -1,5 +1,8 @@
 import { LANGS, SearchEngine, searchDocs, type Lang, type Snapshot } from '@bts/shared';
 import type { Logger } from 'pino';
+import { gauge, histogram } from '@bts/shared/server';
+
+const rebuildSeconds = histogram('bts_search_rebuild_duration_seconds', 'Time to rebuild the search index from a snapshot', [], [0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5]);
 
 /**
  * Owns the search read model. It holds no database: the index is rebuilt from the content
@@ -11,7 +14,10 @@ export class Indexer {
   builtAt: string | null = null;
   private timer: NodeJS.Timeout | null = null;
 
-  constructor(private load: (etag?: string) => Promise<Snapshot | 'not-modified'>, private log: Logger) {}
+  constructor(private load: (etag?: string) => Promise<Snapshot | 'not-modified'>, private log: Logger) {
+    const self = this;
+    gauge('bts_search_index_documents', 'Documents in the search index, both languages', [], function () { this.set(self.docs); });
+  }
 
   get ready() { return this.version !== null; }
   engine(lang: Lang) { return this.engines[lang]; }
@@ -26,6 +32,7 @@ export class Indexer {
     this.engines = next; // swap atomically: queries never see a half-built index
     this.version = snap.version;
     this.builtAt = new Date().toISOString();
+    rebuildSeconds.observe((performance.now() - t0) / 1000);
     this.log.info({ version: snap.version, docs: this.docs, ms: Math.round(performance.now() - t0) }, 'index rebuilt');
     return true;
   }

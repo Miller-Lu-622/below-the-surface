@@ -1,0 +1,6 @@
+apiVersion: 1
+providers:
+  - name: below-the-surface
+    folder: Below the Surface
+    type: file
+    options: { path: /var/lib/grafana/dashboards }

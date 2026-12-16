@@ -15,11 +15,12 @@ const SERVICES: { id: string; name: string; port: number; store: Bi; role: Bi; p
       b('Backend-for-frontend: /discover and /insights combine content + progress', 'BFF 聚合：/discover 和 /insights 组合内容与进度服务'),
       b('Circuit breakers and graceful degradation when progress is down', '熔断器；进度服务挂掉时优雅降级'),
       b('Aggregated /health and OpenAPI docs at /api/docs', '汇总 /health，OpenAPI 文档在 /api/docs'),
+      b('Starts the OpenTelemetry trace that follows a request into every service, MongoDB and across NATS; Prometheus metrics everywhere', '发起 OpenTelemetry 链路追踪，一路跟进各服务、MongoDB 并穿过 NATS 事件；所有服务都有 Prometheus 指标'),
     ],
   },
   {
     id: 'content', name: 'Content service', port: 4001, store: b('MongoDB · bts_content', 'MongoDB · bts_content'),
-    role: b('Owns fields, topics, situations and the changelog.', '拥有领域、主题、场景和更新记录。'),
+    role: b('Owns fields, topics and situations, with the evidence behind each point.', '拥有领域、主题和场景，以及每条信息背后的出处与核验记录。'),
     points: [
       b('Aggregation pipelines: $unwind/$lookup for Things A–Z and the standards index', '聚合管道：物品索引和标准索引用 $unwind / $lookup'),
       b('Pinyin collation sorts Chinese things in MongoDB', '中文物品在 MongoDB 里按拼音排序规则排序'),
@@ -48,7 +49,7 @@ const SERVICES: { id: string; name: string; port: number; store: Bi; role: Bi; p
   },
 ];
 
-const STACK = ['MongoDB 7', 'Express 5', 'React 19', 'Node.js 22+', 'TypeScript', 'NATS', 'zod', 'TanStack Query', 'React Router 7', 'Vite', 'SSG + hydration', 'Vitest + Supertest', 'Playwright + axe', 'Lighthouse CI', 'Docker Compose', 'GitHub Actions'];
+const STACK = ['MongoDB 7', 'Express 5', 'React 19', 'Node.js 22+', 'TypeScript', 'NATS', 'zod', 'TanStack Query', 'React Router 7', 'Vite', 'SSG + hydration', 'OpenTelemetry', 'Prometheus', 'Grafana', 'Jaeger', 'Vitest + Supertest', 'Playwright + axe', 'Lighthouse CI', 'Docker Compose', 'GitHub Actions'];
 
 function Diagram() {
   const box = (x: number, y: number, w: number, h: number, title: string, sub: string, cls = '') => (

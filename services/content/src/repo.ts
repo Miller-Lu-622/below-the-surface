@@ -21,8 +21,9 @@ export function repo(m: Models) {
   return {
     version,
 
-    async snapshot(): Promise<Snapshot> {
-      const v = await version();
+    /** Pass `known` when the caller already computed the version (the ETag), to skip a second round of queries. */
+    async snapshot(known?: string): Promise<Snapshot> {
+      const v = known ?? (await version());
       if (cache?.version === v) return cache.snapshot;
       const [fields, topics, situations] = await Promise.all([
         m.Field.find({}, STRIP).sort({ order: 1 }).lean(),

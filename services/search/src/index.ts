@@ -1,14 +1,16 @@
 import type { Snapshot } from '@bts/shared';
-import { connectBus, createLogger, env, HttpError, start } from '@bts/shared/server';
+import { connectBus, createLogger, env, HttpError, initTelemetry, start, tracedFetch } from '@bts/shared/server';
 import { buildApp } from './app';
 import { Indexer } from './indexer';
 
+initTelemetry('search');
 const log = createLogger('search');
 const contentUrl = env.str('CONTENT_URL', 'http://127.0.0.1:4001');
 
 /** Conditional fetch of the snapshot: a 304 means the index is already current. */
 async function load(etag?: string): Promise<Snapshot | 'not-modified'> {
-  const res = await fetch(`${contentUrl}/snapshot`, {
+  const res = await tracedFetch(`${contentUrl}/snapshot`, {
+    upstream: 'content',
     headers: etag ? { 'if-none-match': `"${etag}"` } : {},
     signal: AbortSignal.timeout(5000),
   });

@@ -42,8 +42,11 @@ This is eventual consistency: a search can lag a write by a few hundred millisec
 
 **9. Evidence as data, not prose.** "Checked against the original" is a property of each claim, stored next to it (`evidence[i] = { refs, checked }`) and validated by the schema. It is never inferred: a date is written only when someone has compared the claim with an official copy of the source. Totals are derived (`tally`) and shown per topic and site-wide, so the gap is visible rather than hidden.
 
+**10. Hand-placed instrumentation at the system's seams.** OpenTelemetry's auto-instrumentation patches modules at load time, which needs an ESM loader hook for these bundled ESM services and instruments far more than matters here. Instead `@bts/shared/server` instruments the five seams this system has: incoming HTTP (one SERVER span and one histogram sample per request, labelled by route template), outgoing HTTP (`fetchJson`, the gateway's proxy), MongoDB (the driver's command monitoring), and NATS (PRODUCER/CONSUMER spans with `traceparent` in message headers). An `AsyncLocalStorage` context manager carries the active span through `await`s and timers, so the search service's debounced rebuild still joins the trace of the write that caused it. Without an OTLP endpoint nothing is recorded, but context still propagates, so tests and local dev cost nothing. Prometheus metrics share one registry per process with a `service` default label; `/metrics` is not routed through nginx, so it's never public.
+
 ## Operating
 
 - Every service exposes `/healthz` (process alive) and `/readyz` (dependencies ready: MongoDB connected, or the index built). Compose health checks gate start-up order. `/api/health` aggregates them for humans.
-- Logs are structured JSON (pino) with the `x-request-id` the gateway assigns, so one request can be followed across services.
+- Logs are structured JSON (pino) with the `x-request-id` the gateway assigns and the OpenTelemetry `trace_id`, so a log line leads straight to its trace in Jaeger.
+- Every service serves Prometheus metrics on `/metrics`; the observability overlay scrapes them every 5 s and provisions a Grafana dashboard.
 - `SIGTERM` stops accepting connections, drains, closes MongoDB and NATS, then exits. A 10 s watchdog forces the exit if draining hangs.

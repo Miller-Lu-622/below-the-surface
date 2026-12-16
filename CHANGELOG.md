@@ -2,6 +2,13 @@
 
 Development history of Below the Surface. Newest first. (Kept out of the site itself.)
 
+## v10 · 2026-12-16
+
+- **Distributed tracing** with OpenTelemetry across the gateway, the three services, MongoDB and NATS (trace context in message headers). Exported over OTLP to Jaeger; `x-trace-id` on every response and `trace_id` in every log line.
+- **Prometheus metrics** on every service (`/metrics`): latency by route template, calls between services, MongoDB commands, bus events, circuit breakers, search index, degraded responses, Node.js runtime.
+- **Observability overlay** for Docker Compose: Jaeger, Prometheus and a provisioned Grafana dashboard.
+- Found with the first trace: snapshot requests computed the content version twice. Now once (15 → 9 MongoDB commands per snapshot).
+
 ## v9 · 2026-12-16
 
 - **Evidence per hidden point.** Each point links to the sources that back it and says whether its claim was checked against the source's original text: *checked* (dated), *cited* or *source needed*. Sources now carry a kind (law, standard, regulator, health agency, research, industry body). Starting state: 7 checked, 94 cited, 72 need a source.

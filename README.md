@@ -65,6 +65,26 @@ This runs content, search, progress, gateway and Vite (http://localhost:5173) wi
 
 **Static mode only:** `npm run dev:static`.
 
+## Observe it
+
+Add the observability overlay to get traces, metrics and a dashboard:
+
+```bash
+docker compose -f infra/docker-compose.yml -f infra/docker-compose.observability.yml up --build
+```
+
+| | |
+|---|---|
+| **Jaeger** http://localhost:16686 | OpenTelemetry traces. One trace follows a request through the gateway, the services and MongoDB, and across NATS: a content write shows the `PUT`, its MongoDB commands, the `publish` and both consumers (gateway cache, search), then search pulling the new snapshot ~250 ms later. Every API response carries `x-trace-id`, and every log line written inside a request carries `trace_id`. |
+| **Prometheus** http://localhost:9090 | `/metrics` on every service: request latency by route template, calls between services by outcome, MongoDB command timings, events published/consumed, circuit-breaker state, search index size and rebuild time, degraded responses, Node.js runtime metrics. |
+| **Grafana** http://localhost:3000 | A provisioned dashboard over all of the above (local only: anonymous admin, no login). |
+
+![A content write traced through the gateway, the content service, MongoDB, NATS and the search service](docs/jaeger-trace.png)
+
+![Grafana dashboard: traffic, latency by route, calls between services, MongoDB, events, breakers](docs/grafana.png)
+
+Tracing already paid for itself: the first trace of a content write showed each snapshot request running the version query batch twice. It now runs once (15 → 9 MongoDB commands per snapshot).
+
 ## Try the API
 
 ```bash

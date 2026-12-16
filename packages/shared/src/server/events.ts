@@ -1,5 +1,6 @@
 import { EventEmitter } from 'node:events';
-import { connect, JSONCodec, type NatsConnection } from 'nats';
+import { connect, headers as natsHeaders, JSONCodec, type NatsConnection } from 'nats';
+import { consume, produce } from './telemetry';
 import type { Logger } from 'pino';
 
 /** Domain events on the bus. Subjects are dot-separated so consumers can subscribe with `content.>`. */
@@ -34,11 +35,15 @@ export class MemoryBus implements Bus {
   private ee = new EventEmitter();
   readonly published: { subject: string; data: any }[] = [];
   async publish(subject: string, data: object) {
-    this.published.push({ subject, data });
-    this.ee.emit('msg', subject, data);
+    await produce(subject, (carrier) => {
+      this.published.push({ subject, data });
+      this.ee.emit('msg', subject, data, carrier);
+    });
   }
   subscribe(pattern: string, handler: (subject: string, data: any) => void | Promise<void>) {
-    const fn = (subject: string, data: any) => { if (matches(pattern, subject)) void handler(subject, data); };
+    const fn = (subject: string, data: any, carrier?: Record<string, string>) => {
+      if (matches(pattern, subject)) void consume(subject, carrier, () => handler(subject, data)).catch(() => {});
+    };
     this.ee.on('msg', fn);
     return () => { this.ee.off('msg', fn); };
   }
@@ -49,12 +54,21 @@ class NatsBus implements Bus {
   readonly kind = 'nats' as const;
   private codec = JSONCodec();
   constructor(private nc: NatsConnection, private log: Logger) {}
-  async publish(subject: string, data: object) { this.nc.publish(subject, this.codec.encode(data)); }
+  /** The trace context rides in NATS message headers (W3C traceparent). */
+  async publish(subject: string, data: object) {
+    await produce(subject, (carrier) => {
+      const h = natsHeaders();
+      for (const [k, v] of Object.entries(carrier)) h.set(k, v);
+      this.nc.publish(subject, this.codec.encode(data), { headers: h });
+    });
+  }
   subscribe(pattern: string, handler: (subject: string, data: any) => void | Promise<void>) {
     const sub = this.nc.subscribe(pattern);
     (async () => {
       for await (const m of sub) {
-        try { await handler(m.subject, this.codec.decode(m.data)); } catch (err) { this.log.error({ err, subject: m.subject }, 'event handler failed'); }
+        const carrier: Record<string, string> = {};
+        for (const k of m.headers?.keys() ?? []) carrier[k] = m.headers!.get(k);
+        try { await consume(m.subject, carrier, () => handler(m.subject, this.codec.decode(m.data))); } catch (err) { this.log.error({ err, subject: m.subject }, 'event handler failed'); }
       }
     })();
     return () => sub.unsubscribe();

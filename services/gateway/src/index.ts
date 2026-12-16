@@ -1,6 +1,7 @@
-import { connectBus, createLogger, env, start } from '@bts/shared/server';
+import { connectBus, createLogger, env, initTelemetry, start } from '@bts/shared/server';
 import { buildApp } from './app';
 
+initTelemetry('gateway');
 const log = createLogger('gateway');
 const bus = await connectBus(process.env.NATS_URL, log);
 

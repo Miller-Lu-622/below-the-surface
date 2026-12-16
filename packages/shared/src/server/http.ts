@@ -1,4 +1,5 @@
 import { HttpError } from './service';
+import { tracedFetch } from './telemetry';
 
 /**
  * Circuit breaker: after `threshold` consecutive failures the circuit opens and calls fail fast
@@ -38,8 +39,9 @@ export interface FetchOptions extends RequestInit {
 /** JSON fetch with a timeout, retries with backoff on network/5xx errors, and an optional breaker. */
 export async function fetchJson<T>(url: string, { timeoutMs = 2000, retries = 1, requestId, breaker, headers, ...init }: FetchOptions = {}): Promise<T> {
   const once = async (): Promise<T> => {
-    const res = await fetch(url, {
+    const res = await tracedFetch(url, {
       ...init,
+      upstream: breaker?.name,
       headers: { accept: 'application/json', ...(requestId ? { 'x-request-id': requestId } : {}), ...(headers as Record<string, string>) },
       signal: AbortSignal.timeout(timeoutMs),
     });

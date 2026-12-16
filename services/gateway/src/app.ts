@@ -6,7 +6,7 @@ import { createProxyMiddleware } from 'http-proxy-middleware';
 import swaggerUi from 'swagger-ui-express';
 import { z } from 'zod';
 import { Lang, pickDiscover, SeenKey, VisitorId, type HiddenRow } from '@bts/shared';
-import { CircuitBreaker, createApp, fetchJson, finalize, type Bus } from '@bts/shared/server';
+import { CircuitBreaker, counter, createApp, fetchJson, finalize, gauge, proxySpan, traceHeaders, type Bus } from '@bts/shared/server';
 import { openapi } from './openapi';
 
 export interface Upstreams { content: string; search: string; progress: string }
@@ -14,6 +14,11 @@ export interface Upstreams { content: string; search: string; progress: string }
 export function buildApp({ up, bus, corsOrigins = [], rateLimitPerMin = 300 }: { up: Upstreams; bus?: Bus; corsOrigins?: string[]; rateLimitPerMin?: number }) {
   const app = createApp({ name: 'gateway', json: false });
   const breakers = { content: new CircuitBreaker('content'), progress: new CircuitBreaker('progress') };
+  const STATE = { closed: 0, 'half-open': 1, open: 2 } as const;
+  gauge('bts_circuit_breaker_state', 'Circuit breaker per upstream: 0 closed, 1 half-open, 2 open', ['upstream'], function () {
+    for (const [name, b] of Object.entries(breakers)) this.set({ upstream: name }, STATE[b.state]);
+  });
+  const degradedTotal = counter('bts_gateway_degraded_responses_total', 'Composed responses served without an optional upstream', ['endpoint', 'upstream']);
   const rid = (req: Request) => req.headers['x-request-id'] as string;
 
   app.use('/api', cors({ origin: corsOrigins.length ? corsOrigins : true, exposedHeaders: ['x-request-id', 'etag'] }));
@@ -27,6 +32,8 @@ export function buildApp({ up, bus, corsOrigins = [], rateLimitPerMin = 300 }: {
       changeOrigin: true,
       proxyTimeout: 5000,
       on: {
+        // carry the trace into the service behind the proxy
+        proxyReq: (proxyReq) => { for (const [k, v] of Object.entries(traceHeaders())) proxyReq.setHeader(k, v); },
         error: (_err, _req, res) => {
           const r = res as ServerResponse;
           if ('writeHead' in r && !r.headersSent) {
@@ -36,9 +43,9 @@ export function buildApp({ up, bus, corsOrigins = [], rateLimitPerMin = 300 }: {
         },
       },
     });
-  app.use('/api/content', proxy(up.content, 'content'));
-  app.use('/api/search', proxy(up.search, 'search'));
-  app.use('/api/progress', proxy(up.progress, 'progress'));
+  app.use('/api/content', proxySpan('content'), proxy(up.content, 'content'));
+  app.use('/api/search', proxySpan('search'), proxy(up.search, 'search'));
+  app.use('/api/progress', proxySpan('progress'), proxy(up.progress, 'progress'));
 
   /* ---------- composition (backend-for-frontend) ---------- */
   const pools = new Map<Lang, { rows: HiddenRow[]; at: number }>();
@@ -68,6 +75,7 @@ export function buildApp({ up, bus, corsOrigins = [], rateLimitPerMin = 300 }: {
     const q = z.object({ lang: Lang.default('en'), visitor: VisitorId.optional(), avoid: SeenKey.optional() }).parse(req.query);
     const [pool, { seen, degraded }] = await Promise.all([hidden(q.lang, rid(req)), seenOf(q.visitor, rid(req))]);
     const point = pickDiscover(pool, new Set(seen), q.avoid);
+    if (degraded) degradedTotal.inc({ endpoint: 'discover', upstream: 'progress' });
     res.setHeader('Cache-Control', 'no-store');
     res.json({ point, seen: seen.length, total: pool.length, ...(degraded ? { degraded: ['progress'] } : {}) });
   });

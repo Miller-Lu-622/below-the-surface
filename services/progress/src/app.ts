@@ -1,7 +1,7 @@
 import mongoose, { Schema, type Connection } from 'mongoose';
 import { z } from 'zod';
 import { SeenKey, VisitorId } from '@bts/shared';
-import { createApp, finalize } from '@bts/shared/server';
+import { counter, createApp, finalize } from '@bts/shared/server';
 
 /**
  * Anonymous reading progress: which hidden points a visitor has uncovered. A visitor is a random
@@ -20,6 +20,7 @@ const SeenBody = z.object({ keys: z.array(SeenKey).min(1).max(200) });
 const Limit = z.object({ limit: z.coerce.number().int().min(1).max(50).default(10) });
 
 export function buildApp({ Visitor = visitorModel(), ready = () => true }: { Visitor?: ReturnType<typeof visitorModel>; ready?: () => boolean } = {}) {
+  const seenRecorded = counter('bts_progress_seen_keys_total', 'Hidden-point keys received from readers (before de-duplication)');
   const app = createApp({ name: 'progress' });
 
   app.get('/visitors/:id', async (req, res) => {
@@ -37,6 +38,7 @@ export function buildApp({ Visitor = visitorModel(), ready = () => true }: { Vis
       { $addToSet: { seen: { $each: keys } } },
       { upsert: true, new: true, projection: { seen: 1 } },
     ).lean<Visitor>();
+    seenRecorded.inc(keys.length);
     res.json({ id, count: v!.seen.length });
   });
 
