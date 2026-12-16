@@ -154,3 +154,9 @@ kbd{background:var(--card);border-color:var(--line)}
 .scard2 .bl{font-size:15px}
 .scard2 .go{font-weight:600;color:var(--acc);text-decoration:none;font-size:14px}
 .scanhow{font-size:13px;max-width:70ch}
+
+/* Hover lift without edge flicker. A lifted card no longer covers the strip of pixels it rose from,
+   so a pointer resting on its bottom edge would fall off, drop the card, land on it again, lift it,
+   and loop every frame. While a card is lifted, an invisible strip under it covers that gap. */
+.btn,.cat,.nw,.trow,.ftile,.scard,.thing{position:relative}
+.btn:hover::after,.cat:hover::after,.nw:hover::after,.trow:hover::after,.ftile:hover::after,.scard:hover::after,.thing:hover::after{content:"";position:absolute;left:0;right:0;top:100%;height:10px}

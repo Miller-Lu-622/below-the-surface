@@ -145,6 +145,32 @@ test.describe('in the browser', () => {
     expect(coverNow).toBe(0);
   });
 
+  test('hovering the bottom edge of a lifting card does not flicker', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'hover needs a mouse');
+    for (const [path, sel] of [['', '.cat'], ['', '.btn'], ['situations/', '.scard'], ['things/', '.thing'], ['fields/food/', '.trow']]) {
+      await page.goto(path);
+      const card = page.locator(sel).first();
+      await card.scrollIntoViewIfNeeded();
+      await page.waitForTimeout(600); // let entrance animations settle
+      const box = (await card.boundingBox())!;
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height - 2); // 2 px inside the bottom edge
+      // sample its lift every frame for 1.5 s: it should rise once and stay up, not bounce
+      const ys = await card.evaluate(async (el) => {
+        const out: number[] = [];
+        const t0 = performance.now();
+        await new Promise<void>((done) => {
+          const f = () => { out.push(Math.round(new DOMMatrix(getComputedStyle(el).transform).m42 * 10) / 10); if (performance.now() - t0 < 1500) requestAnimationFrame(f); else done(); };
+          requestAnimationFrame(f);
+        });
+        return out;
+      });
+      const turns = ys.slice(2).filter((y, i) => Math.sign(y - ys[i + 1]) !== 0 && Math.sign(y - ys[i + 1]) !== Math.sign(ys[i + 1] - ys[i]) && Math.sign(ys[i + 1] - ys[i]) !== 0).length;
+      expect(turns, `${path}${sel} changed direction ${turns} times: ${ys.join(' ')}`).toBe(0);
+      expect(ys.at(-1)!, `${sel} should end lifted`).toBeLessThan(0);
+      await page.mouse.move(0, 0);
+    }
+  });
+
   test('nothing overflows sideways', async ({ page }) => {
     for (const path of ['', 'zh/topics/pollution-reporting/', 'standards/', 'things/']) {
       await page.goto(path);
