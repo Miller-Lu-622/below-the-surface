@@ -3,19 +3,23 @@ const lang = { name: 'lang', in: 'query', schema: { type: 'string', enum: ['en',
 const id = (what: string) => ({ name: 'id', in: 'path', required: true, schema: { type: 'string' }, description: `${what} id (slug)` });
 const visitor = { name: 'id', in: 'path', required: true, schema: { type: 'string', format: 'uuid' } };
 const ok = (description: string) => ({ 200: { description } });
+const ifMatch = { name: 'If-Match', in: 'header', schema: { type: 'string', example: '"3"' }, description: 'The revision you started from; refused with 412 if the topic has moved on' };
+const note = { name: 'note', in: 'query', schema: { type: 'string', maxLength: 200 }, description: 'Why: shown in the audit log' };
+const rev = { name: 'rev', in: 'path', required: true, schema: { type: 'integer', minimum: 0 } };
 
 export const openapi = {
   openapi: '3.1.0',
   info: {
     title: 'Below the Surface API',
     version: '1.0.0',
-    description: 'Public API behind the gateway. Content, search and progress are separate services; /discover, /insights and /health are composed by the gateway.',
+    description: 'Public API behind the gateway. Content, search, progress and identity are separate services; /discover, /insights and /health are composed by the gateway. Writes need a token from POST /identity/login, signed by the identity service (ES256) and verified elsewhere with its JWKS.',
   },
   servers: [{ url: '/api' }],
   tags: [
     { name: 'content', description: 'content service · MongoDB' },
     { name: 'search', description: 'search service · in-memory index rebuilt from content events' },
     { name: 'progress', description: 'progress service · MongoDB' },
+    { name: 'identity', description: 'identity service · MongoDB · users, login, signing keys' },
     { name: 'gateway', description: 'composed by the gateway' },
   ],
   paths: {
@@ -23,9 +27,17 @@ export const openapi = {
     '/content/topics': { get: { tags: ['content'], summary: 'Topic cards, filterable', parameters: [{ name: 'field', in: 'query', schema: { type: 'string' } }, { name: 'recent', in: 'query', schema: { type: 'boolean' } }], responses: ok('Topic cards') } },
     '/content/topics/{id}': {
       get: { tags: ['content'], summary: 'One topic with previous/next in its field', parameters: [id('Topic')], responses: { ...ok('Topic'), 404: { description: 'Not found' } } },
-      put: { tags: ['content'], summary: 'Create or replace a topic (editor/admin JWT); publishes content.topic.upserted', security: [{ bearer: [] }], parameters: [id('Topic')], responses: { 200: { description: 'Replaced' }, 201: { description: 'Created' }, 400: { description: 'Validation error' }, 401: { description: 'No token' } } },
-      delete: { tags: ['content'], summary: 'Delete a topic (admin JWT); publishes content.topic.deleted', security: [{ bearer: [] }], parameters: [id('Topic')], responses: { 204: { description: 'Deleted' } } },
+      put: { tags: ['content'], summary: 'Create or replace a topic (editor/admin); records a revision and publishes content.topic.upserted', security: [{ bearer: [] }], parameters: [id('Topic'), ifMatch, note], responses: { 200: { description: 'Saved (or unchanged)' }, 201: { description: 'Created' }, 400: { description: 'Validation error' }, 401: { description: 'No token' }, 409: { description: 'A simultaneous save won' }, 412: { description: 'Someone saved since your If-Match revision' } } },
+      delete: { tags: ['content'], summary: 'Delete a topic (admin); recorded as a revision, so it can be restored', security: [{ bearer: [] }], parameters: [id('Topic'), ifMatch, note], responses: { 204: { description: 'Deleted' } } },
     },
+    '/content/topics/{id}/revisions': { get: { tags: ['content'], summary: 'Audit log of one topic: who changed what, when and why (editor/admin)', security: [{ bearer: [] }], parameters: [id('Topic')], responses: ok('Revisions, newest first') } },
+    '/content/topics/{id}/revisions/{rev}': { get: { tags: ['content'], summary: 'One revision, with its changes against the previous one', security: [{ bearer: [] }], parameters: [id('Topic'), rev], responses: ok('Revision and diff') } },
+    '/content/topics/{id}/revisions/{rev}/restore': { post: { tags: ['content'], summary: 'Bring an old revision back as a new one', security: [{ bearer: [] }], parameters: [id('Topic'), rev, ifMatch, note], responses: ok('Restored') } },
+    '/content/revisions': { get: { tags: ['content'], summary: 'Recent changes across all topics', security: [{ bearer: [] }], parameters: [{ name: 'limit', in: 'query', schema: { type: 'integer', default: 50 } }], responses: ok('Revisions') } },
+    '/identity/login': { post: { tags: ['identity'], summary: 'Email + password → 2-hour token (10 attempts/min per address; accounts lock after 5 failures)', requestBody: { content: { 'application/json': { schema: { type: 'object', properties: { email: { type: 'string' }, password: { type: 'string' } } } } } }, responses: { ...ok('Token and user'), 401: { description: 'Wrong email or password' }, 429: { description: 'Locked or rate-limited' } } } },
+    '/identity/me': { get: { tags: ['identity'], summary: 'The signed-in user', security: [{ bearer: [] }], responses: ok('User') } },
+    '/identity/users': { get: { tags: ['identity'], summary: 'All users (admin)', security: [{ bearer: [] }], responses: ok('Users') }, post: { tags: ['identity'], summary: 'Create a user (admin)', security: [{ bearer: [] }], responses: { 201: { description: 'Created' } } } },
+    '/identity/.well-known/jwks.json': { get: { tags: ['identity'], summary: 'Public signing keys (JWKS)', responses: ok('JWKS') } },
     '/content/fields/{id}': { get: { tags: ['content'], summary: 'A field and its topic cards', parameters: [id('Field')], responses: ok('Field') } },
     '/content/situations/{id}': { get: { tags: ['content'], summary: 'A situation and its topics ($lookup)', parameters: [id('Situation')], responses: ok('Situation') } },
     '/content/things': { get: { tags: ['content'], summary: 'Things A–Z (aggregation; zh sorted by pinyin collation)', parameters: [lang], responses: ok('Things') } },

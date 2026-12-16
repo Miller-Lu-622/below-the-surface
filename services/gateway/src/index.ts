@@ -10,6 +10,7 @@ const app = buildApp({
     content: env.str('CONTENT_URL', 'http://127.0.0.1:4001'),
     search: env.str('SEARCH_URL', 'http://127.0.0.1:4002'),
     progress: env.str('PROGRESS_URL', 'http://127.0.0.1:4003'),
+    identity: env.str('IDENTITY_URL', 'http://127.0.0.1:4004'),
   },
   bus,
   corsOrigins: (process.env.CORS_ORIGINS ?? '').split(',').map((s) => s.trim()).filter(Boolean),

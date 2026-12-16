@@ -1,12 +1,12 @@
 import { Router, type Express } from 'express';
 import { z } from 'zod';
-import { catalog, hiddenPool, Lang, neighbours, Slug, summarize, Topic, TopicInput } from '@bts/shared';
-import { createApp, finalize, HttpError, notFound, requireRole, Subjects, type Bus } from '@bts/shared/server';
-import type { Repo } from './repo';
+import { catalog, diff, hiddenPool, Lang, neighbours, Slug, summarize, Topic, TopicInput } from '@bts/shared';
+import { createApp, finalize, HttpError, notFound, requireRole, Subjects, type Actor, type Bus, type Verifier } from '@bts/shared/server';
+import type { Repo, SaveResult } from './repo';
 
 const langQ = z.object({ lang: Lang.default('en') });
 
-export function buildApp({ repo, bus, jwtSecret, ready = () => true }: { repo: Repo; bus: Bus; jwtSecret?: string; ready?: () => boolean }): Express {
+export function buildApp({ repo, bus, verifier, ready = () => true }: { repo: Repo; bus: Bus; verifier?: Verifier; ready?: () => boolean }): Express {
   const app = createApp({ name: 'content' });
   const r = Router();
 
@@ -47,8 +47,8 @@ export function buildApp({ repo, bus, jwtSecret, ready = () => true }: { repo: R
   r.get('/topics/:id', async (req, res) => {
     const topic = await repo.topic(Slug.parse(req.params.id));
     if (!topic) throw notFound('No such topic');
-    const s = await repo.snapshot();
-    res.json({ topic, ...neighbours(s.topics, topic) });
+    const [s, latest] = await Promise.all([repo.snapshot(), repo.latest(topic._id)]);
+    res.json({ topic, rev: latest?.rev ?? 0, ...neighbours(s.topics, topic) });
   });
 
   r.get('/situations/:id', async (req, res) => {
@@ -74,25 +74,70 @@ export function buildApp({ repo, bus, jwtSecret, ready = () => true }: { repo: R
     res.json(hiddenPool((await repo.snapshot()).topics, lang));
   });
 
-  /* ---------- writes (admin / editor JWT) ---------- */
-  const write = requireRole(jwtSecret, 'admin', 'editor');
+  /* ---------- writes and history (editor / admin token) ---------- */
+  const editor = requireRole(verifier, 'admin', 'editor');
+  const admin = requireRole(verifier, 'admin');
+  const Note = z.string().trim().max(200).default('');
+  /** If-Match carries the revision the editor started from: `"3"`, `3` or `W/"3"`. */
+  const expected = (req: any) => {
+    const h = req.headers['if-match'] as string | undefined;
+    if (h === undefined || h === '*') return undefined;
+    const n = Number(h.replace(/^W\//, '').replace(/"/g, ''));
+    if (!Number.isInteger(n) || n < 0) throw new HttpError(400, 'If-Match must be a revision number');
+    return n;
+  };
+  const answer = async (res: any, id: string, out: SaveResult, deleted = false) => {
+    if (!out.ok) throw new HttpError(out.status, out.reason, out.latest ? { latest: out.latest } : undefined);
+    const version = await repo.version();
+    if (!out.unchanged) {
+      const by = (res.locals.user as Actor).sub;
+      await bus.publish(deleted ? Subjects.topicDeleted : Subjects.topicUpserted, { id, version, rev: out.rev, by, at: new Date().toISOString() });
+    }
+    if (deleted) return res.status(204).end();
+    res.setHeader('ETag', `"${out.rev}"`);
+    res.status(out.created ? 201 : 200).json({ id, version, rev: out.rev, created: out.created, unchanged: !!out.unchanged, changed: out.changed });
+  };
 
-  r.put('/topics/:id', write, async (req, res) => {
+  r.put('/topics/:id', editor, async (req, res) => {
     const id = Slug.parse(req.params.id);
     const topic = Topic.parse({ ...TopicInput.parse(req.body), _id: id });
-    const out = await repo.upsertTopic(topic);
-    if (!out.ok) throw new HttpError(422, out.reason);
-    const version = await repo.version();
-    await bus.publish(Subjects.topicUpserted, { id, version, at: new Date().toISOString() });
-    res.status(out.created ? 201 : 200).json({ id, version, created: out.created });
+    const { note } = z.object({ note: Note }).parse(req.query);
+    await answer(res, id, await repo.save(id, topic, { by: res.locals.user, action: 'update', note, expectRev: expected(req) }));
   });
 
-  r.delete('/topics/:id', requireRole(jwtSecret, 'admin'), async (req, res) => {
+  r.delete('/topics/:id', admin, async (req, res) => {
     const id = Slug.parse(req.params.id);
-    if (!(await repo.deleteTopic(id))) throw notFound('No such topic');
-    const version = await repo.version();
-    await bus.publish(Subjects.topicDeleted, { id, version, at: new Date().toISOString() });
-    res.status(204).end();
+    const { note } = z.object({ note: Note }).parse(req.query);
+    await answer(res, id, await repo.save(id, null, { by: res.locals.user, action: 'delete', note, expectRev: expected(req) }), true);
+  });
+
+  r.get('/topics/:id/revisions', editor, async (req, res) => {
+    res.json(await repo.revisions(Slug.parse(req.params.id)));
+  });
+
+  /** One revision, with what it changed compared with the revision before it. */
+  r.get('/topics/:id/revisions/:rev', editor, async (req, res) => {
+    const id = Slug.parse(req.params.id);
+    const rev = z.coerce.number().int().nonnegative().parse(req.params.rev);
+    const [cur, prev] = await Promise.all([repo.revision(id, rev), rev > 0 ? repo.revision(id, rev - 1) : null]);
+    if (!cur) throw notFound('No such revision');
+    res.json({ revision: cur, changes: diff(prev?.doc ?? null, cur.doc) });
+  });
+
+  /** Bring an old version back as a new revision; history is never rewritten. */
+  r.post('/topics/:id/revisions/:rev/restore', editor, async (req, res) => {
+    const id = Slug.parse(req.params.id);
+    const rev = z.coerce.number().int().nonnegative().parse(req.params.rev);
+    const old = await repo.revision(id, rev);
+    if (!old?.doc) throw notFound('Nothing to restore at that revision');
+    const { note } = z.object({ note: Note }).parse(req.query);
+    const topic = Topic.parse(old.doc); // the schema may have moved on since; restoring must still pass it
+    await answer(res, id, await repo.save(id, topic, { by: res.locals.user, action: 'restore', note: note || `Restored r${rev}`, expectRev: expected(req) }));
+  });
+
+  r.get('/revisions', editor, async (req, res) => {
+    const { limit } = z.object({ limit: z.coerce.number().int().min(1).max(200).default(50) }).parse(req.query);
+    res.json(await repo.log(limit));
   });
 
   app.use(r);

@@ -8,6 +8,7 @@ services:
   content: { environment: *otel }
   search: { environment: *otel }
   progress: { environment: *otel }
+  identity: { environment: *otel }
   gateway: { environment: *otel }
 
   jaeger:

@@ -8,7 +8,7 @@ x-service: &service
     NATS_URL: nats://nats:4222
     MONGO_URL: mongodb://mongo:27017
     LOG_LEVEL: info
-    JWT_SECRET: ${JWT_SECRET:-local-only-secret-change-me-0123456789}
+    JWKS_URL: http://identity:4004/.well-known/jwks.json
 
 services:
   mongo:
@@ -33,13 +33,20 @@ services:
     <<: *service
     build: { context: .., dockerfile: infra/Dockerfile.service, args: { SERVICE: content } }
     environment: { <<: *env, PORT: 4001 }
-    depends_on: { mongo: { condition: service_healthy }, nats: { condition: service_healthy }, seed: { condition: service_completed_successfully } }
+    depends_on: { mongo: { condition: service_healthy }, nats: { condition: service_healthy }, seed: { condition: service_completed_successfully }, identity: { condition: service_healthy } }
 
   search:
     <<: *service
     build: { context: .., dockerfile: infra/Dockerfile.service, args: { SERVICE: search } }
     environment: { <<: *env, PORT: 4002, CONTENT_URL: http://content:4001 }
     depends_on: { nats: { condition: service_healthy }, content: { condition: service_healthy } }
+
+  identity:
+    <<: *service
+    build: { context: .., dockerfile: infra/Dockerfile.service, args: { SERVICE: identity } }
+    # first start only: creates this admin if there are no users yet (local default; set your own)
+    environment: { <<: *env, PORT: 4004, ADMIN_EMAIL: "${ADMIN_EMAIL:-admin@example.com}", ADMIN_PASSWORD: "${ADMIN_PASSWORD:-local-admin-password}" }
+    depends_on: { mongo: { condition: service_healthy } }
 
   progress:
     <<: *service
@@ -50,8 +57,8 @@ services:
   gateway:
     <<: *service
     build: { context: .., dockerfile: infra/Dockerfile.service, args: { SERVICE: gateway } }
-    environment: { <<: *env, PORT: 4000, CONTENT_URL: http://content:4001, SEARCH_URL: http://search:4002, PROGRESS_URL: http://progress:4003 }
-    depends_on: { content: { condition: service_healthy }, search: { condition: service_healthy }, progress: { condition: service_healthy } }
+    environment: { <<: *env, PORT: 4000, CONTENT_URL: http://content:4001, SEARCH_URL: http://search:4002, PROGRESS_URL: http://progress:4003, IDENTITY_URL: http://identity:4004 }
+    depends_on: { content: { condition: service_healthy }, search: { condition: service_healthy }, progress: { condition: service_healthy }, identity: { condition: service_healthy } }
 
   web:
     build: { context: .., dockerfile: infra/Dockerfile.web }

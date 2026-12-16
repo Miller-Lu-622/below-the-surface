@@ -29,7 +29,7 @@ const cat = toCatalog(snapshot);
 const shell = readFileSync(join(DIST, 'index.html'), 'utf8');
 writeFileSync(join(DIST, '404.html'), shell); // unknown paths: the app shell renders a 404 or follows a legacy link
 
-interface Page { path: string; title?: string; description: string; type?: 'article'; modified?: string; jsonLd?: object }
+interface Page { path: string; title?: string; description: string; type?: 'article'; modified?: string; jsonLd?: object; noindex?: boolean }
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const plain = (s: string) => s.replace(/\*\*/g, '').replace(/<[^>]+>/g, '');
@@ -45,6 +45,7 @@ function pagesFor(lang: Lang): Page[] {
     { path: '/things', title: t.thgH, description: t.thgP },
     { path: '/standards', title: t.idxH, description: t.idxP },
     { path: '/scan', title: t.scanH, description: t.scanP },
+    { path: '/admin', title: zh ? '内容管理' : 'Content admin', description: zh ? '编辑主题、查看修改记录。' : 'Edit topics and review their history.', noindex: true },
     {
       path: '/architecture', title: zh ? '技术架构' : 'Architecture',
       description: zh ? '一个 MERN + 微服务项目：网关、内容、搜索和进度服务，MongoDB、NATS 事件，以及无后端的静态构建。' : 'A MERN + microservices reference project: gateway, content, search and progress services, MongoDB, NATS events and a static no-backend build.',
@@ -79,6 +80,7 @@ function head(lang: Lang, p: Page): string {
   const tags = [
     `<title>${esc(title)}</title>`,
     `<meta name="description" content="${esc(desc)}">`,
+    ...(p.noindex ? ['<meta name="robots" content="noindex">'] : []),
     `<link rel="canonical" href="${urlOf(lang, p.path)}">`,
     ...LANGS.map((l) => `<link rel="alternate" hreflang="${l === 'zh' ? 'zh-CN' : 'en'}" href="${urlOf(l, p.path)}">`),
     `<link rel="alternate" hreflang="x-default" href="${urlOf('en', p.path)}">`,
@@ -118,7 +120,7 @@ for (const lang of LANGS) {
     const file = join(DIST, path === '/' ? '' : path.slice(1), 'index.html');
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, page(lang, p, html));
-    urls.push({ loc: urlOf(lang, p.path), lastmod: p.modified, alt: urlOf(lang === 'en' ? 'zh' : 'en', p.path) });
+    if (!p.noindex) urls.push({ loc: urlOf(lang, p.path), lastmod: p.modified, alt: urlOf(lang === 'en' ? 'zh' : 'en', p.path) });
     n++;
   }
 }

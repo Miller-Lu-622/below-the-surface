@@ -178,3 +178,18 @@ export function pickDiscover(pool: HiddenRow[], seen: ReadonlySet<string>, avoid
   const tier = tiers.find((t) => t.length) ?? pool;
   return tier.length ? tier[Math.floor(rng() * tier.length)] : null;
 }
+
+/* ---------- revisions (the content service's audit log) ---------- */
+export type RevisionAction = 'seed' | 'create' | 'update' | 'restore' | 'delete';
+/** One saved change to a topic. `rev` counts per topic from 0 (the content as seeded). */
+export interface RevisionMeta {
+  topicId: string;
+  rev: number;
+  at: string;
+  by: { sub: string; name: string; role: string };
+  action: RevisionAction;
+  note: string;
+  /** Areas touched, e.g. ["en.hidden", "evidence"]. */
+  changed: string[];
+}
+export interface Revision extends RevisionMeta { doc: Topic | null }

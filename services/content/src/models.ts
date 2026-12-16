@@ -39,6 +39,27 @@ const topicSchema = new Schema<Topic>(
   { timestamps: true, versionKey: false },
 );
 topicSchema.index({ field: 1, order: 1 });
+
+/**
+ * Audit log: one document per saved change, with the whole topic as it was after the change.
+ * The unique (topicId, rev) index doubles as the concurrency control: two editors saving on top of
+ * the same revision both try to insert rev n+1, and only one insert can win.
+ */
+const revisionSchema = new Schema(
+  {
+    topicId: { type: String, required: true },
+    rev: { type: Number, required: true },
+    at: { type: Date, required: true },
+    by: { _id: false, sub: String, name: String, role: String },
+    action: { type: String, enum: ['seed', 'create', 'update', 'restore', 'delete'], required: true },
+    note: { type: String, default: '' },
+    changed: [String],
+    doc: { type: Schema.Types.Mixed, default: null },
+  },
+  { versionKey: false },
+);
+revisionSchema.index({ topicId: 1, rev: -1 }, { unique: true });
+revisionSchema.index({ at: -1 });
 topicSchema.index({ 'en.standards.mark': 1 });
 
 const situationSchema = new Schema<Situation>(
@@ -51,6 +72,7 @@ export function models(conn: Connection = mongoose.connection) {
     Field: conn.models.Field ?? conn.model<Field>('Field', fieldSchema),
     Topic: conn.models.Topic ?? conn.model<Topic>('Topic', topicSchema),
     Situation: conn.models.Situation ?? conn.model<Situation>('Situation', situationSchema),
+    Revision: conn.models.Revision ?? conn.model('Revision', revisionSchema),
   };
 }
 export type Models = ReturnType<typeof models>;

@@ -2,6 +2,19 @@
 
 Development history of Below the Surface. Newest first. (Kept out of the site itself.)
 
+## v13 · 2026-12-16
+
+- **Content admin** at `/admin`, a structured, bilingual topic editor:
+  - Hidden points, evidence and label cues stay aligned when points move; deleting a source renumbers the evidence that cites it.
+  - Validation as you type with the shared schema, a live preview in either language and a change list.
+  - Autosaved drafts, a warning before leaving with unsaved edits, and a note on every save.
+  - History with diffs and restore; user management for admins.
+- **Identity service** (`services/identity`, :4004): users, scrypt password hashes, login with lockout and identical failure answers, admin/editor roles, a last-admin guard and a CLI. It signs ES256 tokens; content verifies them against its JWKS. This replaces the shared `JWT_SECRET`, which let any service mint tokens.
+- **Revisions** in the content service: every save records who, when, why and what changed. `If-Match` refuses stale saves (412), and a unique index lets only one of two racing saves win (409). Restore writes an old version as a new revision, and reseeds are recorded.
+- **Sandbox** on GitHub Pages: the same editor and rules, with changes kept in the browser.
+- Gateway: `/api/identity`, 10 login attempts a minute per address, identity in `/api/health`; OpenAPI updated. Compose, CI images, Prometheus and the tracing overlay include identity.
+- Tests: 8 identity tests, 8 revision tests, 10 admin E2E tests (sandbox, desktop and mobile, axe), and a live-stack E2E test (`LIVE_URL=… npx playwright test e2e/admin.live.spec.ts`).
+
 ## v12 · 2026-12-16
 
 - **Scan a label** (`/scan`): take a photo of a pack; the text is read on the device (Tesseract.js in a Web Worker, engine and Chinese + English models served from this site, photo never uploaded) and matched to the topics and hidden points that answer that wording. The recognised text is editable, and typing works too.

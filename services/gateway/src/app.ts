@@ -9,7 +9,7 @@ import { Lang, pickDiscover, SeenKey, VisitorId, type HiddenRow } from '@bts/sha
 import { CircuitBreaker, counter, createApp, fetchJson, finalize, gauge, proxySpan, traceHeaders, type Bus } from '@bts/shared/server';
 import { openapi } from './openapi';
 
-export interface Upstreams { content: string; search: string; progress: string }
+export interface Upstreams { content: string; search: string; progress: string; identity?: string }
 
 export function buildApp({ up, bus, corsOrigins = [], rateLimitPerMin = 300 }: { up: Upstreams; bus?: Bus; corsOrigins?: string[]; rateLimitPerMin?: number }) {
   const app = createApp({ name: 'gateway', json: false });
@@ -24,6 +24,8 @@ export function buildApp({ up, bus, corsOrigins = [], rateLimitPerMin = 300 }: {
   app.use('/api', cors({ origin: corsOrigins.length ? corsOrigins : true, exposedHeaders: ['x-request-id', 'etag'] }));
   app.use('/api', rateLimit({ windowMs: 60_000, limit: rateLimitPerMin, standardHeaders: 'draft-7', legacyHeaders: false }));
   app.use('/api', rateLimit({ windowMs: 60_000, limit: 60, skip: (req) => req.method === 'GET' || req.method === 'HEAD' || req.method === 'OPTIONS', standardHeaders: 'draft-7', legacyHeaders: false }));
+  // password guessing: 10 login attempts per minute per address (the identity service also locks accounts)
+  app.use('/api/identity/login', rateLimit({ windowMs: 60_000, limit: 10, skip: (req) => req.method !== 'POST', standardHeaders: 'draft-7', legacyHeaders: false }));
 
   /* ---------- reverse proxy: one public origin, many services ---------- */
   const proxy = (target: string, name: string) =>
@@ -46,6 +48,7 @@ export function buildApp({ up, bus, corsOrigins = [], rateLimitPerMin = 300 }: {
   app.use('/api/content', proxySpan('content'), proxy(up.content, 'content'));
   app.use('/api/search', proxySpan('search'), proxy(up.search, 'search'));
   app.use('/api/progress', proxySpan('progress'), proxy(up.progress, 'progress'));
+  if (up.identity) app.use('/api/identity', proxySpan('identity'), proxy(up.identity, 'identity'));
 
   /* ---------- composition (backend-for-frontend) ---------- */
   const pools = new Map<Lang, { rows: HiddenRow[]; at: number }>();
@@ -96,13 +99,13 @@ export function buildApp({ up, bus, corsOrigins = [], rateLimitPerMin = 300 }: {
     const probe = async (name: keyof Upstreams) => {
       const t0 = performance.now();
       try {
-        await fetchJson(`${up[name]}/readyz`, { timeoutMs: 1500, retries: 0, requestId: rid(req) });
+        await fetchJson(`${up[name]!}/readyz`, { timeoutMs: 1500, retries: 0, requestId: rid(req) });
         return [name, { status: 'up', ms: Math.round(performance.now() - t0) }] as const;
       } catch {
         return [name, { status: 'down', ms: Math.round(performance.now() - t0) }] as const;
       }
     };
-    const services: Record<string, { status: string; ms: number }> = Object.fromEntries(await Promise.all((['content', 'search', 'progress'] as const).map(probe)));
+    const services: Record<string, { status: string; ms: number }> = Object.fromEntries(await Promise.all((['content', 'search', 'progress', ...(up.identity ? ['identity' as const] : [])] as const).map(probe)));
     const allUp = Object.values(services).every((s) => s.status === 'up');
     res.status(allUp ? 200 : 503).json({
       status: allUp ? 'ok' : 'degraded',

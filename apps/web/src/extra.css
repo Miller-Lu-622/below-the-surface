@@ -61,7 +61,7 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 .pr[aria-selected=true],.pr:hover{background:var(--accs)}
 kbd{background:var(--card);border-color:var(--line)}
 .modebar{background:var(--card)}
-.archsvg .nd rect{fill:var(--card)}
+.archsvg .nd:not(.gw) rect{fill:var(--card)}
 .archsvg .db rect{fill:var(--paper)}
 ::selection{background:#ddd4ff}
 

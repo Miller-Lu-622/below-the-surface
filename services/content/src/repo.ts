@@ -1,8 +1,17 @@
 import { createHash } from 'node:crypto';
-import { Snapshot, type Lang, type Topic } from '@bts/shared';
+import { diff, Snapshot, touched, type Lang, type Revision, type RevisionAction, type RevisionMeta, type Topic } from '@bts/shared';
+import type { Actor } from '@bts/shared/server';
 import type { Models } from './models';
 
 const STRIP = { createdAt: 0, updatedAt: 0 } as const;
+const SYSTEM = { sub: 'system', name: 'Seed', role: 'system' };
+
+export type SaveResult =
+  | { ok: true; rev: number; created: boolean; unchanged?: boolean; changed: string[] }
+  | { ok: false; status: 404 | 409 | 412 | 422; reason: string; latest?: RevisionMeta };
+
+const toMeta = (r: any): RevisionMeta => ({ topicId: r.topicId, rev: r.rev, at: new Date(r.at).toISOString(), by: r.by, action: r.action, note: r.note ?? '', changed: r.changed ?? [] });
+const isDup = (e: any) => e?.code === 11000;
 
 /** Data access for the content service; aggregation pipelines do the read-model work in MongoDB. */
 export function repo(m: Models) {
@@ -72,17 +81,57 @@ export function repo(m: Models) {
       return { ...doc, docs: doc.topics.map((t: string) => byId.get(t)).filter(Boolean) as Topic[] };
     },
 
-    async upsertTopic(t: Topic) {
-      if (!(await m.Field.exists({ _id: t.field }))) return { ok: false as const, reason: `Unknown field "${t.field}"` };
-      const existed = await m.Topic.exists({ _id: t._id });
-      await m.Topic.replaceOne({ _id: t._id }, t, { upsert: true });
-      return { ok: true as const, created: !existed };
+    /* ---------- revisions ---------- */
+    async latest(topicId: string): Promise<RevisionMeta | null> {
+      const r = await m.Revision.findOne({ topicId }, { doc: 0 }).sort({ rev: -1 }).lean();
+      return r ? toMeta(r) : null;
+    },
+    async revisions(topicId: string): Promise<RevisionMeta[]> {
+      return (await m.Revision.find({ topicId }, { doc: 0 }).sort({ rev: -1 }).limit(500).lean()).map(toMeta);
+    },
+    async revision(topicId: string, rev: number): Promise<Revision | null> {
+      const r: any = await m.Revision.findOne({ topicId, rev }).lean();
+      return r ? { ...toMeta(r), doc: r.doc } : null;
+    },
+    /** The most recent changes across all topics. */
+    async log(limit = 50): Promise<RevisionMeta[]> {
+      return (await m.Revision.find({}, { doc: 0 }).sort({ at: -1 }).limit(limit).lean()).map(toMeta);
     },
 
-    async deleteTopic(id: string) {
-      const { deletedCount } = await m.Topic.deleteOne({ _id: id });
-      if (deletedCount) await m.Situation.updateMany({ topics: id }, { $pull: { topics: id } });
-      return deletedCount > 0;
+    /**
+     * Every write goes through here: create, update, restore and delete.
+     * 1. `expectRev` (from If-Match) must equal the topic's latest revision, or nothing is written (412).
+     * 2. A topic that predates the audit log gets a rev 0 "seed" record first, so its first edit has
+     *    something to be compared with.
+     * 3. The new revision is inserted before the topic is written. The unique (topicId, rev) index
+     *    makes that insert the lock: of two saves racing on the same base, one gets 409.
+     */
+    async save(id: string, next: Topic | null, o: { by: Actor; action: Exclude<RevisionAction, 'seed'>; note?: string; expectRev?: number }): Promise<SaveResult> {
+      const [current, latest] = await Promise.all([m.Topic.findById(id, STRIP).lean<Topic>(), this.latest(id)]);
+      const rev = latest?.rev ?? 0;
+      if (o.expectRev !== undefined && o.expectRev !== rev) return { ok: false, status: 412, reason: 'Someone saved this topic after you opened it', latest: latest ?? undefined };
+      if (!next && !current) return { ok: false, status: 404, reason: 'No such topic' };
+      if (next && !(await m.Field.exists({ _id: next.field }))) return { ok: false, status: 422, reason: `Unknown field "${next.field}"` };
+      const changes = next ? diff(current ?? {}, next) : [];
+      if (next && current && !changes.length) return { ok: true, rev, created: false, unchanged: true, changed: [] };
+      const changed = next ? touched(changes).filter((p) => p !== '_id') : ['deleted'];
+
+      if (!latest && current) {
+        try { await m.Revision.create({ topicId: id, rev: 0, at: new Date(0), by: SYSTEM, action: 'seed', note: '', changed: [], doc: current }); }
+        catch (e) { if (!isDup(e)) throw e; }
+      }
+      try {
+        await m.Revision.create({ topicId: id, rev: rev + 1, at: new Date(), by: { sub: o.by.sub, name: o.by.name, role: o.by.role }, action: current ? o.action : 'create', note: o.note ?? '', changed, doc: next });
+      } catch (e) {
+        if (isDup(e)) return { ok: false, status: 409, reason: 'Another save to this topic happened at the same moment', latest: (await this.latest(id)) ?? undefined };
+        throw e;
+      }
+      if (next) await m.Topic.replaceOne({ _id: id }, next, { upsert: true });
+      else {
+        await m.Topic.deleteOne({ _id: id });
+        await m.Situation.updateMany({ topics: id }, { $pull: { topics: id } });
+      }
+      return { ok: true, rev: rev + 1, created: !current, changed };
     },
 
     /** Replace all content with a snapshot (seed). Upserts first, then removes what's gone. */
@@ -91,6 +140,15 @@ export function repo(m: Models) {
         if (docs.length) await model.bulkWrite(docs.map((d) => ({ replaceOne: { filter: { _id: d._id }, replacement: d, upsert: true } })));
         await model.deleteMany({ _id: { $nin: docs.map((d) => d._id) } });
       };
+      // keep the audit log honest: a reseed that changes an edited topic is recorded as a revision
+      const logged = new Map<string, { rev: number; doc: any }>();
+      for (const r of await m.Revision.aggregate([{ $sort: { rev: -1 } }, { $group: { _id: '$topicId', rev: { $first: '$rev' }, doc: { $first: '$doc' } } }])) logged.set(r._id, r);
+      const seeded = new Map(s.topics.map((t) => [t._id, t]));
+      for (const [id, last] of logged) {
+        const now = seeded.get(id) ?? null;
+        const changes = diff(last.doc ?? null, now);
+        if (changes.length) await m.Revision.create({ topicId: id, rev: last.rev + 1, at: new Date(), by: SYSTEM, action: 'seed', note: 'Reseeded', changed: now ? touched(changes) : ['deleted'], doc: now });
+      }
       await sync(m.Field, s.fields);
       await sync(m.Topic, s.topics);
       await sync(m.Situation, s.situations);

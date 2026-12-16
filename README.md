@@ -19,6 +19,9 @@ flowchart TB
   gw --> content["content :4001<br/>Express · Mongoose"]
   gw --> search["search :4002<br/>in-memory MiniSearch index"]
   gw --> progress["progress :4003<br/>Express · Mongoose"]
+  gw --> identity["identity :4004<br/>users · login · ES256 signing key"]
+  identity -. "public keys (JWKS)" .-> content
+  identity --> m3[("MongoDB<br/>bts_identity")]
   content --> m1[("MongoDB<br/>bts_content")]
   progress --> m2[("MongoDB<br/>bts_progress")]
   content -- "content.topic.* / content.reseeded" --> bus{{NATS}}
@@ -29,8 +32,9 @@ flowchart TB
 | Service | Owns | Highlights |
 |---|---|---|
 | **gateway** | nothing (stateless) | One public origin; `http-proxy-middleware` per service; `x-request-id` propagation; CORS; per-IP rate limits (stricter for writes); **BFF endpoints** `/api/discover` and `/api/insights/top` that compose content + progress; **circuit breakers**, timeouts and retries; **graceful degradation** when progress is down; aggregated `/api/health`; OpenAPI 3.1 + Swagger UI at `/api/docs` |
-| **content** | fields, topics, situations (MongoDB) | Aggregation pipelines (`$unwind`, `$lookup`) for Things A–Z and the standards index; **pinyin collation** for Chinese sorting; content version as **ETag** (`304 Not Modified`); JWT-guarded writes (`editor` / `admin`) validated by zod; publishes domain events |
+| **content** | fields, topics, situations (MongoDB) | Aggregation pipelines (`$unwind`, `$lookup`) for Things A–Z and the standards index; **pinyin collation** for Chinese sorting; content version as **ETag** (`304 Not Modified`); token-guarded writes (`editor` / `admin`) validated by zod; **every save is a revision** (audit log with who, when, why and a diff; `If-Match` stops lost updates; restore any version); publishes domain events |
 | **search** | its own read model (in memory) | No database: builds en + zh indexes from the content snapshot, **rebuilds on events** (debounced, atomic swap), conditional polling as a safety net; Chinese word segmentation via `Intl.Segmenter` plus single-character recall; fuzzy English matching |
+| **identity** | users, password hashes, signing keys (MongoDB) | The only service that can issue a token: **scrypt** hashes, **account lockout** after 5 failures, identical answers for unknown emails and wrong passwords, admin/editor roles with a last-admin guard; tokens are **ES256**, and other services verify them against its **JWKS** |
 | **progress** | anonymous reading progress (MongoDB) | Random UUID per browser, no personal data; idempotent `$addToSet` batches; most-uncovered ranking by aggregation; TTL index; `DELETE` to forget a visitor |
 
 **Shared code (`packages/shared`)**: zod schemas are the single source of truth for the API, the seed and the web app. The domain logic and the search engine are **isomorphic**: the services run them, and the static GitHub Pages build runs the same code in the browser on an exported snapshot. Server helpers provide the service scaffold (helmet, pino structured logs, health/readiness, error mapping, graceful shutdown), the NATS bus with an in-memory fallback, `fetchJson` with timeout, retry and breaker, and JWT auth.
@@ -44,17 +48,25 @@ flowchart TB
 
 **Evidence, point by point.** Every hidden point records which of the topic's sources back it and whether the claim has been **checked against the original text** of that source, and when. The page shows one of three marks: *checked* (with the date), *cited* (a source is given, not yet compared line by line), or *source needed*. The schema refuses a "checked" mark without a source and source numbers that don't exist. Current state: 24 checked, 72 cited, 77 need a source; the [CHANGELOG](CHANGELOG.md) lists the official pages each check was made against.
 
+**Content admin.** [`/admin`](https://miller-lu-622.github.io/below-the-surface/admin/) is a structured editor for topics:
+- Both languages side by side; hidden points, their evidence and label cues kept aligned when points move.
+- Validation against the shared schema as you type, a live preview and a list of changes.
+- Autosaved drafts, a warning before leaving with unsaved edits, and a note for the log on every save.
+- History with diffs and one-click restore; user management for admins.
+
+On the live stack it signs in through the identity service. On GitHub Pages, which has no backend, it opens as a **sandbox**: the same rules (validation, revisions, conflicts, restore) run against the snapshot, and changes stay in your browser.
+
 More detail and the design decisions are in [docs/architecture.md](docs/architecture.md).
 
 ## Run it
 
-**Everything in Docker** (MongoDB, NATS, 4 services, nginx):
+**Everything in Docker** (MongoDB, NATS, 5 services, nginx):
 
 ```bash
 docker compose -f infra/docker-compose.yml up --build
 ```
 
-The web app is at http://localhost:8080, the API docs at http://localhost:8080/api/docs/ and health at http://localhost:8080/api/health.
+The web app is at http://localhost:8080, the admin at http://localhost:8080/admin/, the API docs at http://localhost:8080/api/docs/ and health at http://localhost:8080/api/health. On first start the identity service creates an admin from `ADMIN_EMAIL` / `ADMIN_PASSWORD` (local defaults: `admin@example.com` / `local-admin-password`; set your own anywhere else). More users: the admin's Users page, or `npm run user -w services/identity -- add you@example.com editor`.
 
 **Local development** (Node 22+, a local `mongod`):
 
@@ -65,7 +77,7 @@ npm run seed
 npm run dev
 ```
 
-This runs content, search, progress, gateway and Vite (http://localhost:5173) with hot reload. Without `NATS_URL` the services fall back to an in-process bus and log a warning.
+This runs identity, content, search, progress, gateway and Vite (http://localhost:5173) with hot reload. Without `NATS_URL` the services fall back to an in-process bus and log a warning.
 
 **Static mode only:** `npm run dev:static`.
 
@@ -99,7 +111,11 @@ curl -i localhost:8080/api/content/catalog            # note the ETag; resend wi
 V=$(uuidgen | tr A-Z a-z)
 curl -XPOST localhost:8080/api/progress/visitors/$V/seen -H 'content-type: application/json' -d '{"keys":["nasal-rinse:0"]}'
 curl "localhost:8080/api/discover?visitor=$V"
-# writes need a token: JWT_SECRET=... npm run token -w services/content -- editor me
+# writes need a token: sign in at /admin, or for scripts:
+#   npm run user -w services/identity -- token admin@example.com
+TOKEN=$(curl -s localhost:8080/api/identity/login -H 'content-type: application/json' \
+  -d '{"email":"admin@example.com","password":"local-admin-password"}' | jq -r .token)
+curl -H "authorization: Bearer $TOKEN" localhost:8080/api/content/topics/masks/revisions
 ```
 
 ## Tests and CI
@@ -118,6 +134,8 @@ The tests cover:
 - **Search:** typo tolerance, plus Chinese segmentation and single-character matches.
 - **Gateway:** composition, cache invalidation on events, degraded mode, 502 on an unreachable service, and the circuit breaker state machine.
 - **Evidence:** every point has a record, refs point at real sources, nothing is "checked" without a source.
+- **Identity:** scrypt hashing, login, lockout, identical failure answers, admin-only user management, last-admin guard, tokens that verify against the published JWKS, a stable signing key across restarts.
+- **Revisions:** the seeded baseline, who/when/why on every save, 412 on a stale `If-Match`, only one of two simultaneous saves winning, no-op saves, restore as a new revision, reseeds recorded, tokens from an untrusted key refused.
 - **Label scanning:** normalisation of OCR output, cue matching and ranking against the real seed, highlight merging.
 - **End to end (Playwright, against the Pages build as served):** prerendered HTML and metadata, reading with JavaScript off, hydration with zero console errors, language switching, old hash links, 404s, in-browser Chinese search, evidence links, progress across pages, no sideways overflow on mobile, real OCR of a rendered label photo (with a check that nothing leaves the site), the web app manifest, and offline use through the service worker.
 - **Accessibility:** axe-core WCAG 2.1 AA on every page type in both languages; no serious or critical violations allowed.
@@ -138,6 +156,7 @@ services/gateway/    API gateway + BFF + OpenAPI
 services/content/    content service (MongoDB), seed and token CLIs
 services/search/     search service (in-memory index, event-driven rebuilds)
 services/progress/   progress service (MongoDB)
+services/identity/   identity service (MongoDB): users, login, signing keys, user CLI
 packages/shared/     zod schemas, domain logic, search engine, server toolkit
 data/seed/           content as JSON (source of truth for seeding)
 infra/               Dockerfiles, docker-compose, nginx

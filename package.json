@@ -12,7 +12,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev": "concurrently -k -n content,search,progress,gateway,web -c magenta,cyan,yellow,green,blue \"npm:dev -w services/content\" \"npm:dev -w services/search\" \"npm:dev -w services/progress\" \"npm:dev -w services/gateway\" \"npm:dev -w apps/web\"",
+    "dev": "concurrently -k -n identity,content,search,progress,gateway,web -c red,magenta,cyan,yellow,green,blue \"npm:dev -w services/identity\" \"npm:dev -w services/content\" \"npm:dev -w services/search\" \"npm:dev -w services/progress\" \"npm:dev -w services/gateway\" \"npm:dev -w apps/web\"",
     "dev:static": "npm run export:static && npm run dev -w apps/web",
     "seed": "npm run seed -w services/content",
     "export:static": "tsx scripts/export-static.ts",

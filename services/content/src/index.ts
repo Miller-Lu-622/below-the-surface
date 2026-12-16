@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import { connectBus, createLogger, env, initTelemetry, observeMongo, start } from '@bts/shared/server';
+import { connectBus, createLogger, env, initTelemetry, observeMongo, remoteVerifier, start } from '@bts/shared/server';
 import { buildApp } from './app';
 import { models } from './models';
 import { repo } from './repo';
@@ -16,7 +16,8 @@ const bus = await connectBus(process.env.NATS_URL, log);
 const app = buildApp({
   repo: repo(models()),
   bus,
-  jwtSecret: process.env.JWT_SECRET,
+  // tokens come from the identity service; we only ever see its public keys
+  verifier: process.env.JWKS_URL ? remoteVerifier(process.env.JWKS_URL) : undefined,
   ready: () => mongoose.connection.readyState === 1,
 });
 

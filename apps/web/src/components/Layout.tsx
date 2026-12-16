@@ -44,13 +44,14 @@ function Header() {
 
 function Footer() {
   const t = useT();
+  const { lang } = useLang();
   const base = import.meta.env.BASE_URL;
   return (
     <footer>
       <div className="wrap">
         <span>{t.disc}</span>
         <span>
-          {t.foot} · <a href="https://github.com/Miller-Lu-622/below-the-surface">GitHub</a> · <L to="/architecture">{t.archLink}</L> · {api.mode === 'live' && <><a href={`${import.meta.env.VITE_API_URL}/docs/`}>API docs</a> · </>}
+          {t.foot} · <a href="https://github.com/Miller-Lu-622/below-the-surface">GitHub</a> · <L to="/architecture">{t.archLink}</L> · <L to="/admin">{lang === 'zh' ? '内容管理' : 'Admin'}</L> · {api.mode === 'live' && <><a href={`${import.meta.env.VITE_API_URL}/docs/`}>API docs</a> · </>}
           <a href={`${base}v6/`}>{t.v6Link}</a> · <a href={`${base}ocean/`}>{t.oceanLink}</a> · <a href={`${base}classic/`}>{t.classic}</a>
         </span>
       </div>
