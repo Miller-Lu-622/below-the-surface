@@ -38,6 +38,7 @@ test('validation runs as you type and blocks saving', async ({ page }) => {
   await enter(page, 'admin/');
   await page.goto('admin/?view=edit&id=masks');
   const title = field(page, 'Title · EN');
+  await expect(title).toHaveValue(/Masks/);
   await title.fill('');
   await expect(title).toHaveAttribute('aria-invalid', 'true');
   await expect(page.locator('.admissues summary')).toHaveText('1 problem to fix');
@@ -52,11 +53,12 @@ test('moving a hidden point carries its label cues and evidence with it', async 
   await enter(page, 'admin/');
   await page.goto('admin/?view=edit&id=plastics-heat');
   const cueSelects = page.locator('.admcue select');
+  await expect(cueSelects).toHaveCount(7); // wait for the editor: plastics-heat has 7 label cues
   const before = await cueSelects.evaluateAll((els) => els.map((e) => (e as HTMLSelectElement).value));
   const ev0 = await page.locator('.admitem.point').first().locator('.admev input[type=checkbox]').evaluateAll((els) => els.map((e) => (e as HTMLInputElement).checked));
   await page.locator('.admitem.point').first().getByRole('button', { name: 'Move down' }).click();
-  const after = await cueSelects.evaluateAll((els) => els.map((e) => (e as HTMLSelectElement).value));
-  expect(after).toEqual(before.map((v) => (v === '0' ? '1' : v === '1' ? '0' : v)));
+  await expect.poll(() => cueSelects.evaluateAll((els) => els.map((e) => (e as HTMLSelectElement).value)))
+    .toEqual(before.map((v) => (v === '0' ? '1' : v === '1' ? '0' : v)));
   const ev1 = await page.locator('.admitem.point').nth(1).locator('.admev input[type=checkbox]').evaluateAll((els) => els.map((e) => (e as HTMLInputElement).checked));
   expect(ev1).toEqual(ev0);
   await page.getByRole('tab', { name: /Changes/ }).click();
