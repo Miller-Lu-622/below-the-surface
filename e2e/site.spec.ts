@@ -104,6 +104,42 @@ test.describe('in the browser', () => {
     await expect(page.locator('.stats b').nth(3)).toHaveText('5');
   });
 
+  test('"another" never shows text through a half-drawn redaction bar', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'same component on mobile; the header button is desktop-only');
+    await page.goto('');
+    await page.locator('.dbtn').click();
+    await expect(page.locator('.dbody.seen')).toBeVisible();
+    await page.waitForTimeout(1500);
+    // sample every frame for 1.5 s after the click: before the reveal starts, text must be fully covered
+    const leaks = await page.evaluate(async () => {
+      const out: string[] = [];
+      const t0 = performance.now();
+      (document.querySelectorAll('.dact button')[0] as HTMLButtonElement).click();
+      await new Promise<void>((done) => {
+        const f = () => {
+          const rd = document.querySelector('.dbody .rd');
+          const seen = document.querySelector('.dbody')!.classList.contains('seen');
+          if (rd && !seen) {
+            const cs = getComputedStyle(rd);
+            const visible = !/rgba\(\d+, \d+, \d+, 0\)/.test(cs.color);
+            if (visible && !cs.backgroundSize.startsWith('100%')) out.push(`${Math.round(performance.now() - t0)}ms ${cs.backgroundSize} ${cs.color}`);
+          }
+          if (performance.now() - t0 < 1500) requestAnimationFrame(f); else done();
+        };
+        requestAnimationFrame(f);
+      });
+      return out;
+    });
+    expect(leaks).toEqual([]);
+    await expect(page.locator('.dbody.seen')).toBeVisible();
+    // live mode waits on the network before swapping cards: covering must be instant, not animated
+    const coverNow = await page.evaluate(() => {
+      document.querySelector('.dbody')!.classList.remove('seen');
+      return getComputedStyle(document.querySelector('.dbody .rd')!).backgroundSize;
+    });
+    expect(coverNow).toBe('100% 100%');
+  });
+
   test('nothing overflows sideways', async ({ page }) => {
     for (const path of ['', 'zh/topics/pollution-reporting/', 'standards/', 'things/']) {
       await page.goto(path);

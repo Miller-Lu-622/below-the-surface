@@ -43,12 +43,13 @@ export function Discover({ onClose }: { onClose: () => void }) {
       <div className="palbox dbox">
         <div className={`dbody${open ? ' seen' : ''}`} aria-live="polite">
           {p && (
-            <>
+            // keyed by point: each new point mounts fresh (already covered) and fades in as one card
+            <div className="dcard" key={p.key}>
               <p className="dmeta"><Tile name={p.field} size="sm" /><span>{field?.[lang].title} · {p.topicTitle}</span></p>
               <p className="dkick">{t.dKick}</p>
               <h3 className="dlead">{p.lead}</h3>
               <p className="dtext"><span className="rd"><Md text={p.text} /></span></p>
-            </>
+            </div>
           )}
           {res?.degraded && <p className="mute" style={{ marginTop: 12, fontSize: 13 }}>progress service unavailable · showing without your history</p>}
         </div>

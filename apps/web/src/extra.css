@@ -116,3 +116,9 @@ kbd{background:var(--card);border-color:var(--line)}
 .bar .tr:has(i.s) .v.in{color:var(--ink)}
 .archcard:focus-visible,.tablewrap:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .ameta .evm.none{background:var(--paper);color:var(--mute)}
+
+/* Discover: covering is instant, only uncovering animates. Otherwise "another" slides the bar back
+   in slowly over the old text and the new text shows through the gap. */
+.dbody:not(.seen) .rd{transition:none}
+.dcard{animation:dfade .28s var(--ease) both}
+@keyframes dfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
