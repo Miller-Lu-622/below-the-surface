@@ -15,7 +15,9 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci --ignore-scripts
-      - run: npm run build:pages   # static mode: snapshot.json + in-browser search, no backend
+      - run: npm run build:pages   # static mode: prerendered pages + snapshot.json + in-browser search, no backend
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --project=desktop   # a build that fails its browser tests never ships
       - run: touch apps/web/dist/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with: { path: apps/web/dist }

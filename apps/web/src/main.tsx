@@ -1,43 +1,52 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
-import { createHashRouter, RouterProvider } from 'react-router';
-import { Layout } from './components/Layout';
-import { LangProvider } from './i18n';
-import { Architecture } from './pages/Architecture';
-import { Home } from './pages/Home';
-import { FieldPage, Resolve, SituationPage, SituationsPage, StandardsPage, ThingsPage } from './pages/Lists';
-import { TopicPage } from './pages/Topic';
+import { createRoot, hydrateRoot } from 'react-dom/client';
+import { createBrowserRouter, RouterProvider } from 'react-router';
+import { LANG_KEY, withLang } from './i18n';
+import { boot } from './lib/hooks';
+import { BASENAME, routes } from './routes';
 import './styles.css';
 import './extra.css';
 
-// Hash routing keeps deep links working on GitHub Pages without server rewrites.
-const router = createHashRouter([
-  {
-    path: '/',
-    element: <Layout />,
-    children: [
-      { index: true, element: <Home /> },
-      { path: 'fields/:id', element: <FieldPage /> },
-      { path: 'topics/:id', element: <TopicPage /> },
-      { path: 'situations', element: <SituationsPage /> },
-      { path: 'situations/:id', element: <SituationPage /> },
-      { path: 'things', element: <ThingsPage /> },
-      { path: 'standards', element: <StandardsPage /> },
-      { path: 'architecture', element: <Architecture /> },
-      { path: '*', element: <Resolve /> },
-    ],
-  },
-]);
+const base = BASENAME === '/' ? '' : BASENAME;
 
-const queryClient = new QueryClient({ defaultOptions: { queries: { retry: 1, refetchOnWindowFocus: false } } });
+/** Links from the hash-routed versions (#/topics/x, #nasal-rinse) move to real paths. */
+function upgradeLegacyLinks() {
+  const { pathname, hash } = location;
+  if (hash.startsWith('#/')) history.replaceState(null, '', base + hash.slice(1));
+  else if (/^#[a-z0-9-]+$/.test(hash) && (pathname === `${base}/` || pathname === base)) history.replaceState(null, '', `${base}/${hash.slice(1)}`);
+}
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <QueryClientProvider client={queryClient}>
-      <LangProvider>
+/** A returning reader who chose Chinese lands on the Chinese home page. Deep links keep their language. */
+function preferLanguage() {
+  try {
+    if (localStorage.getItem(LANG_KEY) === 'zh' && (location.pathname === `${base}/` || location.pathname === base)) history.replaceState(null, '', base + withLang('zh', '/'));
+  } catch { /* private mode */ }
+}
+
+async function main() {
+  const before = location.pathname;
+  upgradeLegacyLinks();
+  preferLanguage();
+  const moved = location.pathname !== before; // the prerendered HTML belongs to another page now
+  const queryClient = new QueryClient({ defaultOptions: { queries: { retry: 1, refetchOnWindowFocus: false } } });
+  const router = createBrowserRouter(routes(queryClient), { basename: BASENAME });
+  // wait for the first route's loaders so the first render already has its data
+  if (!router.state.initialized) await new Promise<void>((done) => { const off = router.subscribe((s) => { if (s.initialized) { off(); done(); } }); });
+
+  const root = document.getElementById('root')!;
+  const app = (
+    <StrictMode>
+      <QueryClientProvider client={queryClient}>
         <RouterProvider router={router} />
-      </LangProvider>
-    </QueryClientProvider>
-  </StrictMode>,
-);
+      </QueryClientProvider>
+    </StrictMode>
+  );
+  // prerendered page (GitHub Pages build): attach to the existing HTML; otherwise render from scratch
+  if (moved) root.replaceChildren();
+  boot.hydrating = root.hasChildNodes();
+  if (boot.hydrating) hydrateRoot(root, app);
+  else createRoot(root).render(app);
+}
+
+void main();

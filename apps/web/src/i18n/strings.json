@@ -1,410 +1,440 @@
 {
- "en": {
-  "brand": "Below the Surface",
-  "navA": "Fields",
-  "navB": "Standards",
-  "navS": "Situations",
-  "navT": "Things A–Z",
-  "sTxt": "Search",
-  "sPh": "Search a thing, a situation or a standard…",
-  "hint": "↑ ↓ to move · Enter to open · Esc to close",
-  "findH": "Find it your way",
-  "findP": "Start from a field, a moment in your life, a single thing, or the number printed on it.",
-  "find": [
-   [
-    "grid",
-    "By field",
-    "Nine fields, from food to your rights",
-    "#fields"
-   ],
-   [
-    "compass",
-    "By situation",
-    "Moving house, a new baby, winter, travel…",
-    "#situations"
-   ],
-   [
-    "tag",
-    "By thing",
-    "Rice, power banks, contact lenses, honey…",
-    "#things"
-   ],
-   [
-    "seal",
-    "By standard",
-    "3C, GB 4806, UV400, CADR…",
-    "#standards"
-   ]
-  ],
-  "sitH": "Situations",
-  "sitP": "Start from what’s happening in your life. Each situation gathers the topics that matter for it.",
-  "sitOpen": "See topics",
-  "thgH": "Things A–Z",
-  "thgP": "Every thing covered on this site, from albacore to xylitol. Pick one to jump to the topic that covers it.",
-  "thgF": "Filter things, e.g. rice, battery, lenses",
-  "noRes": "Nothing found. Try a simpler word.",
-  "g_thing": "Things",
-  "g_scene": "Situations",
-  "g_topic": "Topics",
-  "g_field": "Fields",
-  "g_std": "Standards",
-  "kick": "Shine a light on it",
-  "h1": "Everything has fine print. Most of it is invisible.",
-  "lede": "Move the light across the label. Under every claim sits something the industry knows and rarely says: the real approval tier, the real standard, the hazard under the obvious one.",
-  "st": [
-   "fields",
-   "topics",
-   "hidden points",
-   "uncovered by you"
-  ],
-  "browse": "Find your own way",
-  "stdIdx": "Standards index",
-  "fieldsH": "Fields",
-  "fieldsP": "Each field opens into topics. Every topic gives the one-line takeaway, the standards behind it and what sits below the surface.",
-  "newH": "Recently added",
-  "topics": "topics",
-  "explore": "Explore",
-  "berg": {
-   "see": "What you see",
-   "seeT": "The label, the claim, the price",
-   "wl": "Below the surface",
-   "u": [
-    "Approval tier",
-    "Product standard",
-    "Hidden contaminants",
-    "How it works",
-    "Usage traps"
-   ]
+  "en": {
+    "brand": "Below the Surface",
+    "navA": "Fields",
+    "navB": "Standards",
+    "navS": "Situations",
+    "navT": "Things A–Z",
+    "sTxt": "Search",
+    "sPh": "Search a thing, a situation or a standard…",
+    "hint": "↑ ↓ to move · Enter to open · Esc to close",
+    "findH": "Find it your way",
+    "findP": "Start from a field, a moment in your life, a single thing, or the number printed on it.",
+    "find": [
+      [
+        "grid",
+        "By field",
+        "Nine fields, from food to your rights",
+        "#fields"
+      ],
+      [
+        "compass",
+        "By situation",
+        "Moving house, a new baby, winter, travel…",
+        "#situations"
+      ],
+      [
+        "tag",
+        "By thing",
+        "Rice, power banks, contact lenses, honey…",
+        "#things"
+      ],
+      [
+        "seal",
+        "By standard",
+        "3C, GB 4806, UV400, CADR…",
+        "#standards"
+      ]
+    ],
+    "sitH": "Situations",
+    "sitP": "Start from what’s happening in your life. Each situation gathers the topics that matter for it.",
+    "sitOpen": "See topics",
+    "thgH": "Things A–Z",
+    "thgP": "Every thing covered on this site, from albacore to xylitol. Pick one to jump to the topic that covers it.",
+    "thgF": "Filter things, e.g. rice, battery, lenses",
+    "noRes": "Nothing found. Try a simpler word.",
+    "g_thing": "Things",
+    "g_scene": "Situations",
+    "g_topic": "Topics",
+    "g_field": "Fields",
+    "g_std": "Standards",
+    "kick": "Shine a light on it",
+    "h1": "Everything has fine print. Most of it is invisible.",
+    "lede": "Move the light across the label. Under every claim sits something the industry knows and rarely says: the real approval tier, the real standard, the hazard under the obvious one.",
+    "st": [
+      "fields",
+      "topics",
+      "hidden points",
+      "uncovered by you"
+    ],
+    "browse": "Find your own way",
+    "stdIdx": "Standards index",
+    "fieldsH": "Fields",
+    "fieldsP": "Each field opens into topics. Every topic gives the one-line takeaway, the standards behind it and what sits below the surface.",
+    "newH": "Recently added",
+    "topics": "topics",
+    "explore": "Explore",
+    "berg": {
+      "see": "What you see",
+      "seeT": "The label, the claim, the price",
+      "wl": "Below the surface",
+      "u": [
+        "Approval tier",
+        "Product standard",
+        "Hidden contaminants",
+        "How it works",
+        "Usage traps"
+      ]
+    },
+    "methH": "How every topic is built",
+    "meth": [
+      [
+        "In one line",
+        "The takeaway, before anything else."
+      ],
+      [
+        "Standards & marks",
+        "The mark or number, what it means and where to verify it."
+      ],
+      [
+        "Below the surface",
+        "The things insiders know and most people miss; the most overlooked in red."
+      ],
+      [
+        "How it works",
+        "The mechanism, with a figure where numbers help."
+      ],
+      [
+        "Sources",
+        "Laws, standards, regulators and studies. Every point says whether its claim has been checked against the original."
+      ]
+    ],
+    "logH": "Changelog",
+    "home": "Home",
+    "upd": "Updated",
+    "min": "{m} min read",
+    "nstd": "{n} standards",
+    "nhid": "{n} hidden points",
+    "concl": "In one line",
+    "stdH": "Standards & marks",
+    "hidH": "Below the surface",
+    "whyH": "How it works",
+    "srcH": "Sources",
+    "th": [
+      "Mark or standard",
+      "What it means",
+      "Verify at"
+    ],
+    "inCat": "More in this field",
+    "prev": "Previous",
+    "next": "Next",
+    "over": "most overlooked",
+    "idxH": "Standards index",
+    "idxP": "Every mark, code and standard on this site, grouped by field. Search by number or keyword.",
+    "search": "Search standards, e.g. 3C, GB 4806, UV400, CADR",
+    "none": "No match. Try another number or word.",
+    "topicCol": "Topic",
+    "disc": "For general education; not a substitute for a doctor, pharmacist or testing lab. Standards change; the latest official text prevails.",
+    "foot": "Designed and built by Miller-Lu-622",
+    "classic": "Classic design",
+    "packHead": "Back of pack · claims",
+    "lampAria": "A product label of marketing claims; under a UV light each claim reveals the hidden fact beneath it.",
+    "lampHint": "Move your cursor to shine the UV light",
+    "lampTap": "Tap the label to move the light",
+    "revealAll": "Reveal all",
+    "hideAll": "Back to the torch",
+    "discover": "Discover",
+    "discBtn": "Show me something I didn’t know",
+    "another": "Another one",
+    "readTopic": "Read the topic",
+    "uncov": "{n} of {m} hidden points uncovered",
+    "dKick": "Below the surface",
+    "claims": [
+      [
+        "100% natural",
+        "Gentle, plant-based formula"
+      ],
+      [
+        "Food grade",
+        "Safe for all food contact"
+      ],
+      [
+        "Antibacterial · heals fast",
+        "Soothes rashes in one use"
+      ],
+      [
+        "Formaldehyde-free",
+        "Eco board, healthy home"
+      ],
+      [
+        "SPF 50+",
+        "All-day protection"
+      ],
+      [
+        "Dissolve in warm water",
+        "Rinse twice daily"
+      ]
+    ],
+    "truths": [
+      [
+        "Natural isn’t a safety standard: slimming and herbal products are the most often spiked",
+        "Pharmacy & supplements"
+      ],
+      [
+        "“Food grade” alone means little: look for GB 4806 and the number in the triangle",
+        "Home & materials"
+      ],
+      [
+        "A disinfectant code (卫消证字) can’t legally treat anything; fast results can mean hidden steroids",
+        "Children & parenting"
+      ],
+      [
+        "There’s no “formaldehyde-free” grade: ask for ENF and the test report",
+        "Home & materials"
+      ],
+      [
+        "SPF is measured at 2 mg/cm²; a thin layer gives a fraction of it",
+        "Beauty & personal care"
+      ],
+      [
+        "Warm tap water can carry a brain-eating amoeba: boil first, then cool",
+        "Medical devices"
+      ]
+    ],
+    "archLink": "How it’s built",
+    "v6Link": "Single-file version",
+    "oceanLink": "Ocean design",
+    "topH": "Most uncovered",
+    "topP": "The hidden points readers have uncovered most, from the progress service.",
+    "readers": "{n} readers",
+    "modeLive": "live microservices",
+    "modeStatic": "static snapshot",
+    "yourH": "Your progress",
+    "yourP": "What you uncover is remembered in this browser{sync}.",
+    "yourSync": " and synced anonymously",
+    "evChecked": "Checked against the original · {d}",
+    "evCited": "Cited · not yet checked against the original",
+    "evOpen": "Source needed",
+    "evSum": "{c} of {n} checked against the original",
+    "evHow": "Each point carries a mark. Checked: on that date its claim was compared with the official text of the source. Cited: a source is given, but the claim hasn’t been compared with it line by line yet. Source needed: common guidance that still needs a reliable source behind it.",
+    "evSite": "{c} checked against the original · {s} cited · {o} still need a source",
+    "kinds": {
+      "law": "Law",
+      "standard": "Standard",
+      "regulator": "Regulator",
+      "health": "Health agency",
+      "research": "Research",
+      "body": "Industry body"
+    },
+    "evSumNone": "{s} of {n} cited · not yet checked against the original"
   },
-  "methH": "How every topic is built",
-  "meth": [
-   [
-    "In one line",
-    "The takeaway, before anything else."
-   ],
-   [
-    "Standards & marks",
-    "The mark or number, what it means and where to verify it."
-   ],
-   [
-    "Below the surface",
-    "The things insiders know and most people miss; the most overlooked in red."
-   ],
-   [
-    "How it works",
-    "The mechanism, with a figure where numbers help."
-   ],
-   [
-    "Sources",
-    "Regulators, standards and peer-reviewed studies."
-   ]
-  ],
-  "logH": "Changelog",
-  "home": "Home",
-  "upd": "Updated",
-  "min": "{m} min read",
-  "nstd": "{n} standards",
-  "nhid": "{n} hidden points",
-  "concl": "In one line",
-  "stdH": "Standards & marks",
-  "hidH": "Below the surface",
-  "whyH": "How it works",
-  "srcH": "Sources",
-  "th": [
-   "Mark or standard",
-   "What it means",
-   "Verify at"
-  ],
-  "inCat": "More in this field",
-  "prev": "Previous",
-  "next": "Next",
-  "over": "most overlooked",
-  "idxH": "Standards index",
-  "idxP": "Every mark, code and standard on this site, grouped by field. Search by number or keyword.",
-  "search": "Search standards, e.g. 3C, GB 4806, UV400, CADR",
-  "none": "No match. Try another number or word.",
-  "topicCol": "Topic",
-  "disc": "For general education; not a substitute for a doctor, pharmacist or testing lab. Standards change; the latest official text prevails.",
-  "foot": "Designed and built by Miller-Lu-622",
-  "classic": "Classic design",
-  "packHead": "Back of pack · claims",
-  "lampAria": "A product label of marketing claims; under a UV light each claim reveals the hidden fact beneath it.",
-  "lampHint": "Move your cursor to shine the UV light",
-  "lampTap": "Tap the label to move the light",
-  "revealAll": "Reveal all",
-  "hideAll": "Back to the torch",
-  "discover": "Discover",
-  "discBtn": "Show me something I didn’t know",
-  "another": "Another one",
-  "readTopic": "Read the topic",
-  "uncov": "{n} of {m} hidden points uncovered",
-  "dKick": "Below the surface",
-  "claims": [
-   [
-    "100% natural",
-    "Gentle, plant-based formula"
-   ],
-   [
-    "Food grade",
-    "Safe for all food contact"
-   ],
-   [
-    "Antibacterial · heals fast",
-    "Soothes rashes in one use"
-   ],
-   [
-    "Formaldehyde-free",
-    "Eco board, healthy home"
-   ],
-   [
-    "SPF 50+",
-    "All-day protection"
-   ],
-   [
-    "Dissolve in warm water",
-    "Rinse twice daily"
-   ]
-  ],
-  "truths": [
-   [
-    "Natural isn’t a safety standard: slimming and herbal products are the most often spiked",
-    "Pharmacy & supplements"
-   ],
-   [
-    "“Food grade” alone means little: look for GB 4806 and the number in the triangle",
-    "Home & materials"
-   ],
-   [
-    "A disinfectant code (卫消证字) can’t legally treat anything; fast results can mean hidden steroids",
-    "Children & parenting"
-   ],
-   [
-    "There’s no “formaldehyde-free” grade: ask for ENF and the test report",
-    "Home & materials"
-   ],
-   [
-    "SPF is measured at 2 mg/cm²; a thin layer gives a fraction of it",
-    "Beauty & personal care"
-   ],
-   [
-    "Warm tap water can carry a brain-eating amoeba: boil first, then cool",
-    "Medical devices"
-   ]
-  ],
-  "archLink": "How it’s built",
-  "v6Link": "Single-file version",
-  "oceanLink": "Ocean design",
-  "topH": "Most uncovered",
-  "topP": "The hidden points readers have uncovered most, from the progress service.",
-  "readers": "{n} readers",
-  "modeLive": "live microservices",
-  "modeStatic": "static snapshot",
-  "yourH": "Your progress",
-  "yourP": "What you uncover is remembered in this browser{sync}.",
-  "yourSync": " and synced anonymously"
- },
- "zh": {
-  "brand": "水面之下",
-  "navA": "领域",
-  "navB": "标准",
-  "navS": "场景",
-  "navT": "物品索引",
-  "sTxt": "搜索",
-  "sPh": "搜索一样东西、一个场景或一条标准…",
-  "hint": "↑ ↓ 选择 · 回车打开 · Esc 关闭",
-  "findH": "换个方式找",
-  "findP": "可以从领域、生活里的某个场景、一样具体的东西，或者它上面印着的编号开始。",
-  "find": [
-   [
-    "grid",
-    "按领域",
-    "从食品到维权的九个领域",
-    "#fields"
-   ],
-   [
-    "compass",
-    "按场景",
-    "搬家、有了宝宝、冬天、出行…",
-    "#situations"
-   ],
-   [
-    "tag",
-    "按物品",
-    "大米、充电宝、隐形眼镜、蜂蜜…",
-    "#things"
-   ],
-   [
-    "seal",
-    "按标准",
-    "3C、GB 4806、UV400、CADR…",
-    "#standards"
-   ]
-  ],
-  "sitH": "场景",
-  "sitP": "从你生活里正在发生的事开始，每个场景汇集了与它相关的主题。",
-  "sitOpen": "查看主题",
-  "thgH": "物品索引",
-  "thgP": "本站涉及的所有东西，按字母排列。点一样东西，直接跳到讲它的主题。",
-  "thgF": "筛选物品，例如 大米、电池、隐形眼镜",
-  "noRes": "没有找到，换个更简单的词试试。",
-  "g_thing": "物品",
-  "g_scene": "场景",
-  "g_topic": "主题",
-  "g_field": "领域",
-  "g_std": "标准",
-  "kick": "拿灯照一照",
-  "h1": "每样东西都有小字，大多数是看不见的。",
-  "lede": "把光移到标签上。每一句宣传语下面，都藏着行业知道却很少明说的事：真正的审批级别、真正的标准，以及显而易见的风险下面的那一个。",
-  "st": [
-   "个领域",
-   "个主题",
-   "条隐藏信息",
-   "你已揭开"
-  ],
-  "browse": "按自己的方式找",
-  "stdIdx": "标准索引",
-  "fieldsH": "领域",
-  "fieldsP": "每个领域下有若干主题，每个主题给出一句话结论、背后的标准，以及水面之下的事。",
-  "newH": "最新加入",
-  "topics": "个主题",
-  "explore": "进入",
-  "berg": {
-   "see": "你看到的",
-   "seeT": "标签、宣传语、价格",
-   "wl": "水面之下",
-   "u": [
-    "审批级别",
-    "执行标准",
-    "隐藏污染物",
-    "作用原理",
-    "使用陷阱"
-   ]
-  },
-  "methH": "每个主题怎么写",
-  "meth": [
-   [
-    "一句话",
-    "先给结论。"
-   ],
-   [
-    "标准与标识",
-    "标志或编号、代表什么、去哪核对。"
-   ],
-   [
-    "水面之下",
-    "业内都知道、大多数人会忽略的事，红色是最容易忽略的。"
-   ],
-   [
-    "原理",
-    "背后的机制，需要数字时配一张图。"
-   ],
-   [
-    "来源",
-    "监管机构、标准和同行评议研究。"
-   ]
-  ],
-  "logH": "更新记录",
-  "home": "首页",
-  "upd": "更新",
-  "min": "阅读约 {m} 分钟",
-  "nstd": "{n} 条标准",
-  "nhid": "{n} 条隐藏信息",
-  "concl": "一句话",
-  "stdH": "标准与标识",
-  "hidH": "水面之下",
-  "whyH": "原理",
-  "srcH": "来源",
-  "th": [
-   "标志或标准",
-   "代表什么",
-   "去哪核对"
-  ],
-  "inCat": "同领域主题",
-  "prev": "上一篇",
-  "next": "下一篇",
-  "over": "条最易忽略",
-  "idxH": "标准索引",
-  "idxP": "本站提到的所有标志、编号和标准，按领域排列。可以按编号或关键词搜索。",
-  "search": "搜索标准，例如 3C、GB 4806、UV400、CADR",
-  "none": "没有匹配的条目，换个编号或关键词试试。",
-  "topicCol": "主题",
-  "disc": "科普整理，不替代医生、药师或检测机构的意见；标准会更新，以官方最新发布为准。",
-  "foot": "设计与制作：Miller-Lu-622",
-  "classic": "经典版",
-  "packHead": "包装背面 · 宣传语",
-  "lampAria": "一张印着宣传语的商品标签，在紫外光下，每句宣传语下面都会显出隐藏的事实。",
-  "lampHint": "移动鼠标，用紫外灯照一照",
-  "lampTap": "点一下标签，移动光照的位置",
-  "revealAll": "全部显出来",
-  "hideAll": "回到手电模式",
-  "discover": "随机揭秘",
-  "discBtn": "告诉我一件我不知道的事",
-  "another": "再来一条",
-  "readTopic": "看完整主题",
-  "uncov": "已揭开 {n} / {m} 条隐藏信息",
-  "dKick": "水面之下",
-  "claims": [
-   [
-    "100% 纯天然",
-    "温和植物配方"
-   ],
-   [
-    "食品级",
-    "可接触所有食物"
-   ],
-   [
-    "抑菌 · 一抹就好",
-    "一次就能舒缓红疹"
-   ],
-   [
-    "无醛添加",
-    "环保板材，健康家居"
-   ],
-   [
-    "SPF 50+",
-    "全天候防护"
-   ],
-   [
-    "溶于温水",
-    "每日冲洗两次"
-   ]
-  ],
-  "truths": [
-   [
-    "“天然”不是安全标准：减肥类和草本类产品最常被非法添加",
-    "医药与保健"
-   ],
-   [
-    "只写“食品级”意义不大：要看 GB 4806 和底部三角里的数字",
-    "家居与材料"
-   ],
-   [
-    "消字号（卫消证字）依法不能治病；见效太快可能藏着激素",
-    "母婴育儿"
-   ],
-   [
-    "并没有“无醛”这个等级：要问 ENF 等级和检测报告",
-    "家居与材料"
-   ],
-   [
-    "SPF 按 2 mg/cm² 测得；薄薄一层只有一小部分效果",
-    "美妆个护"
-   ],
-   [
-    "温热的自来水可能有“食脑虫”：先烧开，再放凉",
-    "医疗器械"
-   ]
-  ],
-  "archLink": "技术架构",
-  "v6Link": "单文件版",
-  "oceanLink": "深海版",
-  "topH": "最多人揭开",
-  "topP": "读者揭开最多的隐藏信息，数据来自进度服务。",
-  "readers": "{n} 位读者",
-  "modeLive": "在线微服务",
-  "modeStatic": "静态快照",
-  "yourH": "你的进度",
-  "yourP": "你揭开的内容记在这个浏览器里{sync}。",
-  "yourSync": "，并匿名同步"
- }
+  "zh": {
+    "brand": "水面之下",
+    "navA": "领域",
+    "navB": "标准",
+    "navS": "场景",
+    "navT": "物品索引",
+    "sTxt": "搜索",
+    "sPh": "搜索一样东西、一个场景或一条标准…",
+    "hint": "↑ ↓ 选择 · 回车打开 · Esc 关闭",
+    "findH": "换个方式找",
+    "findP": "可以从领域、生活里的某个场景、一样具体的东西，或者它上面印着的编号开始。",
+    "find": [
+      [
+        "grid",
+        "按领域",
+        "从食品到维权的九个领域",
+        "#fields"
+      ],
+      [
+        "compass",
+        "按场景",
+        "搬家、有了宝宝、冬天、出行…",
+        "#situations"
+      ],
+      [
+        "tag",
+        "按物品",
+        "大米、充电宝、隐形眼镜、蜂蜜…",
+        "#things"
+      ],
+      [
+        "seal",
+        "按标准",
+        "3C、GB 4806、UV400、CADR…",
+        "#standards"
+      ]
+    ],
+    "sitH": "场景",
+    "sitP": "从你生活里正在发生的事开始，每个场景汇集了与它相关的主题。",
+    "sitOpen": "查看主题",
+    "thgH": "物品索引",
+    "thgP": "本站涉及的所有东西，按字母排列。点一样东西，直接跳到讲它的主题。",
+    "thgF": "筛选物品，例如 大米、电池、隐形眼镜",
+    "noRes": "没有找到，换个更简单的词试试。",
+    "g_thing": "物品",
+    "g_scene": "场景",
+    "g_topic": "主题",
+    "g_field": "领域",
+    "g_std": "标准",
+    "kick": "拿灯照一照",
+    "h1": "每样东西都有小字，大多数是看不见的。",
+    "lede": "把光移到标签上。每一句宣传语下面，都藏着行业知道却很少明说的事：真正的审批级别、真正的标准，以及显而易见的风险下面的那一个。",
+    "st": [
+      "个领域",
+      "个主题",
+      "条隐藏信息",
+      "你已揭开"
+    ],
+    "browse": "按自己的方式找",
+    "stdIdx": "标准索引",
+    "fieldsH": "领域",
+    "fieldsP": "每个领域下有若干主题，每个主题给出一句话结论、背后的标准，以及水面之下的事。",
+    "newH": "最新加入",
+    "topics": "个主题",
+    "explore": "进入",
+    "berg": {
+      "see": "你看到的",
+      "seeT": "标签、宣传语、价格",
+      "wl": "水面之下",
+      "u": [
+        "审批级别",
+        "执行标准",
+        "隐藏污染物",
+        "作用原理",
+        "使用陷阱"
+      ]
+    },
+    "methH": "每个主题怎么写",
+    "meth": [
+      [
+        "一句话",
+        "先给结论。"
+      ],
+      [
+        "标准与标识",
+        "标志或编号、代表什么、去哪核对。"
+      ],
+      [
+        "水面之下",
+        "业内都知道、大多数人会忽略的事，红色是最容易忽略的。"
+      ],
+      [
+        "原理",
+        "背后的机制，需要数字时配一张图。"
+      ],
+      [
+        "来源",
+        "法律、标准、监管机构和研究。每条信息都标明是否已对照原文核对。"
+      ]
+    ],
+    "logH": "更新记录",
+    "home": "首页",
+    "upd": "更新",
+    "min": "阅读约 {m} 分钟",
+    "nstd": "{n} 条标准",
+    "nhid": "{n} 条隐藏信息",
+    "concl": "一句话",
+    "stdH": "标准与标识",
+    "hidH": "水面之下",
+    "whyH": "原理",
+    "srcH": "来源",
+    "th": [
+      "标志或标准",
+      "代表什么",
+      "去哪核对"
+    ],
+    "inCat": "同领域主题",
+    "prev": "上一篇",
+    "next": "下一篇",
+    "over": "条最易忽略",
+    "idxH": "标准索引",
+    "idxP": "本站提到的所有标志、编号和标准，按领域排列。可以按编号或关键词搜索。",
+    "search": "搜索标准，例如 3C、GB 4806、UV400、CADR",
+    "none": "没有匹配的条目，换个编号或关键词试试。",
+    "topicCol": "主题",
+    "disc": "科普整理，不替代医生、药师或检测机构的意见；标准会更新，以官方最新发布为准。",
+    "foot": "设计与制作：Miller-Lu-622",
+    "classic": "经典版",
+    "packHead": "包装背面 · 宣传语",
+    "lampAria": "一张印着宣传语的商品标签，在紫外光下，每句宣传语下面都会显出隐藏的事实。",
+    "lampHint": "移动鼠标，用紫外灯照一照",
+    "lampTap": "点一下标签，移动光照的位置",
+    "revealAll": "全部显出来",
+    "hideAll": "回到手电模式",
+    "discover": "随机揭秘",
+    "discBtn": "告诉我一件我不知道的事",
+    "another": "再来一条",
+    "readTopic": "看完整主题",
+    "uncov": "已揭开 {n} / {m} 条隐藏信息",
+    "dKick": "水面之下",
+    "claims": [
+      [
+        "100% 纯天然",
+        "温和植物配方"
+      ],
+      [
+        "食品级",
+        "可接触所有食物"
+      ],
+      [
+        "抑菌 · 一抹就好",
+        "一次就能舒缓红疹"
+      ],
+      [
+        "无醛添加",
+        "环保板材，健康家居"
+      ],
+      [
+        "SPF 50+",
+        "全天候防护"
+      ],
+      [
+        "溶于温水",
+        "每日冲洗两次"
+      ]
+    ],
+    "truths": [
+      [
+        "“天然”不是安全标准：减肥类和草本类产品最常被非法添加",
+        "医药与保健"
+      ],
+      [
+        "只写“食品级”意义不大：要看 GB 4806 和底部三角里的数字",
+        "家居与材料"
+      ],
+      [
+        "消字号（卫消证字）依法不能治病；见效太快可能藏着激素",
+        "母婴育儿"
+      ],
+      [
+        "并没有“无醛”这个等级：要问 ENF 等级和检测报告",
+        "家居与材料"
+      ],
+      [
+        "SPF 按 2 mg/cm² 测得；薄薄一层只有一小部分效果",
+        "美妆个护"
+      ],
+      [
+        "温热的自来水可能有“食脑虫”：先烧开，再放凉",
+        "医疗器械"
+      ]
+    ],
+    "archLink": "技术架构",
+    "v6Link": "单文件版",
+    "oceanLink": "深海版",
+    "topH": "最多人揭开",
+    "topP": "读者揭开最多的隐藏信息，数据来自进度服务。",
+    "readers": "{n} 位读者",
+    "modeLive": "在线微服务",
+    "modeStatic": "静态快照",
+    "yourH": "你的进度",
+    "yourP": "你揭开的内容记在这个浏览器里{sync}。",
+    "yourSync": "，并匿名同步",
+    "evChecked": "已对照原文核对 · {d}",
+    "evCited": "有出处 · 尚未逐条对照原文",
+    "evOpen": "待补出处",
+    "evSum": "{c}/{n} 条已对照原文核对",
+    "evHow": "每条信息都有标记。已核对：在标注日期把这条说法和来源的官方原文对照过。有出处：给出了来源，但还没逐条对照原文。待补出处：常见的经验做法，还需要找到可靠来源支撑。",
+    "evSite": "{c} 条已对照原文 · {s} 条有出处 · {o} 条待补出处",
+    "kinds": {
+      "law": "法律法规",
+      "standard": "标准",
+      "regulator": "监管机构",
+      "health": "卫生机构",
+      "research": "研究",
+      "body": "行业组织"
+    },
+    "evSumNone": "{s}/{n} 条有出处 · 尚未对照原文"
+  }
 }

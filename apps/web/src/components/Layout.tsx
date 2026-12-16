@@ -1,7 +1,8 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import { NavLink, Outlet, ScrollRestoration, useMatch } from 'react-router';
 import { api } from '../api';
-import { useLang, useT } from '../i18n';
+import { LangProvider, useLang, useLangPath, useT } from '../i18n';
+import { boot } from '../lib/hooks';
 import { hydrate } from '../lib/progress';
 import { Discover } from './Discover';
 import { SearchPalette } from './SearchPalette';
@@ -17,7 +18,8 @@ function Header() {
   const t = useT();
   const { lang, setLang } = useLang();
   const { openSearch, openDiscover } = useUI();
-  const nav = (to: string, label: string, end = false) => <NavLink to={to} end={end} viewTransition>{label}</NavLink>;
+  const lp = useLangPath();
+  const nav = (to: string, label: string, end = false) => <NavLink to={lp(to)} end={end} viewTransition>{label}</NavLink>;
   return (
     <header className="top">
       <div className="wrap">
@@ -29,7 +31,7 @@ function Header() {
           {nav('/', t.navA, true)}{nav('/situations', t.navS)}{nav('/things', t.navT)}{nav('/standards', t.navB)}
         </nav>
         <button type="button" className="sbtn dbtn" onClick={openDiscover} aria-label={t.discover}><span className="ic">{EYE}</span><span>{t.discover}</span></button>
-        <button type="button" className="sbtn" onClick={openSearch} aria-label={t.sTxt}><span className="ic">{SEARCH}</span><span>{t.sTxt}</span><kbd>⌘K</kbd></button>
+        <button type="button" className="sbtn" onClick={openSearch} aria-keyshortcuts="Meta+K Control+K"><span className="ic">{SEARCH}</span><span>{t.sTxt}</span><kbd aria-hidden="true">⌘K</kbd></button>
         <div className="lang" role="group" aria-label="Language">
           {(['en', 'zh'] as const).map((l) => (
             <button key={l} type="button" aria-pressed={lang === l} onClick={() => lang !== l && setLang(l)}>{l === 'en' ? 'EN' : '中'}</button>
@@ -56,12 +58,19 @@ function Footer() {
   );
 }
 
+/** Root route: the language comes from the URL, so the provider sits inside the router. */
 export function Layout() {
+  return <LangProvider><Shell /></LangProvider>;
+}
+
+function Shell() {
   const [search, setSearch] = useState(false);
   const [discover, setDiscover] = useState(false);
-  const onTopic = useMatch('/topics/:id');
+  const onTopicEn = useMatch('/topics/:id');
+  const onTopicZh = useMatch('/zh/topics/:id');
+  const onTopic = onTopicEn ?? onTopicZh;
 
-  useEffect(() => { void hydrate(); }, []);
+  useEffect(() => { boot.hydrating = false; void hydrate(); }, []);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement)?.tagName?.toLowerCase();

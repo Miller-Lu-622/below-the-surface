@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -p tsconfig.json && vite build",
-    "build:pages": "vite build --base=/below-the-surface/",
+    "build:pages": "vite build --base=/below-the-surface/ && vite build --ssr src/entry-server.tsx --outDir dist-ssr --base=/below-the-surface/ && tsx scripts/prerender.ts",
     "preview": "vite preview",
     "typecheck": "tsc -p tsconfig.json"
   },

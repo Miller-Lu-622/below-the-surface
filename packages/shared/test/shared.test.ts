@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { catalog, groupByInitial, hiddenPool, pickDiscover, SearchEngine, searchDocs, standardsOf, thingsOf, tokenize } from '../src';
+import { catalog, groupByInitial, hiddenPool, pickDiscover, SearchEngine, searchDocs, standardsOf, statusOf, tally, thingsOf, tokenize, Topic } from '../src';
 import { CircuitBreaker, MemoryBus } from '../src/server';
 import { loadSeed } from '../../../services/content/src/seed';
 
@@ -16,6 +16,31 @@ describe('seed data', () => {
     const c = catalog(snap);
     expect(c.totals.hidden.en).toBe(c.totals.hidden.zh);
     expect(c.topics[0]).toMatchObject({ _id: 'rice-metals', en: { marks: expect.any(Array) } });
+  });
+});
+
+describe('evidence', () => {
+  const base = data.topics.find((t) => t._id === 'labor-disputes')!;
+  it('gives every hidden point one evidence record, and only checks sourced claims', () => {
+    for (const t of data.topics) expect(t.evidence).toHaveLength(t.en.hidden.length);
+    const c = catalog(snap).totals.evidence;
+    expect(c.checked + c.cited + c.open).toBe(catalog(snap).totals.hidden.en);
+    expect(c.checked).toBeGreaterThan(0);
+  });
+  it('rejects refs to missing sources, checks without a source and missing records', () => {
+    const bad = (evidence: unknown) => Topic.safeParse({ ...base, evidence }).success;
+    expect(bad(base.evidence)).toBe(true);
+    expect(bad(base.evidence.map((e, i) => (i ? e : { ...e, refs: [99] })))).toBe(false);
+    expect(bad(base.evidence.map((e, i) => (i ? e : { refs: [], checked: '2026-01-01' })))).toBe(false);
+    expect(bad(base.evidence.slice(1))).toBe(false);
+  });
+  it('tallies status and the latest check', () => {
+    const ev = [{ refs: [0], checked: '2026-01-02' }, { refs: [0], checked: '2026-03-01' }, { refs: [1], checked: null }, { refs: [], checked: null }];
+    expect(ev.map(statusOf)).toEqual(['checked', 'checked', 'cited', 'open']);
+    expect(tally(ev)).toEqual({ checked: 2, cited: 1, open: 1, lastChecked: '2026-03-01' });
+  });
+  it('carries status into the Discover pool', () => {
+    expect(hiddenPool(data.topics, 'en').find((r) => r.key === 'labor-disputes:4')!.status).toBe('checked');
   });
 });
 

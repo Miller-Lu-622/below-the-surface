@@ -61,8 +61,11 @@ function liveApi(base: string): Api {
 }
 
 /* ---------- static: GitHub Pages, no backend ---------- */
+let snap: Promise<Snapshot> | null = null;
+/** Prerendering hands the snapshot over directly instead of fetching it. */
+export const primeSnapshot = (s: Snapshot) => { snap = Promise.resolve(s); };
+
 function staticApi(snapshotUrl: string): Api {
-  let snap: Promise<Snapshot> | null = null;
   const load = () => (snap ??= get<Snapshot>(snapshotUrl));
   const engines = new Map<Lang, SearchEngine>();
   const engine = async (lang: Lang) => {

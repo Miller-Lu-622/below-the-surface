@@ -48,7 +48,7 @@ const SERVICES: { id: string; name: string; port: number; store: Bi; role: Bi; p
   },
 ];
 
-const STACK = ['MongoDB 7', 'Express 5', 'React 19', 'Node.js 22+', 'TypeScript', 'NATS', 'zod', 'TanStack Query', 'React Router 7', 'Vite', 'Vitest + Supertest', 'Docker Compose', 'GitHub Actions'];
+const STACK = ['MongoDB 7', 'Express 5', 'React 19', 'Node.js 22+', 'TypeScript', 'NATS', 'zod', 'TanStack Query', 'React Router 7', 'Vite', 'SSG + hydration', 'Vitest + Supertest', 'Playwright + axe', 'Lighthouse CI', 'Docker Compose', 'GitHub Actions'];
 
 function Diagram() {
   const box = (x: number, y: number, w: number, h: number, title: string, sub: string, cls = '') => (
@@ -104,12 +104,12 @@ export function Architecture() {
           <b>{live ? (z ? '在线模式' : 'Live mode') : (z ? '静态模式' : 'Static mode')}</b>
           <span>{live
             ? (z ? '这个页面正通过网关调用各个微服务，下面的状态每 5 秒刷新一次。' : 'This page is talking to the microservices through the gateway; status below refreshes every 5 s.')
-            : (z ? '你正在看 GitHub Pages 版本：没有服务器，数据来自构建时导出的快照，搜索在浏览器里运行。用 docker compose up 可以在本地跑完整的微服务版本。' : 'You’re on the GitHub Pages build: no server, data comes from a snapshot exported at build time and search runs in your browser. Run docker compose up for the full microservices stack.')}</span>
+            : (z ? '你正在看 GitHub Pages 版本：没有服务器，每个页面在构建时预渲染成 HTML，再由 React 接管；数据来自构建时导出的快照，搜索在浏览器里运行。用 docker compose up 可以在本地跑完整的微服务版本。' : 'You’re on the GitHub Pages build: no server. Every page is prerendered to HTML at build time and then hydrated by React; data comes from a snapshot exported at build time and search runs in your browser. Run docker compose up for the full microservices stack.')}</span>
           {live && health && <span className="pill">{`bus: ${health.bus} · breakers: ${Object.entries(health.breakers).map(([k, v]) => `${k} ${v}`).join(', ')}`}</span>}
         </div>
       </Band>
       <Band className="zr" style={{ paddingTop: 8 }}>
-        <div className="card archcard"><Diagram /></div>
+        <div className="card archcard" tabIndex={0} role="region" aria-label={z ? '架构图' : 'Architecture diagram'}><Diagram /></div>
         <div className="svcs st">
           {SERVICES.map((s, i) => {
             const stt = live ? status(s.id) : undefined;
@@ -143,7 +143,7 @@ export function Architecture() {
           </section>
           <section className="sec">
             <h2>{z ? '本地运行' : 'Run it locally'}</h2>
-            <pre className="code"><code>{`git clone https://github.com/Miller-Lu-622/below-the-surface
+            <pre className="code" tabIndex={0}><code>{`git clone https://github.com/Miller-Lu-622/below-the-surface
 cd below-the-surface
 docker compose -f infra/docker-compose.yml up --build
 # web → http://localhost:8080   API docs → http://localhost:8080/api/docs/`}</code></pre>

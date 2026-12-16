@@ -2,7 +2,7 @@
 
 **What every industry knows and rarely says.** A bilingual (English / 中文) field guide to the hidden information behind everyday things and everyday systems: the standards and marks, approval tiers, unseen contaminants and usage traps, and the channels, deadlines and framing that decide whether a report, complaint or dispute goes anywhere. It is built as a **MERN application split into microservices**.
 
-**Live (static build):** https://miller-lu-622.github.io/below-the-surface/ · **Architecture page:** [`#/architecture`](https://miller-lu-622.github.io/below-the-surface/#/architecture)
+**Live (static build):** https://miller-lu-622.github.io/below-the-surface/ · **Architecture page:** [`/architecture`](https://miller-lu-622.github.io/below-the-surface/architecture/) · **中文:** [`/zh/`](https://miller-lu-622.github.io/below-the-surface/zh/)
 
 ![Below the Surface](docs/screenshot.png)
 
@@ -35,6 +35,10 @@ flowchart TB
 
 - **Live:** `VITE_API_URL=/api`; every view calls the gateway, and progress syncs to the progress service.
 - **Static:** no `VITE_API_URL`; the app loads `data/snapshot.json` and runs `catalog()`, `thingsOf()`, `SearchEngine` etc. in the browser. This is what GitHub Pages serves.
+
+**Prerendered, then hydrated.** The Pages build renders every route in both languages to HTML at build time (122 pages), using the same React tree and route loaders as the browser (`apps/web/src/entry-server.tsx`, `apps/web/scripts/prerender.ts`). Each page ships its own title, description, canonical URL, `hreflang` alternates, Open Graph tags and, for topics, `Article` JSON-LD with its citations, plus a `sitemap.xml`. Pages read fine with JavaScript off; with it on, React hydrates the HTML. The language is part of the address (`/topics/x`, `/zh/topics/x`), and links from the old hash-routed versions (`#/topics/x`, `#nasal-rinse`) are upgraded on load.
+
+**Evidence, point by point.** Every hidden point records which of the topic's sources back it and whether the claim has been **checked against the original text** of that source, and when. The page shows one of three marks: *checked* (with the date), *cited* (a source is given, not yet compared line by line), or *source needed*. The schema refuses a "checked" mark without a source and source numbers that don't exist. Current state: 7 checked, 94 cited, 72 need a source; the [CHANGELOG](CHANGELOG.md) lists the official pages each check was made against.
 
 More detail and the design decisions are in [docs/architecture.md](docs/architecture.md).
 
@@ -79,6 +83,8 @@ curl "localhost:8080/api/discover?visitor=$V"
 ```bash
 npm test          # Vitest + Supertest; starts a throwaway mongod if MONGO_URL is unset
 npm run typecheck
+npm run build:pages && npm run e2e   # Playwright + axe on the Pages build, desktop and mobile
+npm run lighthouse                   # Lighthouse CI on the same build
 ```
 
 The tests cover:
@@ -87,16 +93,22 @@ The tests cover:
 - **Events:** a write publishes an event and bumps the ETag.
 - **Search:** typo tolerance, plus Chinese segmentation and single-character matches.
 - **Gateway:** composition, cache invalidation on events, degraded mode, 502 on an unreachable service, and the circuit breaker state machine.
+- **Evidence:** every point has a record, refs point at real sources, nothing is "checked" without a source.
+- **End to end (Playwright, against the Pages build as served):** prerendered HTML and metadata, reading with JavaScript off, hydration with zero console errors, language switching, old hash links, 404s, in-browser Chinese search, evidence links, progress across pages, no sideways overflow on mobile.
+- **Accessibility:** axe-core WCAG 2.1 AA on every page type in both languages; no serious or critical violations allowed.
+- **Lighthouse CI** (median of 3, mobile): accessibility ≥ 95, SEO ≥ 95, best practices ≥ 90 are enforced. Current medians: performance 93–95, accessibility 98–100, best practices 100, SEO 100.
 
-GitHub Actions run three jobs:
+GitHub Actions run four jobs:
 - Typecheck, tests (against a MongoDB service container) and build.
+- End-to-end: Pages build, Playwright, axe and Lighthouse CI, with reports kept as artifacts.
 - Docker image builds for every service.
-- A Pages deploy of the static build.
+- A Pages deploy of the static build, which ships only if its browser tests pass.
 
 ## Project structure
 
 ```
-apps/web/            React 19 SPA (ported from the single-file site); public/ holds earlier designs
+apps/web/            React 19 app, prerendered at build time (scripts/prerender.ts); public/ holds earlier designs
+e2e/                 Playwright end-to-end and axe accessibility tests
 services/gateway/    API gateway + BFF + OpenAPI
 services/content/    content service (MongoDB), seed and token CLIs
 services/search/     search service (in-memory index, event-driven rebuilds)
@@ -104,12 +116,12 @@ services/progress/   progress service (MongoDB)
 packages/shared/     zod schemas, domain logic, search engine, server toolkit
 data/seed/           content as JSON (source of truth for seeding)
 infra/               Dockerfiles, docker-compose, nginx
-scripts/             static export, test MongoDB, one-off legacy extraction
+scripts/             static export, Pages-like static server, test MongoDB, one-off data migrations
 ```
 
 ## Adding content
 
-1. Edit `data/seed/topics.json`. Each topic needs `en` and `zh`, `things` for the A–Z index, and `sources`.
+1. Edit `data/seed/topics.json`. Each topic needs `en` and `zh`, `things` for the A–Z index, `sources` (with a `kind`) and one `evidence` record per hidden point: `refs` to the sources that back it, and `checked` only once the claim has been compared with the source's original text.
 2. Add the topic to any matching situation in `situations.json`.
 3. Run `npm test`, which validates the schemas and the references between files.
 4. Run `npm run seed`.

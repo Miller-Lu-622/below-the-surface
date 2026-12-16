@@ -18,9 +18,8 @@ export const visitorId: string = (() => {
 })();
 
 let seen = new Set<string>(read<string[]>(SKEY, []));
-let version = 0;
 const listeners = new Set<() => void>();
-const emit = () => { version++; listeners.forEach((l) => l()); };
+const emit = () => listeners.forEach((l) => l());
 
 let pending = new Set<string>();
 let timer: ReturnType<typeof setTimeout> | null = null;
@@ -54,11 +53,12 @@ export async function hydrate() {
   } catch { /* progress service down: keep working locally */ }
 }
 
-addEventListener('pagehide', () => { void flush(); });
+if (typeof addEventListener === 'function') addEventListener('pagehide', () => { void flush(); });
 
 const subscribe = (l: () => void) => { listeners.add(l); return () => listeners.delete(l); };
-export function useSeen() {
-  useSyncExternalStore(subscribe, () => version);
-  return seen;
+const NONE: ReadonlySet<string> = new Set();
+/** Prerendered HTML is built with nothing uncovered; the browser's own progress appears right after hydration. */
+export function useSeen(): ReadonlySet<string> {
+  return useSyncExternalStore(subscribe, () => seen, () => NONE);
 }
 export const getSeen = () => seen;

@@ -38,6 +38,10 @@ This is eventual consistency: a search can lag a write by a few hundred millisec
 
 **7. Caching.** The content version is a hash of each collection's count and latest `updatedAt`. It serves as a strong ETag on `/catalog` and `/snapshot`, so revalidation costs a `304`. TanStack Query caches on the client.
 
+**8. Prerender with the browser's own code.** The Pages build has no server, but search engines, social previews and readers without JavaScript should still get real pages. Rather than a second rendering path, the route table (with loaders that fill the TanStack Query cache) is shared: `createStaticHandler` + `renderToString` produce each page at build time, and the browser waits for the same loaders before `hydrateRoot`, so the first client render matches the HTML. Anything that differs between server and browser (stored progress, media queries) is read through `useSyncExternalStore` with an explicit server value, so hydration never mismatches. The language moved from app state into the URL so each language has its own prerendered, indexable address.
+
+**9. Evidence as data, not prose.** "Checked against the original" is a property of each claim, stored next to it (`evidence[i] = { refs, checked }`) and validated by the schema. It is never inferred: a date is written only when someone has compared the claim with an official copy of the source. Totals are derived (`tally`) and shown per topic and site-wide, so the gap is visible rather than hidden.
+
 ## Operating
 
 - Every service exposes `/healthz` (process alive) and `/readyz` (dependencies ready: MongoDB connected, or the index built). Compose health checks gate start-up order. `/api/health` aggregates them for humans.

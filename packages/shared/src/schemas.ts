@@ -36,6 +36,18 @@ const TopicBody = z.object({
 
 export const Field = z.object({ _id: Slug, order: z.number().int().nonnegative(), en: Pair, zh: Pair });
 
+/** What a source is: it tells the reader how much weight it carries. */
+export const SourceKind = z.enum(['law', 'standard', 'regulator', 'health', 'research', 'body']);
+export const Source = z.object({ en: z.string(), zh: z.string(), url: z.string().url().nullable(), kind: SourceKind });
+
+/**
+ * Evidence for one hidden point (same index as `hidden`, language-independent).
+ * refs: indexes into `sources`. checked: the day the claim was compared with the source's
+ * original text; null until someone has.
+ */
+export const Evidence = z.object({ refs: z.array(z.number().int().nonnegative()), checked: Day.nullable() });
+export type EvidenceStatus = 'checked' | 'cited' | 'open';
+
 export const Topic = z.object({
   _id: Slug,
   field: Slug,
@@ -46,11 +58,20 @@ export const Topic = z.object({
   en: TopicBody,
   zh: TopicBody,
   things: z.object({ en: z.array(z.string().min(1)), zh: z.array(z.string().min(1)) }),
-  sources: z.array(z.object({ en: z.string(), zh: z.string(), url: z.string().url().nullable() })),
+  sources: z.array(Source),
+  evidence: z.array(Evidence),
+}).superRefine((t, ctx) => {
+  const n = t.en.hidden.length;
+  if (t.zh.hidden.length !== n) ctx.addIssue({ code: 'custom', path: ['zh', 'hidden'], message: 'en and zh need the same hidden points' });
+  if (t.evidence.length !== n) ctx.addIssue({ code: 'custom', path: ['evidence'], message: `one evidence record per hidden point (${n})` });
+  t.evidence.forEach((e, i) => {
+    if (e.refs.some((r) => r >= t.sources.length)) ctx.addIssue({ code: 'custom', path: ['evidence', i, 'refs'], message: 'refers to a missing source' });
+    if (e.checked && !e.refs.length) ctx.addIssue({ code: 'custom', path: ['evidence', i, 'checked'], message: 'checked against what? add a source' });
+  });
 });
 
 /** Body accepted by the admin write API: the id comes from the URL. */
-export const TopicInput = Topic.omit({ _id: true });
+export const TopicInput = Topic.innerType().omit({ _id: true });
 
 export const Situation = z.object({
   _id: Slug,
@@ -73,6 +94,8 @@ export const SeenKey = z.string().regex(/^[a-z0-9-]+:\d{1,3}$/);
 export const VisitorId = z.string().uuid();
 
 export type Standard = z.infer<typeof Standard>;
+export type Source = z.infer<typeof Source>;
+export type Evidence = z.infer<typeof Evidence>;
 export type HiddenPoint = z.infer<typeof HiddenPoint>;
 export type Field = z.infer<typeof Field>;
 export type Topic = z.infer<typeof Topic>;

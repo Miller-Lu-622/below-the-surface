@@ -1,4 +1,5 @@
 import { useParams } from 'react-router';
+import { statusOf, tally } from '@bts/shared';
 import { Crumbs, L, Loading, Md, Problem, st, Tail, Tile, useTitle, vt } from '../components/ui';
 import { fill, useLang, useT } from '../i18n';
 import { FIG } from '../lib/figures';
@@ -21,6 +22,12 @@ export function TopicPage() {
   const sib = cat.topics.filter((o) => o.field === topic.field);
   const keys = x.hidden.map((_, i) => `${topic._id}:${i}`);
   const minutes = cat.topics.find((o) => o._id === topic._id)?.[lang].minutes ?? 2;
+  const ev = tally(topic.evidence);
+  const toSource = (e: React.MouseEvent, n: number) => {
+    e.preventDefault();
+    e.stopPropagation();
+    document.getElementById(`src-${n}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
 
   return (
     <>
@@ -34,6 +41,9 @@ export function TopicPage() {
             <span>{fill(t.min, { m: minutes })}</span>
             <span>{fill(t.nstd, { n: x.standards.length })}</span>
             <span>{fill(t.nhid, { n: x.hidden.length })}</span>
+            <span className={`evm${ev.checked ? '' : ' none'}`}>
+              {ev.checked ? fill(t.evSum, { c: ev.checked, n: x.hidden.length }) : fill(t.evSumNone, { s: ev.cited, n: x.hidden.length })}
+            </span>
           </div>
         </div>
       </section>
@@ -44,7 +54,7 @@ export function TopicPage() {
             <div className="st">
               <section className="sec" style={st(0)}>
                 <h2>{t.stdH}</h2>
-                <div className="card tablewrap">
+                <div className="card tablewrap" tabIndex={0} role="region" aria-label={t.stdH}>
                   <table className="stack">
                     <thead><tr>{t.th.map((h) => <th key={h}>{h}</th>)}</tr></thead>
                     <tbody>{x.standards.map((s) => (
@@ -65,7 +75,10 @@ export function TopicPage() {
                     return (
                       <li key={k} ref={track(k)} tabIndex={0} className={`${h.critical ? 'hot ' : ''}rv${isShown(k) ? ' seen' : ''}`}
                         onClick={() => reveal(k)} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), reveal(k))}>
-                        <div><b>{h.lead}</b><span className="rd"><Md text={h.text} /></span></div>
+                        <div>
+                          <b>{h.lead}</b><span className="rd"><Md text={h.text} /></span>
+                          <Evidence e={topic.evidence[i]} onRef={toSource} />
+                        </div>
                       </li>
                     );
                   })}
@@ -79,7 +92,13 @@ export function TopicPage() {
               )}
               <section className="sec src" style={st(4)}>
                 <b>{t.srcH}</b>
-                <ol>{topic.sources.map((s) => <li key={s.en}>{s.url ? <a href={s.url} rel="noopener noreferrer">{s[lang]}</a> : s[lang]}</li>)}</ol>
+                <ol>{topic.sources.map((s, n) => (
+                  <li key={s.en} id={`src-${n + 1}`}>
+                    <i className={`kind k-${s.kind}`}>{t.kinds[s.kind]}</i>
+                    {s.url ? <a href={s.url} rel="noopener noreferrer">{s[lang]}</a> : s[lang]}
+                  </li>
+                ))}</ol>
+                <p className="evhow">{t.evHow}</p>
               </section>
             </div>
             <nav className="pn">
@@ -95,5 +114,18 @@ export function TopicPage() {
       </section>
       <Tail />
     </>
+  );
+}
+
+/** Source numbers and how far the claim has been checked. */
+function Evidence({ e, onRef }: { e: { refs: number[]; checked: string | null } | undefined; onRef: (ev: React.MouseEvent, n: number) => void }) {
+  const t = useT();
+  const status = statusOf(e);
+  const label = status === 'checked' ? fill(t.evChecked, { d: e!.checked! }) : status === 'cited' ? t.evCited : t.evOpen;
+  return (
+    <small className={`ev ev-${status}`}>
+      {e?.refs.map((r) => <a key={r} href={`#src-${r + 1}`} onClick={(x) => onRef(x, r + 1)}>[{r + 1}]</a>)}
+      <span>{label}</span>
+    </small>
   );
 }

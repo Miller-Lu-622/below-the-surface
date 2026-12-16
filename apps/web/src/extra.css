@@ -94,3 +94,25 @@ kbd{background:var(--card);border-color:var(--line)}
 .yourbox .mute{margin:10px 0 18px}
 .z3 .yourbox .btn{background:#fff;color:var(--uv)}
 .uvh .stats{margin-top:30px}
+
+/* v9 evidence marks */
+.hid small.ev{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:9px;font-size:12.5px;line-height:1.4;color:var(--mute)}
+.hid small.ev a{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11.5px;color:var(--acc);text-decoration:none;padding:1px 5px;border-radius:6px;background:var(--accs)}
+.hid small.ev a:hover{text-decoration:underline}
+.hid small.ev span{color:inherit;font-size:inherit}
+.hid small.ev span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px;background:#bdb5a6}
+.hid small.ev-checked{color:#1f6b46}
+.hid small.ev-checked span::before{content:"✓";width:auto;height:auto;background:none;font-weight:700;color:#1f8a55}
+.hid small.ev-open span::before{background:none;border:1.5px dashed #a69d8c;width:5px;height:5px}
+.ameta .evm{background:#e4f1e9;color:#1f6b46}
+.src li{scroll-margin:120px}
+.src li:target,.src li.flash{background:var(--accs);border-radius:8px}
+.src .kind{display:inline-block;font-style:normal;font-size:11px;letter-spacing:.04em;text-transform:uppercase;padding:1px 7px;margin-right:8px;border-radius:999px;background:var(--paper);color:var(--mute);vertical-align:1px}
+.src .k-law,.src .k-standard{background:#e9e4f8;color:#4a34c7}
+.src .k-regulator,.src .k-health{background:#e4f1e9;color:#1f6b46}
+.src .evhow{margin:14px 0 0;font-size:13px;line-height:1.6;max-width:70ch}
+.evsite{margin:14px 0 0;font-size:13.5px;line-height:1.55;color:rgba(255,255,255,.72)}
+/* light bar (shoal): dark value label for contrast */
+.bar .tr:has(i.s) .v.in{color:var(--ink)}
+.archcard:focus-visible,.tablewrap:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.ameta .evm.none{background:var(--paper);color:var(--mute)}

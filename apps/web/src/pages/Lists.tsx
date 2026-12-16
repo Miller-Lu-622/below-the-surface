@@ -3,7 +3,7 @@ import { Navigate, useParams } from 'react-router';
 import { groupByInitial } from '@bts/shared';
 import { SituationCard, TopicRow } from '../components/cards';
 import { Band, Crumbs, L, Loading, Problem, st, Tail, Tile, useTitle, vt } from '../components/ui';
-import { useLang, useT } from '../i18n';
+import { useLang, useLangPath, useT } from '../i18n';
 import { reduced, useCatalog, useDebounced, useStandards, useThings } from '../lib/hooks';
 
 export function FieldPage() {
@@ -142,12 +142,14 @@ export function StandardsPage() {
 export function Resolve() {
   const { '*': slug = '' } = useParams();
   const { data: cat } = useCatalog();
+  const lp = useLangPath();
   const s = slug.replace(/^\//, '');
-  if (['standards', 'things', 'situations', 'architecture'].includes(s)) return <Navigate replace to={`/${s}`} />;
+  const Go = ({ to }: { to: string }) => <Navigate replace to={lp(to)} />;
+  if (['standards', 'things', 'situations', 'architecture'].includes(s)) return <Go to={`/${s}`} />;
   if (!cat) return <Loading />;
-  if (cat.fields.some((f) => f._id === s)) return <Navigate replace to={`/fields/${s}`} />;
-  if (cat.situations.some((x) => x._id === s)) return <Navigate replace to={`/situations/${s}`} />;
-  if (cat.topics.some((x) => x._id === s)) return <Navigate replace to={`/topics/${s}`} />;
-  if (!s || ['find', 'fields', 'sit'].includes(s)) return <Navigate replace to="/" />;
+  if (cat.fields.some((f) => f._id === s)) return <Go to={`/fields/${s}`} />;
+  if (cat.situations.some((x) => x._id === s)) return <Go to={`/situations/${s}`} />;
+  if (cat.topics.some((x) => x._id === s)) return <Go to={`/topics/${s}`} />;
+  if (!s || ['find', 'fields', 'sit'].includes(s)) return <Go to={"/"} />;
   return <Problem error={{ status: 404 }} />;
 }

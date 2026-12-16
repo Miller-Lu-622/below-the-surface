@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useT } from '../i18n';
-import { reduced } from '../lib/hooks';
+import { reduced, useMedia } from '../lib/hooks';
 
 const BARCODE = <svg viewBox="0 0 64 26" aria-hidden="true"><path d="M2 2v22M5 2v22M9 2v22M11 2v22M15 2v22M19 2v22M21 2v22M26 2v22M28 2v22M31 2v22M35 2v22M39 2v22M41 2v22M45 2v22M48 2v22M52 2v22M55 2v22M57 2v22M62 2v22" stroke="currentColor" strokeWidth="1.6" /></svg>;
 
@@ -13,7 +13,7 @@ export function Lamp() {
   const t = useT();
   const box = useRef<HTMLDivElement>(null);
   const [all, setAll] = useState(false);
-  const hover = typeof matchMedia !== 'undefined' && matchMedia('(hover: hover)').matches;
+  const hover = useMedia('(hover: hover)', true);
 
   useEffect(() => {
     const ly = box.current!;
@@ -71,7 +71,7 @@ export function Lamp() {
 
 /** Marine-snow-style drifting particles for the dark band. */
 export function Snow() {
-  if (reduced) return null;
+  // hidden by CSS under prefers-reduced-motion, so server and browser render the same markup
   const flakes = Array.from({ length: 22 }, (_, i) => {
     const du = 16 + ((i * 37) % 22);
     return { left: (i * 47) % 100, s: 2 + ((i * 13) % 3), du, de: -((i * 29) % du), dx: ((i * 53) % 60) - 30 };

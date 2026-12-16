@@ -2,6 +2,20 @@
 
 Development history of Below the Surface. Newest first. (Kept out of the site itself.)
 
+## v9 · 2026-12-16
+
+- **Evidence per hidden point.** Each point links to the sources that back it and says whether its claim was checked against the source's original text: *checked* (dated), *cited* or *source needed*. Sources now carry a kind (law, standard, regulator, health agency, research, industry body). Starting state: 7 checked, 94 cited, 72 need a source.
+- Checks made on 2026-12-16 against official copies:
+  - Environmental Protection Law (2014) Art. 57, reporters' confidentiality: gov.cn, content_2666434 → *pollution-reporting* point 6.
+  - Open Government Information Regulations (2019, State Council Order 711) Arts. 29, 33, 51: gov.cn, content_5382991 → *info-requests* points 2 and 3.
+  - Labour Contract Law Arts. 37, 46, 82: Jiangsu Tax Bureau copy of the law → *labor-disputes* points 1 and 5.
+  - Labour Dispute Mediation and Arbitration Law Arts. 5, 27 (paras 1 and 4), 53: 12371.cn copy of the NPC text → *labor-disputes* points 3 and 4.
+  - Not yet checked (official pages unavailable when tried): Civil Code Arts. 716/725/726, Consumer Protection Law Arts. 25/55, Commodity Housing Lease Measures Art. 14.
+- **Prerendered pages.** Every route in both languages is rendered to HTML at build time and hydrated in the browser; per-page titles, descriptions, canonical and `hreflang` links, Open Graph tags, `Article` JSON-LD, `sitemap.xml` and `robots.txt`.
+- **Real URLs.** Hash routing replaced by paths, with the language in the address (`/zh/...`). Old `#/...` and `#topic` links still work.
+- **End-to-end tests** with Playwright (desktop and mobile), **axe** accessibility checks and **Lighthouse CI** in GitHub Actions; the Pages deploy runs the browser tests first.
+- Accessibility fixes found by axe: search button name, keyboard access to scrolling regions, chart label contrast.
+
 ## v8 · 2026-12-15
 
 - Warm paper palette (ivory and sand with a faint grain) instead of pure white.

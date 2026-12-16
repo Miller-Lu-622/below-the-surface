@@ -1,12 +1,15 @@
 import { Fragment, useEffect, type CSSProperties, type ReactNode, type Ref } from 'react';
 import { Link, type LinkProps } from 'react-router';
 import icons from '../icons.json';
-import { useT } from '../i18n';
+import { useLangPath, useT } from '../i18n';
 
 const IC = icons as Record<string, string>;
 
-/** Internal link that animates the route change with the View Transitions API. */
-export const L = ({ ref, ...p }: LinkProps & { ref?: Ref<HTMLAnchorElement> }) => <Link viewTransition ref={ref} {...p} />;
+/** Internal link: stays in the current language and animates the route change with the View Transitions API. */
+export function L({ ref, to, ...p }: LinkProps & { ref?: Ref<HTMLAnchorElement> }) {
+  const lp = useLangPath();
+  return <Link viewTransition ref={ref} to={typeof to === 'string' && to.startsWith('/') ? lp(to) : to} {...p} />;
+}
 
 export const vt = (name?: string): CSSProperties | undefined => (name ? { viewTransitionName: name } : undefined);
 

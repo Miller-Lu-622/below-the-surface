@@ -5,19 +5,21 @@ import { Lamp, Snow } from '../components/Lamp';
 import { SEARCH, useUI } from '../components/Layout';
 import { L, Loading, Problem, st, Tile, useTitle } from '../components/ui';
 import { fill, useLang, useT } from '../i18n';
-import { reduced, useCatalog, useInsights, useReveal } from '../lib/hooks';
+import { boot, reduced, useCatalog, useInsights, useReveal } from '../lib/hooks';
 import { useSeen } from '../lib/progress';
 
 function CountUp({ n }: { n: number }) {
-  const [v, setV] = useState(reduced ? n : 0);
+  // prerendered pages already show the number: animate only when the page is rendered in the browser
+  const [still] = useState(() => typeof window === 'undefined' || reduced || boot.hydrating);
+  const [v, setV] = useState(still ? n : 0);
   useEffect(() => {
-    if (reduced) { setV(n); return; }
+    if (still) { setV(n); return; }
     const t0 = performance.now();
     let raf = 0;
     const f = (t: number) => { const k = Math.min(1, (t - t0) / 1100); setV(Math.round(n * (1 - (1 - k) ** 3))); if (k < 1) raf = requestAnimationFrame(f); };
     raf = requestAnimationFrame(f);
     return () => cancelAnimationFrame(raf);
-  }, [n]);
+  }, [n, still]);
   return <>{v}</>;
 }
 
@@ -69,7 +71,7 @@ export function Home() {
               const to = f[3] === '#fields' ? '/#fields' : f[3].replace('#', '/');
               const inner = <><Tile name={f[0]} size="sm" /><b>{f[1]}</b><span>{f[2]}</span></>;
               return f[3] === '#fields'
-                ? <a key={f[1]} className="ftile glass" href="#/" style={st(i)} onClick={(e) => { e.preventDefault(); document.getElementById('fields')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); }}>{inner}</a>
+                ? <a key={f[1]} className="ftile glass" href="#fields" style={st(i)} onClick={(e) => { e.preventDefault(); document.getElementById('fields')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); }}>{inner}</a>
                 : <L key={f[1]} className="ftile glass" to={to} style={st(i)}>{inner}</L>;
             })}
           </div>
@@ -112,6 +114,7 @@ export function Home() {
           <div>
             <h2>{t.methH}</h2>
             <ul className="method">{t.meth.map((m) => <li className="dglass" key={m[0]}><b>{m[0]}</b><span>{m[1]}</span></li>)}</ul>
+            <p className="evsite">{fill(t.evSite, { c: cat.totals.evidence.checked, s: cat.totals.evidence.cited, o: cat.totals.evidence.open })}</p>
           </div>
           <div>
             <h2>{t.yourH}</h2>

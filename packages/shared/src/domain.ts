@@ -1,4 +1,4 @@
-import type { Field, Lang, Situation, Snapshot, Topic } from './schemas';
+import type { Evidence, EvidenceStatus, Field, Lang, Situation, Snapshot, Topic } from './schemas';
 
 /** Pure read-model logic shared by the services and the static (no-backend) web build. */
 
@@ -20,6 +20,20 @@ export function readMinutes(t: Topic, lang: Lang): number {
   return Math.max(2, Math.round(lang === 'zh' ? text.length / 400 : text.split(/\s+/).length / 220));
 }
 
+/* ---------- evidence ---------- */
+
+export const statusOf = (e: Evidence | undefined): EvidenceStatus => (e?.checked ? 'checked' : e?.refs.length ? 'cited' : 'open');
+
+export interface EvidenceTally { checked: number; cited: number; open: number; lastChecked: string | null }
+export function tally(evidence: Evidence[]): EvidenceTally {
+  const out: EvidenceTally = { checked: 0, cited: 0, open: 0, lastChecked: null };
+  for (const e of evidence) {
+    out[statusOf(e)]++;
+    if (e.checked && (!out.lastChecked || e.checked > out.lastChecked)) out.lastChecked = e.checked;
+  }
+  return out;
+}
+
 export interface TopicCard {
   title: string;
   summary: string;
@@ -35,6 +49,7 @@ export interface TopicSummary {
   order: number;
   updated: string;
   recent: boolean;
+  evidence: EvidenceTally;
   en: TopicCard;
   zh: TopicCard;
 }
@@ -52,7 +67,7 @@ export function summarize(t: Topic): TopicSummary {
       minutes: readMinutes(t, lang),
     };
   };
-  return { _id: t._id, field: t.field, order: t.order, updated: t.updated, recent: t.recent, en: card('en'), zh: card('zh') };
+  return { _id: t._id, field: t.field, order: t.order, updated: t.updated, recent: t.recent, evidence: tally(t.evidence), en: card('en'), zh: card('zh') };
 }
 
 export interface Catalog {
@@ -60,7 +75,7 @@ export interface Catalog {
   fields: Field[];
   situations: Situation[];
   topics: TopicSummary[];
-  totals: { topics: number; standards: Record<Lang, number>; hidden: Record<Lang, number> };
+  totals: { topics: number; standards: Record<Lang, number>; hidden: Record<Lang, number>; evidence: EvidenceTally };
 }
 
 const byOrder = <T extends { order: number }>(a: T, b: T) => a.order - b.order;
@@ -77,6 +92,7 @@ export function catalog(s: Snapshot): Catalog {
       topics: topics.length,
       standards: { en: sum('en', 'standards'), zh: sum('zh', 'standards') },
       hidden: { en: sum('en', 'hidden'), zh: sum('zh', 'hidden') },
+      evidence: tally(topics.flatMap((t) => t.evidence)),
     },
   };
 }
@@ -146,11 +162,11 @@ export function standardsOf(topics: Topic[], lang: Lang, q = ''): StandardRow[] 
 
 /* ---------- discover: one hidden point at a time ---------- */
 
-export interface HiddenRow { key: string; topicId: string; field: string; topicTitle: string; index: number; lead: string; text: string; critical: boolean }
+export interface HiddenRow { key: string; topicId: string; field: string; topicTitle: string; index: number; lead: string; text: string; critical: boolean; status: EvidenceStatus }
 
 export function hiddenPool(topics: Topic[], lang: Lang): HiddenRow[] {
   return [...topics].sort(byOrder).flatMap((t) =>
-    t[lang].hidden.map((h, index) => ({ key: `${t._id}:${index}`, topicId: t._id, field: t.field, topicTitle: t[lang].title, index, ...h })),
+    t[lang].hidden.map((h, index) => ({ key: `${t._id}:${index}`, topicId: t._id, field: t.field, topicTitle: t[lang].title, index, ...h, status: statusOf(t.evidence[index]) })),
   );
 }
 
