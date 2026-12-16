@@ -3,7 +3,7 @@
     "_id": "rice-metals",
     "field": "food",
     "order": 0,
-    "updated": "2026-12-15",
+    "updated": "2026-12-16",
     "figure": "rice",
     "recent": false,
     "en": {
@@ -49,8 +49,8 @@
           "critical": false
         },
         {
-          "lead": "Babies eat more per kilo",
-          "text": "Rice cereal and rice cakes are common first foods. Rotate in oats and millet.",
+          "lead": "Vary babies’ grains",
+          "text": "Rice cereal shouldn’t be a baby’s only grain. The FDA passes on paediatric advice to feed a variety, such as oat, barley and multigrain cereals.",
           "critical": true
         },
         {
@@ -114,8 +114,8 @@
           "critical": false
         },
         {
-          "lead": "婴幼儿按体重吃得更多",
-          "text": "米粉、米饼是常见辅食，最好和燕麦、小米等轮换。",
+          "lead": "宝宝的谷物要换着吃",
+          "text": "米粉不应是宝宝唯一的谷物。美国 FDA 转述儿科建议：换着吃燕麦、大麦和多谷物米粉。",
           "critical": true
         },
         {
@@ -154,7 +154,7 @@
       {
         "en": "US FDA: Arsenic in food",
         "zh": "美国 FDA：食品中的砷",
-        "url": "https://www.fda.gov/food/environmental-contaminants-food/arsenic-food-and-dietary-supplements",
+        "url": "https://www.fda.gov/food/environmental-contaminants-food/what-you-can-do-limit-exposure-arsenic",
         "kind": "health"
       },
       {
@@ -185,16 +185,14 @@
         "checked": null
       },
       {
-        "refs": [
-          0
-        ],
+        "refs": [],
         "checked": null
       },
       {
         "refs": [
           0
         ],
-        "checked": null
+        "checked": "2026-12-16"
       },
       {
         "refs": [],
@@ -579,9 +577,7 @@
         "checked": null
       },
       {
-        "refs": [
-          0
-        ],
+        "refs": [],
         "checked": null
       }
     ]
@@ -744,7 +740,7 @@
         "refs": [
           0
         ],
-        "checked": null
+        "checked": "2026-12-16"
       },
       {
         "refs": [
@@ -761,7 +757,7 @@
           0,
           1
         ],
-        "checked": null
+        "checked": "2026-12-16"
       },
       {
         "refs": [],
@@ -2677,7 +2673,7 @@
     "_id": "nasal-rinse",
     "field": "med",
     "order": 15,
-    "updated": "2026-12-15",
+    "updated": "2026-12-16",
     "figure": "thermo",
     "recent": false,
     "en": {
@@ -2703,18 +2699,18 @@
       ],
       "hidden": [
         {
-          "lead": "Bathroom hot water is worse than cold tap",
-          "text": "Heater water was never boiled, and the amoeba thrives in warm tanks and pipes. The CDC flags heaters below about 47 °C.",
+          "lead": "Hot tap water isn’t safer",
+          "text": "Water from the heater was never boiled, and the amoeba can grow in water heaters and household pipes.",
           "critical": true
         },
         {
-          "lead": "Bottled mineral water isn’t sterile",
-          "text": "It’s safe to drink, not to rinse with.",
+          "lead": "Only “distilled” or “sterile” bottled water counts",
+          "text": "Ordinary bottled or mineral water is made for drinking. For rinsing, the CDC asks for water labelled “distilled” or “sterile”, or tap water boiled and cooled.",
           "critical": true
         },
         {
           "lead": "Boil for a full minute",
-          "text": "Three minutes above 2,000 m, then cool to near body temperature.",
+          "text": "A rolling boil for 1 minute, or 3 minutes above about 2,000 m (6,500 ft), then let it cool.",
           "critical": true
         },
         {
@@ -2723,8 +2719,8 @@
           "critical": false
         },
         {
-          "lead": "Use stored boiled water within 24 hours",
-          "text": "Keep it covered in a clean container.",
+          "lead": "Keep boiled water covered",
+          "text": "Store unused boiled water in a clean, sanitised container with a tight lid.",
           "critical": false
         },
         {
@@ -2768,18 +2764,18 @@
       ],
       "hidden": [
         {
-          "lead": "浴室热水比冷自来水更糟",
-          "text": "热水器的水没烧开过，而阿米巴喜欢温暖的水箱和管道。美国疾控中心特别提到低于约 47°C 的热水器。",
+          "lead": "热水管的水并不更安全",
+          "text": "热水器出来的水没有烧开过，而这种阿米巴可以在热水器和家里的水管中生长。",
           "critical": true
         },
         {
-          "lead": "矿泉水不是无菌的",
-          "text": "能喝，但不适合洗鼻。",
+          "lead": "只有标明“蒸馏”或“无菌”的瓶装水才行",
+          "text": "普通瓶装水、矿泉水是用来喝的。洗鼻要用标明“蒸馏”或“无菌”的水，或者烧开后放凉的自来水。",
           "critical": true
         },
         {
           "lead": "滚沸要满 1 分钟",
-          "text": "海拔 2000 米以上 3 分钟，再放凉到接近体温。",
+          "text": "大滚 1 分钟；海拔约 2000 米（6500 英尺）以上滚 3 分钟，再放凉。",
           "critical": true
         },
         {
@@ -2788,8 +2784,8 @@
           "critical": false
         },
         {
-          "lead": "烧好的水 24 小时内用完",
-          "text": "用干净容器加盖保存。",
+          "lead": "烧好的水要加盖保存",
+          "text": "没用完的开水装进清洁消毒过、盖子拧紧的容器里。",
           "critical": false
         },
         {
@@ -2826,7 +2822,7 @@
       {
         "en": "US CDC: Naegleria fowleri",
         "zh": "美国疾控中心：福氏耐格里阿米巴",
-        "url": "https://www.cdc.gov/naegleria/",
+        "url": "https://www.cdc.gov/naegleria/prevention/sinus-rinsing.html",
         "kind": "health"
       }
     ],
@@ -2835,19 +2831,19 @@
         "refs": [
           0
         ],
-        "checked": null
+        "checked": "2026-12-16"
       },
       {
         "refs": [
           0
         ],
-        "checked": null
+        "checked": "2026-12-16"
       },
       {
         "refs": [
           0
         ],
-        "checked": null
+        "checked": "2026-12-16"
       },
       {
         "refs": [],
@@ -2857,7 +2853,7 @@
         "refs": [
           0
         ],
-        "checked": null
+        "checked": "2026-12-16"
       },
       {
         "refs": [],
@@ -3198,9 +3194,7 @@
         "checked": null
       },
       {
-        "refs": [
-          1
-        ],
+        "refs": [],
         "checked": null
       },
       {
@@ -3918,7 +3912,7 @@
     "_id": "pet-food",
     "field": "pets",
     "order": 22,
-    "updated": "2026-12-15",
+    "updated": "2026-12-16",
     "figure": null,
     "recent": false,
     "en": {
@@ -3959,8 +3953,8 @@
           "critical": false
         },
         {
-          "lead": "Xylitol is deadly to dogs",
-          "text": "Found in sugar-free gum, some peanut butters and baked goods.",
+          "lead": "Xylitol is dangerous for dogs",
+          "text": "It sweetens sugar-free gum, sweets, baked goods and some toothpastes, and can crash a dog’s blood sugar and damage its liver.",
           "critical": true
         },
         {
@@ -4024,8 +4018,8 @@
           "critical": false
         },
         {
-          "lead": "木糖醇对狗致命",
-          "text": "存在于无糖口香糖、部分花生酱和烘焙食品中。",
+          "lead": "木糖醇对狗很危险",
+          "text": "无糖口香糖、糖果、烘焙食品和一些牙膏里都有，会让狗血糖骤降，还可能伤肝。",
           "critical": true
         },
         {
@@ -4079,13 +4073,13 @@
       {
         "en": "US FDA: Investigation into diet and canine DCM",
         "zh": "美国 FDA：饮食与犬扩张型心肌病调查",
-        "url": "https://www.fda.gov",
+        "url": "https://www.fda.gov/animal-veterinary/outbreaks-and-advisories/fda-investigation-potential-link-between-certain-diets-and-canine-dilated-cardiomyopathy",
         "kind": "health"
       },
       {
         "en": "ASPCA: People foods to avoid feeding your pets",
         "zh": "ASPCA：不要喂宠物的人类食物",
-        "url": "https://www.aspca.org",
+        "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets",
         "kind": "body"
       }
     ],
@@ -4106,19 +4100,17 @@
         "refs": [
           2
         ],
+        "checked": "2026-12-16"
+      },
+      {
+        "refs": [],
         "checked": null
       },
       {
         "refs": [
           2
         ],
-        "checked": null
-      },
-      {
-        "refs": [
-          2
-        ],
-        "checked": null
+        "checked": "2026-12-16"
       },
       {
         "refs": [],
@@ -4128,7 +4120,7 @@
         "refs": [
           1
         ],
-        "checked": null
+        "checked": "2026-12-16"
       }
     ]
   },
@@ -4136,7 +4128,7 @@
     "_id": "toothpaste",
     "field": "care",
     "order": 23,
-    "updated": "2026-12-15",
+    "updated": "2026-12-16",
     "figure": null,
     "recent": false,
     "en": {
@@ -4178,7 +4170,7 @@
         },
         {
           "lead": "Amount matters for kids",
-          "text": "A rice-grain smear under 3, a pea-sized amount from 3 to 6, and supervise so they spit.",
+          "text": "A smear under 3 and a pea-sized amount from 3 to 6, using children’s toothpaste with at least 1,000 ppm fluoride.",
           "critical": false
         },
         {
@@ -4233,7 +4225,7 @@
         },
         {
           "lead": "儿童要控制用量",
-          "text": "3 岁以下米粒大小，3–6 岁豌豆大小，并看着孩子吐出来。",
+          "text": "3 岁以下抹薄薄一层，3–6 岁豌豆大小，用含氟量不低于 1000 ppm 的儿童牙膏。",
           "critical": false
         },
         {
@@ -4277,7 +4269,7 @@
       {
         "en": "NHS: Children’s teeth",
         "zh": "英国 NHS：儿童牙齿",
-        "url": "https://www.nhs.uk",
+        "url": "https://www.nhs.uk/live-well/healthy-teeth-and-gums/taking-care-of-childrens-teeth/",
         "kind": "health"
       }
     ],
@@ -4292,14 +4284,13 @@
         "refs": [
           2
         ],
-        "checked": null
+        "checked": "2026-12-16"
       },
       {
         "refs": [
-          1,
           2
         ],
-        "checked": null
+        "checked": "2026-12-16"
       },
       {
         "refs": [],
@@ -4315,7 +4306,7 @@
     "_id": "repellents",
     "field": "care",
     "order": 24,
-    "updated": "2026-12-15",
+    "updated": "2026-12-16",
     "figure": null,
     "recent": false,
     "en": {
@@ -4357,7 +4348,7 @@
         },
         {
           "lead": "Children",
-          "text": "DEET products are used from 2 months; oil of lemon eucalyptus is not for under-threes.",
+          "text": "Don’t use oil of lemon eucalyptus (OLE) or PMD on children under 3. For other repellents, follow the age on the label.",
           "critical": false
         },
         {
@@ -4407,7 +4398,7 @@
         },
         {
           "lead": "儿童",
-          "text": "DEET 产品 2 个月以上可用；柠檬桉油不适合 3 岁以下。",
+          "text": "3 岁以下儿童不要用柠檬桉油（OLE）或 PMD；其他驱蚊产品按标签上的适用年龄使用。",
           "critical": false
         },
         {
@@ -4436,7 +4427,7 @@
       {
         "en": "US CDC: Preventing mosquito bites",
         "zh": "美国疾控中心：预防蚊虫叮咬",
-        "url": "https://www.cdc.gov/mosquitoes/",
+        "url": "https://www.cdc.gov/mosquitoes/prevention/index.html",
         "kind": "health"
       },
       {
@@ -4455,7 +4446,6 @@
     "evidence": [
       {
         "refs": [
-          0,
           1
         ],
         "checked": null
@@ -4474,13 +4464,13 @@
         "refs": [
           0
         ],
-        "checked": null
+        "checked": "2026-12-16"
       },
       {
         "refs": [
           0
         ],
-        "checked": null
+        "checked": "2026-12-16"
       }
     ]
   },
@@ -4488,7 +4478,7 @@
     "_id": "kids-fever",
     "field": "drug",
     "order": 25,
-    "updated": "2026-12-15",
+    "updated": "2026-12-16",
     "figure": null,
     "recent": false,
     "en": {
@@ -4540,7 +4530,7 @@
         },
         {
           "lead": "Treat the child, not the number",
-          "text": "The aim is comfort; any fever under 3 months old needs a doctor.",
+          "text": "A fever by itself doesn’t tell you how sick a child is, so watch the child. Any baby under 3 months with a fever needs to see a health professional urgently.",
           "critical": false
         }
       ],
@@ -4595,7 +4585,7 @@
         },
         {
           "lead": "看孩子，不只看体温",
-          "text": "目的是让孩子舒服；3 个月以下发烧都要看医生。",
+          "text": "体温本身说明不了孩子病得多重，要看孩子的状态。3 个月以下的宝宝发烧要尽快看医生。",
           "critical": false
         }
       ],
@@ -4625,7 +4615,7 @@
       {
         "en": "KidsHealth NZ: Fever",
         "zh": "KidsHealth 新西兰：发烧",
-        "url": "https://www.kidshealth.org.nz",
+        "url": "https://kidshealth.org.nz/fever",
         "kind": "health"
       },
       {
@@ -4659,13 +4649,13 @@
         "refs": [
           1
         ],
-        "checked": null
+        "checked": "2026-12-16"
       },
       {
         "refs": [
           1
         ],
-        "checked": null
+        "checked": "2026-12-16"
       }
     ]
   },
@@ -4834,7 +4824,7 @@
       {
         "en": "US EPA: Guide to air cleaners in the home",
         "zh": "美国 EPA：家用空气净化器指南",
-        "url": "https://www.epa.gov/indoor-air-quality-iaq",
+        "url": "https://www.epa.gov/indoor-air-quality-iaq/guide-air-cleaners-home",
         "kind": "health"
       }
     ],
@@ -4856,16 +4846,14 @@
         "checked": null
       },
       {
-        "refs": [
-          2
-        ],
+        "refs": [],
         "checked": null
       },
       {
         "refs": [
           2
         ],
-        "checked": null
+        "checked": "2026-12-16"
       },
       {
         "refs": [

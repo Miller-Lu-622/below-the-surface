@@ -2,6 +2,14 @@
 
 Development history of Below the Surface. Newest first. (Kept out of the site itself.)
 
+## v11 · 2026-12-16
+
+- **Evidence round 2**: claims citing English-language official pages (FDA, CDC, EPA, NHS, ASPCA, KidsHealth NZ) were compared with those pages. 17 more points are checked (24 in all).
+- Nine claims reworded to say exactly what the source says, for example: CDC asks for water labelled "distilled" or "sterile" for sinus rinsing (not a 47 °C heater threshold or a 24-hour rule, which the page doesn't give); OLE/PMD not under 3 (the EPA sets no age limit for DEET, so "from 2 months" is gone); xylitol "dangerous" with the effects ASPCA lists.
+- Six points lost a source because the cited page, once read, doesn't cover them (brown-rice arsenic, aflatoxin with hepatitis B, "HEPA-type", DEET percentage, lilies, beards and respirators). They now show *source needed* until a better source is found.
+- Not reachable for checking: Fire and Emergency NZ and NZ MPI (bot protection), the WHO formula guideline PDF (403). Those points stay *cited*.
+- Deployment options researched and parked in [docs/deployment-plan.md](docs/deployment-plan.md).
+
 ## v10 · 2026-12-16
 
 - **Distributed tracing** with OpenTelemetry across the gateway, the three services, MongoDB and NATS (trace context in message headers). Exported over OTLP to Jaeger; `x-trace-id` on every response and `trace_id` in every log line.
