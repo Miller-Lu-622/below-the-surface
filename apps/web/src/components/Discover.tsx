@@ -3,7 +3,7 @@ import { api, type DiscoverResult } from '../api';
 import { fill, useLang, useT } from '../i18n';
 import { reduced, useCatalog } from '../lib/hooks';
 import { flush, getSeen, markSeen, useSeen, visitorId } from '../lib/progress';
-import { L, Md, Tile } from './ui';
+import { L, Redact, Tile } from './ui';
 
 /** One hidden point at a time. Live mode asks the gateway, which combines content + progress. */
 export function Discover({ onClose }: { onClose: () => void }) {
@@ -48,7 +48,7 @@ export function Discover({ onClose }: { onClose: () => void }) {
               <p className="dmeta"><Tile name={p.field} size="sm" /><span>{field?.[lang].title} · {p.topicTitle}</span></p>
               <p className="dkick">{t.dKick}</p>
               <h3 className="dlead">{p.lead}</h3>
-              <p className="dtext"><span className="rd"><Md text={p.text} /></span></p>
+              <p className="dtext"><Redact text={p.text} /></p>
             </div>
           )}
           {res?.degraded && <p className="mute" style={{ marginTop: 12, fontSize: 13 }}>progress service unavailable · showing without your history</p>}

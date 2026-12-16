@@ -386,9 +386,15 @@ footer a{color:#e4dcff}
 .hid li.hot{background:var(--hots);border-color:#ffd9cf}
 
 /* redaction: text sits under an ink bar until uncovered */
-.rd{background-image:linear-gradient(var(--redact),var(--redact));background-repeat:no-repeat;background-position:100% 0;background-size:100% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;color:transparent!important;border-radius:2px;transition:background-size .9s var(--ease),color .35s .45s}
+/* The container's bar hides seams between characters while covered and drops away the moment the
+   reveal starts; each character's own bar then shrinks toward its right edge after --k steps, so the
+   ink's left edge walks through the text in reading order. No transition in the covered state, so
+   covering again is instant. */
+.rd{background:linear-gradient(var(--redact),var(--redact)) 100% 0/100% 100% no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;color:transparent!important}
+.rd .c{background:linear-gradient(var(--redact),var(--redact)) 100% 0/100% 100% no-repeat;color:transparent}
 .rd b{display:inline;color:inherit}
 .seen .rd,.rd.seen{background-size:0% 100%;color:inherit!important}
+.seen .rd .c,.rd.seen .c{background-size:0% 100%;color:inherit;transition:background-size var(--step) linear calc(var(--k) * var(--step)),color .7s ease calc(var(--k) * var(--step))}
 .hid .seen .rd,.hid li.seen .rd{color:var(--mute)!important}
 .eg .seen small.rd,.cat.seen .eg small.rd{color:var(--hot)!important}
 .rv{cursor:pointer;transition:box-shadow .3s}

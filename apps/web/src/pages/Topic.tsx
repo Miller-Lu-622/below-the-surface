@@ -1,6 +1,6 @@
 import { useParams } from 'react-router';
 import { statusOf, tally } from '@bts/shared';
-import { Crumbs, L, Loading, Md, Problem, st, Tail, Tile, useTitle, vt } from '../components/ui';
+import { Crumbs, L, Loading, Md, Problem, Redact, st, Tail, Tile, useTitle, vt } from '../components/ui';
 import { fill, useLang, useT } from '../i18n';
 import { FIG } from '../lib/figures';
 import { useCatalog, useReveal, useTopic } from '../lib/hooks';
@@ -76,7 +76,7 @@ export function TopicPage() {
                       <li key={k} ref={track(k)} tabIndex={0} className={`${h.critical ? 'hot ' : ''}rv${isShown(k) ? ' seen' : ''}`}
                         onClick={() => reveal(k)} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), reveal(k))}>
                         <div>
-                          <b>{h.lead}</b><span className="rd"><Md text={h.text} /></span>
+                          <b>{h.lead}</b><Redact text={h.text} />
                           <Evidence e={topic.evidence[i]} onRef={toSource} />
                         </div>
                       </li>

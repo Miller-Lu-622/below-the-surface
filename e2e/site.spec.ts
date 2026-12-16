@@ -104,40 +104,45 @@ test.describe('in the browser', () => {
     await expect(page.locator('.stats b').nth(3)).toHaveText('5');
   });
 
-  test('"another" never shows text through a half-drawn redaction bar', async ({ page, isMobile }) => {
+  test('redaction lifts one character at a time, in order, and re-covers instantly', async ({ page, isMobile }) => {
     test.skip(isMobile, 'same component on mobile; the header button is desktop-only');
     await page.goto('');
     await page.locator('.dbtn').click();
     await expect(page.locator('.dbody.seen')).toBeVisible();
-    await page.waitForTimeout(1500);
-    // sample every frame for 1.5 s after the click: before the reveal starts, text must be fully covered
-    const leaks = await page.evaluate(async () => {
+    await page.waitForTimeout(3000);
+    // sample every frame for 3 s after "another"
+    const bad = await page.evaluate(async () => {
       const out: string[] = [];
+      let midReveal = false;
       const t0 = performance.now();
       (document.querySelectorAll('.dact button')[0] as HTMLButtonElement).click();
       await new Promise<void>((done) => {
         const f = () => {
-          const rd = document.querySelector('.dbody .rd');
-          const seen = document.querySelector('.dbody')!.classList.contains('seen');
-          if (rd && !seen) {
-            const cs = getComputedStyle(rd);
-            const visible = !/rgba\(\d+, \d+, \d+, 0\)/.test(cs.color);
-            if (visible && !cs.backgroundSize.startsWith('100%')) out.push(`${Math.round(performance.now() - t0)}ms ${cs.backgroundSize} ${cs.color}`);
-          }
-          if (performance.now() - t0 < 1500) requestAnimationFrame(f); else done();
+          const t = Math.round(performance.now() - t0);
+          const cs = [...document.querySelectorAll('.dbody .rd .c')].map((c) => {
+            const g = getComputedStyle(c);
+            return { bar: parseFloat(g.backgroundSize), shown: !/rgba\(\d+, \d+, \d+, 0\)/.test(g.color) };
+          });
+          // no character may show while fully under its bar
+          if (cs.some((c) => c.shown && c.bar >= 99)) out.push(`${t}ms text under bar`);
+          // uncovered characters always form a prefix: the bar leaves front to back
+          const firstCovered = cs.findIndex((c) => c.bar > 0);
+          if (firstCovered >= 0 && cs.slice(firstCovered + 2).some((c) => c.bar < 100)) out.push(`${t}ms out of order`);
+          if (firstCovered > 0) midReveal = true;
+          if (performance.now() - t0 < 3000) requestAnimationFrame(f); else done();
         };
         requestAnimationFrame(f);
       });
+      if (!midReveal) out.push('never caught mid-reveal: not character by character');
       return out;
     });
-    expect(leaks).toEqual([]);
-    await expect(page.locator('.dbody.seen')).toBeVisible();
-    // live mode waits on the network before swapping cards: covering must be instant, not animated
+    expect(bad).toEqual([]);
+    // covering again must be instant, not animated
     const coverNow = await page.evaluate(() => {
       document.querySelector('.dbody')!.classList.remove('seen');
-      return getComputedStyle(document.querySelector('.dbody .rd')!).backgroundSize;
+      return [...document.querySelectorAll('.dbody .rd .c')].map((c) => getComputedStyle(c).backgroundSize).filter((b) => b !== '100% 100%').length;
     });
-    expect(coverNow).toBe('100% 100%');
+    expect(coverNow).toBe(0);
   });
 
   test('nothing overflows sideways', async ({ page }) => {

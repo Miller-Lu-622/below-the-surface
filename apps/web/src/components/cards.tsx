@@ -1,6 +1,6 @@
 import type { Catalog, Field, Situation, TopicSummary } from '@bts/shared';
 import { fill, useLang, useT } from '../i18n';
-import { L, st, Tile, vt } from './ui';
+import { L, Redact, st, Tile, vt } from './ui';
 
 export function TopicRow({ t, i, field }: { t: TopicSummary; i: number; field?: Field }) {
   const s = useT();
@@ -45,7 +45,7 @@ export function FieldCard({ f, cat, i, shown, track }: { f: Field; cat: Catalog;
       <div className="row1"><Tile name={f._id} vtName={`ic-${f._id}`} /><span className="n">{ts.length} {t.topics}</span></div>
       <h3 style={vt(`ct-${f._id}`)}>{f[lang].title}</h3>
       <p>{f[lang].description}</p>
-      <ul className="eg">{ts.slice(0, 3).map((x) => <li key={x._id}>{x[lang].title}<small className="rd">{x[lang].teaser}</small></li>)}</ul>
+      <ul className="eg">{ts.slice(0, 3).map((x) => <li key={x._id}>{x[lang].title}<Redact as="small" text={x[lang].teaser} /></li>)}</ul>
       <span className="go">{t.explore} <span aria-hidden="true">→</span></span>
     </L>
   );

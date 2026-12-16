@@ -30,6 +30,27 @@ export function Md({ text }: { text: string }) {
   return <>{text.split(/\*\*(.+?)\*\*/g).map((part, i) => (i % 2 ? <b key={i}>{part}</b> : <Fragment key={i}>{part}</Fragment>))}</>;
 }
 
+const seg = typeof Intl !== 'undefined' && 'Segmenter' in Intl ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
+const graphemes = (s: string) => (seg ? Array.from(seg.segment(s), (x) => x.segment) : Array.from(s));
+
+/**
+ * Redacted text. Every character carries its own slice of the ink bar and its own delay (--k), so when
+ * an ancestor gets .seen the bar retreats one character at a time in reading order, line after line,
+ * and each character fades in as the bar leaves it. Covering again is instant (see .rd in styles.css).
+ */
+export function Redact({ text, as: Tag = 'span' }: { text: string; as?: 'span' | 'small' }) {
+  const parts = text.split(/\*\*(.+?)\*\*/g).map(graphemes);
+  const total = parts.reduce((n, p) => n + p.length, 0);
+  const step = Math.round(Math.min(60, Math.max(18, 2400 / Math.max(total, 1)))); // ~0.7–2.4 s per passage
+  let k = 0;
+  const chars = (cs: string[]) => cs.map((c) => <span key={k} className="c" style={{ '--k': k++ } as CSSProperties}>{c}</span>);
+  return (
+    <Tag className="rd" style={{ '--step': `${step}ms` } as CSSProperties}>
+      {parts.map((p, i) => (i % 2 ? <b key={i}>{chars(p)}</b> : <Fragment key={i}>{chars(p)}</Fragment>))}
+    </Tag>
+  );
+}
+
 /** Index for the staggered entrance animation (.st > *). */
 export const st = (i: number) => ({ '--i': Math.min(i, 14) }) as CSSProperties;
 
