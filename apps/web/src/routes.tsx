@@ -6,6 +6,7 @@ import { queries } from './lib/hooks';
 import { Architecture } from './pages/Architecture';
 import { Home } from './pages/Home';
 import { FieldPage, Resolve, SituationPage, SituationsPage, StandardsPage, ThingsPage } from './pages/Lists';
+import { ScanPage } from './pages/Scan';
 import { TopicPage } from './pages/Topic';
 
 /** Router basename: '/below-the-surface' on GitHub Pages, '/' elsewhere. */
@@ -29,6 +30,7 @@ export function routes(qc: QueryClient): RouteObject[] {
     { path: 'situations/:id', element: <SituationPage />, loader: () => ensure(catalog()) },
     { path: 'things', element: <ThingsPage />, loader: () => ensure(qc.ensureQueryData(queries.things(lang))) },
     { path: 'standards', element: <StandardsPage />, loader: () => ensure(catalog(), qc.ensureQueryData(queries.standards(lang, ''))) },
+    { path: 'scan', element: <ScanPage />, loader: () => ensure(catalog()) },
     { path: 'architecture', element: <Architecture /> },
     { path: '*', element: <Resolve />, loader: () => ensure(catalog()) },
   ];

@@ -10,7 +10,7 @@ const BASE = '/below-the-surface';
 const PORT = Number(process.argv[2] ?? process.env.PORT ?? 4173);
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
-  '.png': 'image/png', '.svg': 'image/svg+xml', '.xml': 'application/xml', '.txt': 'text/plain', '.map': 'application/json',
+  '.png': 'image/png', '.svg': 'image/svg+xml', '.xml': 'application/xml', '.txt': 'text/plain', '.map': 'application/json', '.webmanifest': 'application/manifest+json',
 };
 
 const isFile = (p) => { try { return statSync(p).isFile(); } catch { return false; } };

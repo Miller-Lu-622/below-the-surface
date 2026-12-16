@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { catalog, groupByInitial, hiddenPool, pickDiscover, SearchEngine, searchDocs, standardsOf, statusOf, tally, thingsOf, tokenize, Topic } from '../src';
+import { catalog, groupByInitial, hiddenPool, highlightRanges, normalizeLabel, pickDiscover, scanLabel, SearchEngine, searchDocs, standardsOf, statusOf, tally, thingsOf, tokenize, Topic } from '../src';
 import { CircuitBreaker, MemoryBus } from '../src/server';
 import { loadSeed } from '../../../services/content/src/seed';
 
@@ -107,5 +107,47 @@ describe('resilience helpers', () => {
     await bus.publish('content.topic.upserted', {});
     await bus.publish('progress.seen', {});
     expect(got).toEqual(['content.topic.upserted']);
+  });
+});
+
+describe('label scanning', () => {
+  const topics = data.topics;
+  const scan = (s: string) => scanLabel(s, topics);
+  const top = (s: string) => scan(s).matches[0];
+
+  it('has valid cues on every product topic', () => {
+    const withCues = topics.filter((t) => t.cues.length);
+    expect(withCues.length).toBeGreaterThanOrEqual(26);
+    for (const t of withCues) for (const c of t.cues) expect(new RegExp(c.re, 'i').test('')).toBe(false);
+  });
+  it('normalises OCR spacing and full-width text', () => {
+    expect(normalizeLabel('食 品 级\n\n容 器  ＧＢ ４８０６．７')).toBe('食品级\n容器 gb 4806.7');
+    expect(normalizeLabel('Food  Grade\nPP')).toBe('food grade\npp');
+  });
+  it('maps wording on a label to the topic and the hidden point that answers it', () => {
+    const m = top('食 品 级 PP 5 可微波炉加热');
+    expect(m.topicId).toBe('plastics-heat');
+    expect(m.points).toEqual([0]);
+    expect(m.words).toEqual(expect.arrayContaining(['食品级', 'pp', '可微波']));
+    const honey = scan('Mānuka Honey UMF 10+ MGO 263+').matches.find((x) => x.topicId === 'honey-tea')!;
+    expect(honey.points).toEqual([2, 0]);
+  });
+  it('ranks by how many different cues hit', () => {
+    const r = scan('Insect repellent 20% picaridin. Not for children under 3: contains oil of lemon eucalyptus (OLE).');
+    expect(r.matches[0].topicId).toBe('repellents');
+    expect(r.matches[0].points).toEqual(expect.arrayContaining([1, 0, 3]));
+  });
+  it('recognises approval codes and production licences', () => {
+    const m = scan('卫消证字（2019）第0012号 生产许可证 SC 10644030500123').matches;
+    expect(m.map((x) => x.topicId)).toEqual(expect.arrayContaining(['eczema-creams', 'label-codes']));
+  });
+  it('finds nothing in ordinary text and merges overlapping highlights', () => {
+    expect(scan('Best before 12/2027. Store in a cool dry place.').matches).toEqual([]);
+    expect(scan('').hits).toEqual([]);
+    expect(highlightRanges([
+      { topicId: 'a', cue: 0, point: null, start: 0, end: 4, text: '' },
+      { topicId: 'b', cue: 0, point: null, start: 2, end: 6, text: '' },
+      { topicId: 'b', cue: 1, point: null, start: 8, end: 9, text: '' },
+    ])).toEqual([[0, 6], [8, 9]]);
   });
 });

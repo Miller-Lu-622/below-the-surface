@@ -2,6 +2,14 @@
 
 Development history of Below the Surface. Newest first. (Kept out of the site itself.)
 
+## v12 · 2026-12-16
+
+- **Scan a label** (`/scan`): take a photo of a pack; the text is read on the device (Tesseract.js in a Web Worker, engine and Chinese + English models served from this site, photo never uploaded) and matched to the topics and hidden points that answer that wording. The recognised text is editable, and typing works too.
+- **Label cues**: 142 reviewed patterns on 28 topics (`cues` on each topic, validated by the schema); `scanLabel` / `normalizeLabel` in `@bts/shared` with unit tests.
+- **Installable and offline**: web app manifest and icons; a hand-written service worker generated at build time precaches the app shell and the content snapshot, so every page and the scanner work offline.
+- Redaction now lifts one character at a time, in reading order (shipped earlier the same day).
+- Tests: OCR of a rendered label photo (and a check that no request leaves the site), manifest and icons, offline navigation and scanning, axe on the scanner page.
+
 ## v11 · 2026-12-16
 
 - **Evidence round 2**: claims citing English-language official pages (FDA, CDC, EPA, NHS, ASPCA, KidsHealth NZ) were compared with those pages. 17 more points are checked (24 in all).

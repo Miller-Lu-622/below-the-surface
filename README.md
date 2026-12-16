@@ -6,6 +6,10 @@
 
 ![Below the Surface](docs/screenshot.png)
 
+## Scan a label
+
+[`/scan`](https://miller-lu-622.github.io/below-the-surface/zh/scan/) reads a photo of a pack's back label **on your phone** (Tesseract.js in a Web Worker; the photo is never uploaded) and matches the wording against each topic's label cues: "食品级 / PP / 可微波" leads to *only #5 PP suits heat*, "UMF / MGO" to *Mānuka numbers aren't interchangeable*. You can also type or fix the text. The site installs to the home screen and works offline, scanner included, once the reader has been downloaded (~9 MB, once).
+
 ## Architecture
 
 ```mermaid
@@ -114,7 +118,8 @@ The tests cover:
 - **Search:** typo tolerance, plus Chinese segmentation and single-character matches.
 - **Gateway:** composition, cache invalidation on events, degraded mode, 502 on an unreachable service, and the circuit breaker state machine.
 - **Evidence:** every point has a record, refs point at real sources, nothing is "checked" without a source.
-- **End to end (Playwright, against the Pages build as served):** prerendered HTML and metadata, reading with JavaScript off, hydration with zero console errors, language switching, old hash links, 404s, in-browser Chinese search, evidence links, progress across pages, no sideways overflow on mobile.
+- **Label scanning:** normalisation of OCR output, cue matching and ranking against the real seed, highlight merging.
+- **End to end (Playwright, against the Pages build as served):** prerendered HTML and metadata, reading with JavaScript off, hydration with zero console errors, language switching, old hash links, 404s, in-browser Chinese search, evidence links, progress across pages, no sideways overflow on mobile, real OCR of a rendered label photo (with a check that nothing leaves the site), the web app manifest, and offline use through the service worker.
 - **Accessibility:** axe-core WCAG 2.1 AA on every page type in both languages; no serious or critical violations allowed.
 - **Lighthouse CI** (median of 3, mobile): accessibility ≥ 95, SEO ≥ 95, best practices ≥ 90 are enforced. Current medians: performance 93–95, accessibility 98–100, best practices 100, SEO 100.
 
@@ -127,7 +132,7 @@ GitHub Actions run four jobs:
 ## Project structure
 
 ```
-apps/web/            React 19 app, prerendered at build time (scripts/prerender.ts); public/ holds earlier designs
+apps/web/            React 19 app, prerendered at build time (scripts/prerender.ts, which also writes the service worker); public/ holds earlier designs
 e2e/                 Playwright end-to-end and axe accessibility tests
 services/gateway/    API gateway + BFF + OpenAPI
 services/content/    content service (MongoDB), seed and token CLIs
@@ -141,7 +146,7 @@ scripts/             static export, Pages-like static server, test MongoDB, one-
 
 ## Adding content
 
-1. Edit `data/seed/topics.json`. Each topic needs `en` and `zh`, `things` for the A–Z index, `sources` (with a `kind`) and one `evidence` record per hidden point: `refs` to the sources that back it, and `checked` only once the claim has been compared with the source's original text.
+1. Edit `data/seed/topics.json`. Each topic needs `en` and `zh`, `things` for the A–Z index, `sources` (with a `kind`) and one `evidence` record per hidden point: `refs` to the sources that back it, and `checked` only once the claim has been compared with the source's original text. Optional `cues` let the label scanner find the topic: label wording as a regular expression plus the hidden point it should surface (see `scripts/data/cues.py`).
 2. Add the topic to any matching situation in `situations.json`.
 3. Run `npm test`, which validates the schemas and the references between files.
 4. Run `npm run seed`.

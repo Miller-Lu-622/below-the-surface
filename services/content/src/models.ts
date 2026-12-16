@@ -34,6 +34,7 @@ const topicSchema = new Schema<Topic>(
     things: { en: [String], zh: [String] },
     sources: [{ _id: false, en: String, zh: String, url: String, kind: String }],
     evidence: [{ _id: false, refs: [Number], checked: { type: String, default: null } }],
+    cues: [{ _id: false, re: String, point: { type: Number, default: null } }],
   },
   { timestamps: true, versionKey: false },
 );

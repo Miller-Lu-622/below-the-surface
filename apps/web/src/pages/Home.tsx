@@ -56,6 +56,7 @@ export function Home() {
             <div className="cta">
               <button type="button" className="btn" onClick={openDiscover}>{t.discBtn} <span aria-hidden="true">→</span></button>
               <button type="button" className="btn ghost" onClick={() => find.current?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' })}>{t.browse}</button>
+              <L className="btn ghost" to="/scan">{t.scanBtn}</L>
             </div>
           </div>
           <div><Lamp /></div>

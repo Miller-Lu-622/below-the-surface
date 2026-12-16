@@ -5,7 +5,7 @@ import { expect, test } from '@playwright/test';
 // Entrance animations are switched off so contrast is measured on the settled page, not mid-fade.
 test.use({ reducedMotion: 'reduce' });
 
-const PAGES = ['', 'zh/', 'topics/pollution-reporting/', 'zh/topics/rice-metals/', 'situations/', 'things/', 'standards/', 'architecture/'];
+const PAGES = ['', 'zh/', 'topics/pollution-reporting/', 'zh/topics/rice-metals/', 'situations/', 'things/', 'standards/', 'architecture/', 'zh/scan/'];
 
 for (const path of PAGES) {
   test(`no serious accessibility problems on /${path}`, async ({ page }) => {

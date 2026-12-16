@@ -1,0 +1,18 @@
+{
+  "name": "Below the Surface · 水面之下",
+  "short_name": "水面之下",
+  "description": "What every industry knows and rarely says. Scan a label to see what it doesn't tell you.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f3ec",
+  "theme_color": "#f6f3ec",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Scan a label · 扫一扫标签", "short_name": "Scan", "url": "./scan" }
+  ]
+}

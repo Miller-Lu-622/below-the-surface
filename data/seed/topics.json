@@ -202,6 +202,24 @@
         "refs": [],
         "checked": null
       }
+    ],
+    "cues": [
+      {
+        "re": "大米|粳米|籼米|香米|\\brice\\b(?! cereal)",
+        "point": 0
+      },
+      {
+        "re": "糙米|brown rice",
+        "point": 2
+      },
+      {
+        "re": "米粉|米糊|rice cereal|婴幼儿谷物",
+        "point": 3
+      },
+      {
+        "re": "gb ?2762",
+        "point": null
+      }
     ]
   },
   {
@@ -389,6 +407,20 @@
           1
         ],
         "checked": null
+      }
+    ],
+    "cues": [
+      {
+        "re": "有机|organic",
+        "point": 5
+      },
+      {
+        "re": "土豆|马铃薯|potato",
+        "point": 4
+      },
+      {
+        "re": "gb ?2763|农药残留|pesticide",
+        "point": null
       }
     ]
   },
@@ -580,6 +612,24 @@
         "refs": [],
         "checked": null
       }
+    ],
+    "cues": [
+      {
+        "re": "花生油|peanut oil|groundnut oil",
+        "point": 1
+      },
+      {
+        "re": "压榨|浸出|pressed|solvent extracted",
+        "point": 1
+      },
+      {
+        "re": "gb ?2761|黄曲霉|aflatoxin",
+        "point": 0
+      },
+      {
+        "re": "花生|坚果|peanuts?\\b|nuts\\b",
+        "point": 2
+      }
     ]
   },
   {
@@ -762,6 +812,24 @@
       {
         "refs": [],
         "checked": null
+      }
+    ],
+    "cues": [
+      {
+        "re": "剑鱼|旗鱼|鲨鱼|方头鱼|swordfish|shark|tilefish|king mackerel",
+        "point": 0
+      },
+      {
+        "re": "甲基汞|mercury",
+        "point": 0
+      },
+      {
+        "re": "牡蛎|生蚝|青口|贻贝|扇贝|蛤|mussels?|oysters?|clams?|scallops?|pipi|tuatua",
+        "point": 1
+      },
+      {
+        "re": "金枪鱼|吞拿鱼|tuna|albacore",
+        "point": 3
       }
     ]
   },
@@ -952,6 +1020,28 @@
         "refs": [],
         "checked": null
       }
+    ],
+    "cues": [
+      {
+        "re": "蜂蜜|honey",
+        "point": 0
+      },
+      {
+        "re": "蜜膏|蜂蜜制品|调制蜂蜜|糖浆|syrup|honey blend",
+        "point": 1
+      },
+      {
+        "re": "umf|mgo|m[aā]nuka|麦卢卡",
+        "point": 2
+      },
+      {
+        "re": "gb ?14963",
+        "point": 1
+      },
+      {
+        "re": "茶叶|绿茶|红茶|乌龙|普洱|\\btea\\b",
+        "point": 4
+      }
     ]
   },
   {
@@ -1117,6 +1207,20 @@
           0
         ],
         "checked": null
+      }
+    ],
+    "cues": [
+      {
+        "re": "湿疹|eczema|婴儿霜|宝宝霜|抑菌乳膏|抑菌霜",
+        "point": 0
+      },
+      {
+        "re": "卫消证字|消字号",
+        "point": 0
+      },
+      {
+        "re": "立即见效|立刻见效|一抹就好|速效|instant relief",
+        "point": 1
       }
     ]
   },
@@ -1318,6 +1422,32 @@
         "refs": [],
         "checked": null
       }
+    ],
+    "cues": [
+      {
+        "re": "婴儿配方|较大婴儿|幼儿配方|奶粉|infant formula|follow-on formula",
+        "point": 0
+      },
+      {
+        "re": "国食注字",
+        "point": 0
+      },
+      {
+        "re": "纽扣电池|button batter|coin cell|cr2032|磁珠|magnets?\\b",
+        "point": 1
+      },
+      {
+        "re": "安全座椅|car seat|r129|i-size|1754",
+        "point": 2
+      },
+      {
+        "re": "奶瓶|baby bottle|feeding bottle",
+        "point": 3
+      },
+      {
+        "re": "gb ?31701",
+        "point": 4
+      }
     ]
   },
   {
@@ -1485,6 +1615,32 @@
       {
         "refs": [],
         "checked": null
+      }
+    ],
+    "cues": [
+      {
+        "re": "国妆特字",
+        "point": 0
+      },
+      {
+        "re": "妆网备字|国妆网备|化妆品备案",
+        "point": 0
+      },
+      {
+        "re": "美白|祛斑|淡斑|whitening|brightening|lightening",
+        "point": 2
+      },
+      {
+        "re": "械字号面膜|医用面膜|医用敷料|wound dressing",
+        "point": 3
+      },
+      {
+        "re": "染发|hair dye|hair colou?r",
+        "point": 4
+      },
+      {
+        "re": "一夜|7天见效|overnight",
+        "point": 1
       }
     ]
   },
@@ -1658,6 +1814,28 @@
         ],
         "checked": null
       }
+    ],
+    "cues": [
+      {
+        "re": "spf ?\\d*|防晒",
+        "point": 0
+      },
+      {
+        "re": "pa\\+{1,4}",
+        "point": 0
+      },
+      {
+        "re": "防水|防汗|water[- ]?resistant|waterproof|sweat[- ]?proof",
+        "point": 1
+      },
+      {
+        "re": "粉底|气垫|bb霜|cc霜|foundation|bb cream",
+        "point": 2
+      },
+      {
+        "re": "upf ?\\d*|防晒衣|gb/?t ?18830",
+        "point": 4
+      }
     ]
   },
   {
@@ -1822,6 +2000,36 @@
       {
         "refs": [],
         "checked": null
+      }
+    ],
+    "cues": [
+      {
+        "re": "可微波|微波炉适用|微波炉可用|microwave[- ]?(safe|able)|microwavable",
+        "point": 0
+      },
+      {
+        "re": "\\bpp\\b|聚丙烯|polypropylene|5号",
+        "point": 0
+      },
+      {
+        "re": "\\bps\\b|聚苯乙烯|polystyrene|泡沫餐盒|6号",
+        "point": 2
+      },
+      {
+        "re": "保鲜膜|cling ?film|plastic wrap",
+        "point": 3
+      },
+      {
+        "re": "\\bpc\\b|聚碳酸酯|polycarbonate|bpa|双酚",
+        "point": 1
+      },
+      {
+        "re": "食品级|food[- ]?grade|食品接触用|for food contact|food[- ]?safe",
+        "point": 0
+      },
+      {
+        "re": "gb ?4806\\.7",
+        "point": 0
       }
     ]
   },
@@ -2005,6 +2213,28 @@
         "refs": [],
         "checked": null
       }
+    ],
+    "cues": [
+      {
+        "re": "密胺|仿瓷|melamine",
+        "point": 1
+      },
+      {
+        "re": "201 ?(不锈钢|stainless)|(不锈钢|stainless steel) ?201\\b",
+        "point": 2
+      },
+      {
+        "re": "不粘|non-?stick|ptfe|特氟龙|teflon",
+        "point": 3
+      },
+      {
+        "re": "釉|glaze|陶瓷|ceramic|porcelain",
+        "point": 0
+      },
+      {
+        "re": "铝锅|铝制|aluminium|aluminum",
+        "point": 5
+      }
     ]
   },
   {
@@ -2179,6 +2409,24 @@
         ],
         "checked": null
       }
+    ],
+    "cues": [
+      {
+        "re": "无醛|零甲醛|0甲醛|formaldehyde[- ]free|no added formaldehyde|\\bnaf\\b",
+        "point": 0
+      },
+      {
+        "re": "\\benf\\b|\\be0\\b|\\be1\\b|e0级|e1级",
+        "point": 0
+      },
+      {
+        "re": "甲醛|formaldehyde",
+        "point": 2
+      },
+      {
+        "re": "gb/?t ?39600|gb ?18580|gb ?50325|gb/?t ?18883",
+        "point": 0
+      }
     ]
   },
   {
@@ -2330,6 +2578,20 @@
           0
         ],
         "checked": null
+      }
+    ],
+    "cues": [
+      {
+        "re": "免烫|抗皱|non-?iron|wrinkle[- ]?free|easy[- ]care",
+        "point": 1
+      },
+      {
+        "re": "gb ?18401|[abc]类|class [abc]\\b",
+        "point": 0
+      },
+      {
+        "re": "oeko-?tex",
+        "point": 0
       }
     ]
   },
@@ -2513,6 +2775,32 @@
         "refs": [],
         "checked": null
       }
+    ],
+    "cues": [
+      {
+        "re": "\\b3c\\b|\\bccc\\b",
+        "point": 0
+      },
+      {
+        "re": "充电宝|移动电源|power ?bank",
+        "point": 0
+      },
+      {
+        "re": "\\d+ ?wh\\b|瓦时|mah|毫安时",
+        "point": 1
+      },
+      {
+        "re": "插线板|排插|power ?strip|power ?board|multi-?box|gb ?2099",
+        "point": 2
+      },
+      {
+        "re": "锂电池|锂离子|lithium|li-?ion",
+        "point": 3
+      },
+      {
+        "re": "电动自行车|电动车|e-?bike|gb ?43854",
+        "point": 4
+      }
     ]
   },
   {
@@ -2666,6 +2954,32 @@
       {
         "refs": [],
         "checked": null
+      }
+    ],
+    "cues": [
+      {
+        "re": "nsf(/ansi)? ?\\d+|ansi ?\\d+",
+        "point": 0
+      },
+      {
+        "re": "tested to|按.{0,6}标准测试|符合nsf",
+        "point": 1
+      },
+      {
+        "re": "\\bwqa\\b|gold seal",
+        "point": 1
+      },
+      {
+        "re": "卫水字|涉水批件|涉水产品",
+        "point": 0
+      },
+      {
+        "re": "反渗透|reverse osmosis|\\bro\\b",
+        "point": 4
+      },
+      {
+        "re": "滤芯|filter cartridge|更换周期",
+        "point": 2
       }
     ]
   },
@@ -2865,6 +3179,16 @@
         ],
         "checked": null
       }
+    ],
+    "cues": [
+      {
+        "re": "洗鼻|鼻腔冲洗|生理性海水|nasal (rinse|wash|irrigation)|sinus rinse|neti",
+        "point": 1
+      },
+      {
+        "re": "洗鼻盐|rinse salt|sinus rinse salt|saline",
+        "point": 5
+      }
     ]
   },
   {
@@ -3039,6 +3363,32 @@
         "refs": [],
         "checked": null
       }
+    ],
+    "cues": [
+      {
+        "re": "美瞳|彩色隐形|彩片|colou?red contact|cosmetic lens",
+        "point": 0
+      },
+      {
+        "re": "隐形眼镜|角膜接触镜|contact lens",
+        "point": 0
+      },
+      {
+        "re": "护理液|多功能护理|lens solution|multipurpose solution",
+        "point": 1
+      },
+      {
+        "re": "uv ?400|100% ?uv|防紫外线|uva/uvb",
+        "point": 2
+      },
+      {
+        "re": "偏光|polari[sz]ed",
+        "point": 3
+      },
+      {
+        "re": "防蓝光|blue[- ]?light",
+        "point": 4
+      }
     ]
   },
   {
@@ -3210,6 +3560,32 @@
       {
         "refs": [],
         "checked": null
+      }
+    ],
+    "cues": [
+      {
+        "re": "yy ?0469|医用外科口罩|surgical mask",
+        "point": 2
+      },
+      {
+        "re": "yy/?t ?0969|一次性使用医用口罩",
+        "point": 2
+      },
+      {
+        "re": "gb ?19083|医用防护口罩",
+        "point": 2
+      },
+      {
+        "re": "gb ?2626|kn95|kn90|kp\\d+",
+        "point": 3
+      },
+      {
+        "re": "n95|niosh",
+        "point": 0
+      },
+      {
+        "re": "儿童口罩|kids?'? mask|child(ren)?'?s? mask",
+        "point": 4
       }
     ]
   },
@@ -3400,6 +3776,36 @@
         "refs": [],
         "checked": null
       }
+    ],
+    "cues": [
+      {
+        "re": "国药准字",
+        "point": 0
+      },
+      {
+        "re": "国械注[准进]|械注准|械备|医疗器械备案",
+        "point": 0
+      },
+      {
+        "re": "蓝帽|国食健注|食健备|保健食品",
+        "point": 0
+      },
+      {
+        "re": "卫消证字",
+        "point": 0
+      },
+      {
+        "re": "\\bsc ?\\d{6,}",
+        "point": 1
+      },
+      {
+        "re": "\\bq/\\w+",
+        "point": 3
+      },
+      {
+        "re": "健字号|卫食健字|卫进食健字",
+        "point": 2
+      }
     ]
   },
   {
@@ -3549,6 +3955,20 @@
         "refs": [],
         "checked": null
       }
+    ],
+    "cues": [
+      {
+        "re": "对乙酰氨基酚|扑热息痛|paracetamol|acetaminophen",
+        "point": 0
+      },
+      {
+        "re": "感冒|cold (and|&) flu|cold relief|flu relief",
+        "point": 0
+      },
+      {
+        "re": "非处方|\\botc\\b",
+        "point": null
+      }
     ]
   },
   {
@@ -3697,6 +4117,24 @@
       {
         "refs": [],
         "checked": null
+      }
+    ],
+    "cues": [
+      {
+        "re": "马兜铃|关木通|广防己|青木香|aristolochi",
+        "point": 0
+      },
+      {
+        "re": "减肥|瘦身|壮阳|降糖|slimming|weight loss|fat burn|male enhancement",
+        "point": 1
+      },
+      {
+        "re": "硫磺|硫熏|sulph|sulf",
+        "point": 2
+      },
+      {
+        "re": "膳食补充|dietary supplement|herbal supplement",
+        "point": 3
       }
     ]
   },
@@ -3905,6 +4343,28 @@
       {
         "refs": [],
         "checked": null
+      }
+    ],
+    "cues": [
+      {
+        "re": "无抗|antibiotic[- ]free|no antibiotics|raised without antibiotics",
+        "point": 0
+      },
+      {
+        "re": "瘦肉精|克伦特罗|莱克多巴胺|ractopamine|clenbuterol",
+        "point": 1
+      },
+      {
+        "re": "鸡蛋|可生食|溏心|\\beggs?\\b",
+        "point": 3
+      },
+      {
+        "re": "猪肝|鸡肝|腰子|内脏|offal|\\bliver\\b",
+        "point": 2
+      },
+      {
+        "re": "解冻|thaw",
+        "point": 5
       }
     ]
   },
@@ -4122,6 +4582,32 @@
         ],
         "checked": "2026-12-16"
       }
+    ],
+    "cues": [
+      {
+        "re": "全价|complete (and|&) balanced|complete feed|完全营养",
+        "point": 0
+      },
+      {
+        "re": "零食|拌饭|补充性|间歇喂食|intermittent|supplemental|\\btreats?\\b|topper|complementary",
+        "point": 0
+      },
+      {
+        "re": "all life stages|全阶段|全期",
+        "point": 1
+      },
+      {
+        "re": "木糖醇|xylitol",
+        "point": 2
+      },
+      {
+        "re": "无谷|grain[- ]?free",
+        "point": 6
+      },
+      {
+        "re": "生骨肉|冻干|\\braw\\b|freeze[- ]dried|barf",
+        "point": 5
+      }
     ]
   },
   {
@@ -4300,6 +4786,28 @@
         "refs": [],
         "checked": null
       }
+    ],
+    "cues": [
+      {
+        "re": "ppm|单氟磷酸钠|氟化钠|氟化亚锡|sodium (mono)?fluoro?phosphate|sodium fluoride|stannous fluoride",
+        "point": 0
+      },
+      {
+        "re": "无氟|fluoride[- ]free|no fluoride",
+        "point": 3
+      },
+      {
+        "re": "美白牙膏|whitening toothpaste|whitening",
+        "point": 4
+      },
+      {
+        "re": "儿童牙膏|kids?'? toothpaste|children'?s toothpaste",
+        "point": 2
+      },
+      {
+        "re": "牙膏|toothpaste",
+        "point": 1
+      }
     ]
   },
   {
@@ -4471,6 +4979,36 @@
           0
         ],
         "checked": "2026-12-16"
+      }
+    ],
+    "cues": [
+      {
+        "re": "deet|避蚊胺",
+        "point": 0
+      },
+      {
+        "re": "派卡瑞丁|埃卡瑞丁|picaridin|icaridin",
+        "point": 0
+      },
+      {
+        "re": "ir ?3535|驱蚊酯",
+        "point": 0
+      },
+      {
+        "re": "柠檬桉|lemon eucalyptus|\\bpmd\\b|\\bole\\b",
+        "point": 3
+      },
+      {
+        "re": "驱蚊手环|wristband|超声波|ultrasonic|驱蚊草",
+        "point": 2
+      },
+      {
+        "re": "\\bwp\\d+|农药登记",
+        "point": 1
+      },
+      {
+        "re": "驱蚊|防蚊|mosquito|insect repellent",
+        "point": 1
       }
     ]
   },
@@ -4656,6 +5194,36 @@
           1
         ],
         "checked": "2026-12-16"
+      }
+    ],
+    "cues": [
+      {
+        "re": "滴剂|infant drops|\\bdrops\\b",
+        "point": 0
+      },
+      {
+        "re": "混悬液|suspension|口服溶液|\\bsyrup\\b",
+        "point": 0
+      },
+      {
+        "re": "mg ?/ ?(5 ?)?ml|毫克/毫升",
+        "point": 0
+      },
+      {
+        "re": "量杯|喂药器|dosing (cup|syringe)|measuring (cup|spoon|syringe)",
+        "point": 1
+      },
+      {
+        "re": "阿司匹林|乙酰水杨酸|aspirin",
+        "point": 3
+      },
+      {
+        "re": "对乙酰氨基酚|paracetamol|acetaminophen",
+        "point": 2
+      },
+      {
+        "re": "布洛芬|ibuprofen|退烧|退热|fever",
+        "point": 4
       }
     ]
   },
@@ -4861,6 +5429,36 @@
         ],
         "checked": null
       }
+    ],
+    "cues": [
+      {
+        "re": "cadr",
+        "point": 1
+      },
+      {
+        "re": "适用面积|suitable for.{0,12}m(2|²)|room size",
+        "point": 0
+      },
+      {
+        "re": "\\bccm\\b",
+        "point": 2
+      },
+      {
+        "re": "类hepa|hepa[- ]?(type|like|style)",
+        "point": 3
+      },
+      {
+        "re": "负离子|ioni[sz]er|anion|等离子|plasma",
+        "point": 4
+      },
+      {
+        "re": "更换滤网|filter life|replace(ment)? filter",
+        "point": 5
+      },
+      {
+        "re": "gb/?t ?18801",
+        "point": null
+      }
     ]
   },
   {
@@ -5062,6 +5660,32 @@
           0
         ],
         "checked": null
+      }
+    ],
+    "cues": [
+      {
+        "re": "电热毯|electric blanket|heated (under)?blanket",
+        "point": 0
+      },
+      {
+        "re": "取暖器|电暖器|暖风机|油汀|\\bheater\\b|oil column",
+        "point": 1
+      },
+      {
+        "re": "燃气取暖|gas heater|unflued|\\blpg\\b",
+        "point": 3
+      },
+      {
+        "re": "热水袋|hot[- ]water bottle",
+        "point": 5
+      },
+      {
+        "re": "倾倒|tip-?over",
+        "point": 1
+      },
+      {
+        "re": "gb ?4706\\.(8|23)",
+        "point": null
       }
     ]
   },
@@ -5277,7 +5901,8 @@
         ],
         "checked": "2026-12-16"
       }
-    ]
+    ],
+    "cues": []
   },
   {
     "_id": "info-requests",
@@ -5463,7 +6088,8 @@
         ],
         "checked": null
       }
-    ]
+    ],
+    "cues": []
   },
   {
     "_id": "consumer-complaints",
@@ -5659,7 +6285,8 @@
         "refs": [],
         "checked": null
       }
-    ]
+    ],
+    "cues": []
   },
   {
     "_id": "rental-contracts",
@@ -5853,7 +6480,8 @@
         ],
         "checked": null
       }
-    ]
+    ],
+    "cues": []
   },
   {
     "_id": "labor-disputes",
@@ -6049,6 +6677,7 @@
         ],
         "checked": "2026-12-16"
       }
-    ]
+    ],
+    "cues": []
   }
 ]

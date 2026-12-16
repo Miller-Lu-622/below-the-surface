@@ -216,7 +216,30 @@
       "research": "Research",
       "body": "Industry body"
     },
-    "evSumNone": "{s} of {n} cited · not yet checked against the original"
+    "evSumNone": "{s} of {n} cited · not yet checked against the original",
+    "navScan": "Scan",
+    "scanBtn": "Scan a label",
+    "scanH": "Scan a label",
+    "scanP": "Take a photo of the back of a pack. The words are read on your phone, then matched to what the label doesn’t tell you.",
+    "scanPhoto": "Take or choose a photo",
+    "scanPrivacy": "The photo never leaves your device. The first scan downloads the reader (about 9 MB), once.",
+    "scanLoading": "Loading the text reader…",
+    "scanReading": "Reading the label…",
+    "scanFail": "Couldn’t read that photo. Try a sharper, closer shot of the text, or type the words below.",
+    "scanOr": "Label text (fix anything misread, or just type it)",
+    "scanPh": "e.g. Food grade · PP 5 · microwave safe",
+    "scanTry": "Try:",
+    "scanSamples": [
+      "Food grade PP 5, microwave safe",
+      "Mānuka honey UMF 10+ MGO 263+",
+      "Insect repellent with oil of lemon eucalyptus",
+      "Grain-free, complete and balanced dog food"
+    ],
+    "scanSaw": "What we read, with recognised wording highlighted",
+    "scanFound": "This label touches {n} topic(s)",
+    "scanSaid": "The label says",
+    "scanNone": "Nothing we cover yet. Try the claims and codes on the back: “food grade”, SPF, 3C, approval numbers, ingredients.",
+    "scanHow": "How it works: text recognition runs in a Web Worker (Tesseract, WebAssembly); each topic carries label cues that map wording to the hidden point that answers it."
   },
   "zh": {
     "brand": "水面之下",
@@ -435,6 +458,29 @@
       "research": "研究",
       "body": "行业组织"
     },
-    "evSumNone": "{s}/{n} 条有出处 · 尚未对照原文"
+    "evSumNone": "{s}/{n} 条有出处 · 尚未对照原文",
+    "navScan": "扫标签",
+    "scanBtn": "扫一扫标签",
+    "scanH": "扫一扫标签",
+    "scanP": "拍一张包装背面。文字在你的手机上识别，再对上标签没告诉你的那些事。",
+    "scanPhoto": "拍照或选图片",
+    "scanPrivacy": "照片不会离开你的设备。第一次扫描要下载识别引擎（约 9 MB），只下载一次。",
+    "scanLoading": "正在加载文字识别…",
+    "scanReading": "正在读标签…",
+    "scanFail": "这张照片没读出来。拍近一点、清楚一点，或者直接在下面输入文字。",
+    "scanOr": "标签文字（识别错的可以改，也可以直接输入）",
+    "scanPh": "例如：食品级 PP 5 可微波炉加热",
+    "scanTry": "试试：",
+    "scanSamples": [
+      "食品级 PP 5 可微波炉加热",
+      "麦卢卡蜂蜜 UMF 10+ MGO 263+",
+      "驱蚊液 含柠檬桉油",
+      "无谷全价犬粮"
+    ],
+    "scanSaw": "识别出的文字，认出的字眼已高亮",
+    "scanFound": "这张标签涉及 {n} 个主题",
+    "scanSaid": "标签上写着",
+    "scanNone": "暂时没有对上的内容。试试背面的宣传语和编号：“食品级”、SPF、3C、各种字号、配料。",
+    "scanHow": "原理：文字识别在 Web Worker 里运行（Tesseract、WebAssembly）；每个主题带有标签线索，把字眼对应到回答它的那条隐藏信息。"
   }
 }

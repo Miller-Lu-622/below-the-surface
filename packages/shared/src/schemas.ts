@@ -48,6 +48,14 @@ export const Source = z.object({ en: z.string(), zh: z.string(), url: z.string()
 export const Evidence = z.object({ refs: z.array(z.number().int().nonnegative()), checked: Day.nullable() });
 export type EvidenceStatus = 'checked' | 'cited' | 'open';
 
+/**
+ * Label cue: wording printed on a product that this topic answers. `re` is a case-insensitive
+ * regular expression matched against normalised label text (see normalizeLabel); `point` is the
+ * hidden point that answers it, or null for the topic as a whole.
+ */
+export const Cue = z.object({ re: z.string().min(1), point: z.number().int().nonnegative().nullable() });
+export type Cue = z.infer<typeof Cue>;
+
 export const Topic = z.object({
   _id: Slug,
   field: Slug,
@@ -60,6 +68,7 @@ export const Topic = z.object({
   things: z.object({ en: z.array(z.string().min(1)), zh: z.array(z.string().min(1)) }),
   sources: z.array(Source),
   evidence: z.array(Evidence),
+  cues: z.array(Cue).default([]),
 }).superRefine((t, ctx) => {
   const n = t.en.hidden.length;
   if (t.zh.hidden.length !== n) ctx.addIssue({ code: 'custom', path: ['zh', 'hidden'], message: 'en and zh need the same hidden points' });
@@ -67,6 +76,12 @@ export const Topic = z.object({
   t.evidence.forEach((e, i) => {
     if (e.refs.some((r) => r >= t.sources.length)) ctx.addIssue({ code: 'custom', path: ['evidence', i, 'refs'], message: 'refers to a missing source' });
     if (e.checked && !e.refs.length) ctx.addIssue({ code: 'custom', path: ['evidence', i, 'checked'], message: 'checked against what? add a source' });
+  });
+  t.cues.forEach((c, i) => {
+    if (c.point !== null && c.point >= n) ctx.addIssue({ code: 'custom', path: ['cues', i, 'point'], message: 'no such hidden point' });
+    let re: RegExp | null = null;
+    try { re = new RegExp(c.re, 'i'); } catch { ctx.addIssue({ code: 'custom', path: ['cues', i, 're'], message: 'not a valid regular expression' }); }
+    if (re?.test('')) ctx.addIssue({ code: 'custom', path: ['cues', i, 're'], message: 'matches empty text' });
   });
 });
 

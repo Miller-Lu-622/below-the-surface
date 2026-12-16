@@ -49,7 +49,7 @@ const SERVICES: { id: string; name: string; port: number; store: Bi; role: Bi; p
   },
 ];
 
-const STACK = ['MongoDB 7', 'Express 5', 'React 19', 'Node.js 22+', 'TypeScript', 'NATS', 'zod', 'TanStack Query', 'React Router 7', 'Vite', 'SSG + hydration', 'OpenTelemetry', 'Prometheus', 'Grafana', 'Jaeger', 'Vitest + Supertest', 'Playwright + axe', 'Lighthouse CI', 'Docker Compose', 'GitHub Actions'];
+const STACK = ['MongoDB 7', 'Express 5', 'React 19', 'Node.js 22+', 'TypeScript', 'NATS', 'zod', 'TanStack Query', 'React Router 7', 'Vite', 'SSG + hydration', 'OpenTelemetry', 'Prometheus', 'Grafana', 'Jaeger', 'Vitest + Supertest', 'Tesseract.js (WebAssembly)', 'Service worker / PWA', 'Playwright + axe', 'Lighthouse CI', 'Docker Compose', 'GitHub Actions'];
 
 function Diagram() {
   const box = (x: number, y: number, w: number, h: number, title: string, sub: string, cls = '') => (
@@ -131,6 +131,15 @@ export function Architecture() {
           <section className="sec">
             <h2>{z ? '技术栈' : 'Stack'}</h2>
             <div className="ticker" style={{ flexWrap: 'wrap' }}>{STACK.map((s) => <span className="chip" key={s}>{s}</span>)}</div>
+          </section>
+          <section className="sec">
+            <h2>{z ? '扫一张标签时发生了什么' : 'What happens when you scan a label'}</h2>
+            <ol className="flow">
+              <li>{z ? '照片在浏览器里缩小、转灰度，交给 Web Worker 里的 Tesseract（WebAssembly）。引擎和中英文模型都从本站加载，第一次下载后缓存，照片从不上传。' : 'The photo is shrunk and greyscaled in the browser and handed to Tesseract (WebAssembly) in a Web Worker. The engine and the Chinese and English models load from this site and are cached after the first scan; the photo is never uploaded.'}</li>
+              <li>{z ? '识别出的文字先规范化：全角转半角、统一大小写、去掉 OCR 插在汉字之间的空格。' : 'The text is normalised: full-width to half-width, one case, and the spaces OCR puts between Chinese characters removed.'}</li>
+              <li>{z ? '每个主题带着一组“标签线索”（正则表达式），每条线索指向回答它的那条隐藏信息。共享包里的 scanLabel 纯函数逐条匹配、按命中数排序，所以在服务里和浏览器里结果一样，也有单元测试。' : 'Each topic carries label cues (regular expressions), each pointing at the hidden point that answers it. scanLabel, a pure function in the shared package, matches and ranks them, so it behaves the same in a service, in the browser and in unit tests.'}</li>
+              <li>{z ? 'Service Worker 预缓存应用外壳和内容快照，所以装到主屏幕后，离线也能打开任何页面、扫描标签。' : 'A service worker precaches the app shell and the content snapshot, so once installed to the home screen every page and the scanner work offline.'}</li>
+            </ol>
           </section>
           <section className="sec">
             <h2>{z ? '一次写入如何传播' : 'How one edit propagates'}</h2>

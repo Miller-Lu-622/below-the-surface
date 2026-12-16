@@ -24,6 +24,13 @@ function preferLanguage() {
   } catch { /* private mode */ }
 }
 
+/** The Pages build works offline and installs as an app (see sw.js, written by scripts/prerender.ts). */
+function registerServiceWorker() {
+  if (import.meta.env.MODE !== 'pages' || !('serviceWorker' in navigator)) return;
+  const go = () => navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`, { scope: import.meta.env.BASE_URL }).catch((e) => console.warn('service worker', e));
+  if (document.readyState === 'complete') void go(); else addEventListener('load', () => void go(), { once: true });
+}
+
 async function main() {
   const before = location.pathname;
   upgradeLegacyLinks();
@@ -49,4 +56,5 @@ async function main() {
   else createRoot(root).render(app);
 }
 
+registerServiceWorker();
 void main();

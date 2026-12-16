@@ -28,7 +28,7 @@ function Header() {
           <span>{t.brand}</span>
         </L>
         <nav className="navl" aria-label="Site">
-          {nav('/', t.navA, true)}{nav('/situations', t.navS)}{nav('/things', t.navT)}{nav('/standards', t.navB)}
+          {nav('/', t.navA, true)}{nav('/situations', t.navS)}{nav('/things', t.navT)}{nav('/standards', t.navB)}{nav('/scan', t.navScan)}
         </nav>
         <button type="button" className="sbtn dbtn" onClick={openDiscover} aria-label={t.discover}><span className="ic">{EYE}</span><span>{t.discover}</span></button>
         <button type="button" className="sbtn" onClick={openSearch} aria-keyshortcuts="Meta+K Control+K"><span className="ic">{SEARCH}</span><span>{t.sTxt}</span><kbd aria-hidden="true">⌘K</kbd></button>

@@ -1,4 +1,4 @@
-import type { Evidence, EvidenceStatus, Field, Lang, Situation, Snapshot, Topic } from './schemas';
+import type { Cue, Evidence, EvidenceStatus, Field, Lang, Situation, Snapshot, Topic } from './schemas';
 
 /** Pure read-model logic shared by the services and the static (no-backend) web build. */
 
@@ -50,6 +50,7 @@ export interface TopicSummary {
   updated: string;
   recent: boolean;
   evidence: EvidenceTally;
+  cues: Cue[];
   en: TopicCard;
   zh: TopicCard;
 }
@@ -67,7 +68,7 @@ export function summarize(t: Topic): TopicSummary {
       minutes: readMinutes(t, lang),
     };
   };
-  return { _id: t._id, field: t.field, order: t.order, updated: t.updated, recent: t.recent, evidence: tally(t.evidence), en: card('en'), zh: card('zh') };
+  return { _id: t._id, field: t.field, order: t.order, updated: t.updated, recent: t.recent, evidence: tally(t.evidence), cues: t.cues, en: card('en'), zh: card('zh') };
 }
 
 export interface Catalog {
